@@ -14,18 +14,19 @@ updated: 2026-12-14
 MVP.
 
 ## In progress
-[[ISSUE-001-agents-repo]] — repo agentów i blokada danych działają lokalnie. Została publikacja: czeka na „go” autora (niżej).
+Nic.
 
 ## Next
-[[ISSUE-002-code-repo]] — repo kodu, identyfikator i nazwa aplikacji. Można zacząć lokalnie przed publikacją; publiczne repo kodu
-też czeka na „go”.
+[[ISSUE-002-code-repo]] — repo kodu, identyfikator i nazwa aplikacji.
+
+## Recently done
+- [[ISSUE-001-agents-repo]] (2026-12-14) — agenci, blokada danych osobowych, publiczne `friendsheet-agents` i `friendsheet-vault`.
 
 ## Waiting for the author
-- **„Go” na pierwszy push** `friendsheet-agents` i `friendsheet-vault` (od 2026-12-14): lista plików i wątpliwości są w [[ISSUE-001-agents-repo]] →
-  *Publication review*. Do tego czasu commity zostają lokalnie. Budzi się: odpowiedź autora.
+Nic. Druga kopia danych zrobiona przez autora 2026-12-14.
 
 ## Retro
-0 z 10 zamkniętych zadań.
+1 z 10 zamkniętych zadań.
 
 ## Until the switch (ISSUE-023)
 Spotkania wpisuje się **tylko w starej aplikacji**. Nowa dostaje je importem, który można powtarzać. Starej aplikacji nie odinstalowywać.

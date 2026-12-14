@@ -19,12 +19,12 @@ updated: 2026-12-14
 - [x] Skille nie wspominają grobów, cmentarzy ani rodziny — każdy przeczytany, nie tylko podmieniony słownikiem.
 - [x] Skille znają hierarchię etap → zadanie (Grobing ma jeszcze warstwę historyjek, tu jej nie ma).
 - [x] Ścieżki tej maszyny, w tym folder kopii danych, tylko w lokalnej, ignorowanej konfiguracji.
-- [ ] `/pm` w nowej sesji czyta `CURRENT_STATE.md` i proponuje ISSUE-002.
+- [x] `/pm` w nowej sesji czyta `CURRENT_STATE.md` i proponuje ISSUE-002.
 - [x] **Blokada danych osobowych działa przed pierwszym commitem** i obejmuje wszystkie trzy repozytoria. Odrzuca próbny commit z: plikiem kopii,
       bazą, zdjęciem spoza zasobów aplikacji, prawdziwym imieniem i nazwiskiem z listy rdzeni.
 - [x] Lista rdzeni powstaje skryptem z kopii danych i leży poza repozytoriami.
-- [ ] **Przegląd przed publikacją:** agent czyta każdy plik, który ma trafić na GitHub, i pokazuje autorowi listę oraz wątpliwości.
-- [ ] Publiczne repozytoria i pierwszy push dopiero po przeglądzie i „go" autora. Później zwykły push idzie sam, jak w Grobingu.
+- [x] **Przegląd przed publikacją:** agent czyta każdy plik, który ma trafić na GitHub, i pokazuje autorowi listę oraz wątpliwości.
+- [x] Publiczne repozytoria i pierwszy push dopiero po przeglądzie i „go" autora. Później zwykły push idzie sam, jak w Grobingu.
 
 ## Publication — decision of the author, 2026-12-14
 „jeżeli chodzi o samą aplikacje to chętnie dalej bym ją trzymał na github żeby się chwalić nią - tylko te dane faktycznie nie chce trzymać na gihubie"
@@ -69,11 +69,12 @@ updated: 2026-12-14
 ## Publication review — 2026-12-14
 Każdy plik obu repozytoriów przeczytany. Prawdziwych osób, spotkań, notatek, ścieżek do danych ani kluczy nie ma w żadnym.
 
-**Do decyzji autora — te cztery pliki są poza pierwszym commitem**, żeby ich obecna wersja nie weszła do historii:
+**Cztery pliki z wątpliwościami** były poza pierwszym commitem, żeby ich pierwotna wersja nie weszła do historii. Autor przyjął propozycje
+2026-12-14:
 
-| Plik | Wątpliwość | Propozycja |
+| Plik | Wątpliwość | Decyzja |
 |---|---|---|
-| `kickoff/GOAL.md` | dosłowna prywatna wypowiedź | zostaje tylko na komputerze |
-| `kickoff/RECON.md` | nawyki autora i miejsce klucza podpisu | publikować bez tych fragmentów; liczby kontrolne zostają |
-| `kickoff/PROJECT_BRIEF.md` | jedno zdanie o tym, gdzie leżą klucze administratora | publikować bez wskazania miejsca |
-| `issues/ISSUE-004-import.md` | cytat z `GOAL.md` | zastąpić jednym zdaniem własnymi słowami |
+| `kickoff/GOAL.md` | dosłowna prywatna wypowiedź | zostaje tylko na komputerze (`.gitignore`) |
+| `kickoff/RECON.md` | nawyki autora i miejsce klucza podpisu | opublikowany bez tych fragmentów; liczby kontrolne zostają |
+| `kickoff/PROJECT_BRIEF.md` | jedno zdanie o tym, gdzie leżą klucze administratora | opublikowany bez wskazania miejsca |
+| `issues/ISSUE-004-import.md` | cytat z `GOAL.md` | zastąpiony zwykłym zdaniem |

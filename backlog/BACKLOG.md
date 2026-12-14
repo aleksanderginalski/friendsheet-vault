@@ -15,7 +15,7 @@ updated: 2026-12-14
 
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
-| [[ISSUE-001-agents-repo]] | Repo agentów, blokada danych osobowych, publikacja na GitHubie | `/pm` startuje; blokada odrzuca próbny plik z danymi; przegląd zrobiony przed pierwszym pushem | in-progress |
+| [[ISSUE-001-agents-repo]] | Repo agentów, blokada danych osobowych, publikacja na GitHubie | `/pm` startuje; blokada odrzuca próbny plik z danymi; przegląd zrobiony przed pierwszym pushem | **done 2026-12-14** |
 | [[ISSUE-002-code-repo]] | Publiczne repo kodu, identyfikator i nazwa aplikacji | pusta aplikacja na emulatorze, README do pokazania | draft |
 
 ## Stage 1 — Data (riskiest first)

@@ -1,0 +1,22 @@
+---
+title: "Friendsheet — Document Map"
+type: meta
+status: active
+created: 2026-12-14
+updated: 2026-12-14
+---
+
+# Document Map
+
+> Co gdzie leży. Nowy folder = nowy wiersz w tej samej zmianie.
+> ⚠️ W tym vaulcie nie ma imion, nazw spotkań, notatek ani zdjęć. Dane żyją w aplikacji i w kopii poza repozytoriami.
+
+| Miejsce | Po co | Dodane |
+|---|---|---|
+| `00_START_HERE/CURRENT_STATE.md` | co w toku i co dalej — czytaj najpierw | 2026-12-14 |
+| `00_START_HERE/DEFINITION_OF_DONE.md` | kiedy zadanie jest gotowe; bramka dla danych | 2026-12-14 |
+| `00_START_HERE/kickoff/` | `GOAL` (słowa autora, zamrożone) · `RECON` (stan starej aplikacji) · `PROJECT_BRIEF` (po co, zakres, zasady) · `SESSION_STATE` (decyzje) | 2026-12-14 |
+| `backlog/BACKLOG.md` | wszystkie zadania, statusy, parking | 2026-12-14 |
+| `backlog/issues/` | szczegóły zadań; dalsze pliki dopisuje `planning` | 2026-12-14 |
+
+**Powstaną, gdy będą potrzebne:** `04_ARCHITECTURE/` (ISSUE-003) · `05_DESIGN/` (ISSUE-008) · `07_RETRO/` (pierwsze retro).

@@ -1,0 +1,91 @@
+---
+title: "Friendsheet — Backlog"
+type: backlog
+status: active
+created: 2026-12-14
+updated: 2026-12-14
+---
+
+# Backlog
+
+> Kolejność = kolejność budowy. Etapy 0 i 1 mają własne pliki w `issues/`; dalsze zadania dostają plik, gdy bierze je `planning`
+> (szczegóły pisane dziś i tak by się zmieniły). **Status mieszka w tabeli; opis zadania w jego pliku.**
+
+## Stage 0 — Foundations
+
+| # | Zadanie | Gotowe, gdy | Status |
+|---|---|---|---|
+| [[ISSUE-001-agents-repo]] | Repo agentów, blokada danych osobowych, publikacja na GitHubie | `/pm` startuje; blokada odrzuca próbny plik z danymi; przegląd zrobiony przed pierwszym pushem | in-progress |
+| [[ISSUE-002-code-repo]] | Publiczne repo kodu, identyfikator i nazwa aplikacji | pusta aplikacja na emulatorze, README do pokazania | draft |
+
+## Stage 1 — Data (riskiest first)
+
+| # | Zadanie | Gotowe, gdy | Status |
+|---|---|---|---|
+| [[ISSUE-003-data-model]] | Model danych i schemat v1 | każde pole ze starej bazy ma miejsce albo zapisany powód pominięcia | draft |
+| [[ISSUE-004-import]] | Import z kopii Firebase | liczby kontrolne zgodne, porównanie pole po polu bez różnic | draft |
+| [[ISSUE-005-data-state-screen]] | Ekran „Stan danych" | autor sam widzi liczby i porównuje je z kopią | draft |
+| [[ISSUE-006-backup]] | Kopia zapasowa ze stanami z 30 dni | kopia robi się w tle i otwiera się na komputerze bez aplikacji | draft |
+| [[ISSUE-007-restore]] | Odtworzenie i migawka przed zmianą bazy | drugie urządzenie pokazuje ten sam odcisk danych | draft |
+
+## Stage 2 — Daily logging
+
+| # | Zadanie | Gotowe, gdy | Status |
+|---|---|---|---|
+| ISSUE-008 | Styl: 2–3 kierunki z ludkiem, jasny i ciemny, makieta dodawania | autor wybrał kierunek; zmierzone dotknięcia w starej aplikacji i na makiecie (H2) | draft |
+| ISSUE-009 | Szybkie dodawanie spotkania: ostatnio widziani, para i grupa jednym dotknięciem | typowe spotkanie (3 osoby) szybciej niż w starej | draft |
+| ISSUE-010 | Lista spotkań: szukanie, poprawianie, usuwanie z „Cofnij" | spotkanie sprzed lat znalezione po nazwie i osobie | draft |
+| ISSUE-011 | Notatki dopisywane od razu i później | spotkania bez notatki z ostatnich dni są pod ręką | draft |
+| ISSUE-012 | Osoby: lista, szczegóły, ksywki, urodziny | wszystko, co dziś da się zapisać o osobie | draft |
+| ISSUE-013 | Pary i grupy, także rozłączenie pary | reguły ze starej aplikacji zachowane i przetestowane | draft |
+| ISSUE-014 | Aktywności: drzewo, ikony, scalanie | dwa poziomy i scalanie bez utraty przypisań | draft |
+| ISSUE-015 | Tematy do rozmowy i pytanie po spotkaniu | po zapisie aplikacja pyta, co omówiono | draft |
+| ISSUE-016 | Proste podsumowanie roku | z kim i co najczęściej, rok do roku | draft |
+
+## Stage 3 — Photos, shared story, birthdays
+
+| # | Zadanie | Gotowe, gdy | Status |
+|---|---|---|---|
+| ISSUE-017 | Zdjęcia przy spotkaniu i osobie | dodane z galerii, są w kopii i wracają po odtworzeniu | draft |
+| ISSUE-018 | Zdjęcia z folderu na komputerze razem ze spisem | pewne wchodzą same, wątpliwe zatwierdza autor; zmierzony rozmiar kopii (H3) | draft |
+| ISSUE-019 | Wspólna historia: osoby, para, grupa, „co najmniej N z M" | liczby jak w prototypie na komputerze | draft |
+| ISSUE-020 | Tryb pokazywania, bez notatek, także na telewizorze | żadna notatka nie pojawia się w tym trybie (test) | draft |
+| ISSUE-021 | Widget urodzin na pulpicie | dziś, do 7 dni naprzód, do 2 dni wstecz; zmienia się o północy bez otwierania aplikacji | draft |
+| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane | draft |
+| **ISSUE-023** | **PRZEJŚCIE:** świeża kopia z Firebase i ostatni import | nowe liczby zgodne, kopia odtworzona na drugim urządzeniu, zgoda autora | draft |
+
+## Stage 4 — The marshmallow figure
+
+| # | Zadanie | Gotowe, gdy | Status |
+|---|---|---|---|
+| ISSUE-024 | Arkusz póz ludka na siatce pikseli | autor zatwierdził postać **przed** kodem animacji | draft |
+| ISSUE-025 | Scena na ekranie głównym z ostatnio widzianymi | płynna na telefonie autora, zatrzymana przy wyłączonych animacjach | draft |
+| ISSUE-026 | Puste ekrany, start, ikona aplikacji | żadnego obrazu z Midjourney w aplikacji | draft |
+
+## Stage 5 — MCP
+
+| # | Zadanie | Gotowe, gdy | Status |
+|---|---|---|---|
+| ISSUE-027 | Najnowsza kopia na komputerze bez ręcznej pracy | komputer czyta wczorajszą kopię | draft |
+| ISSUE-028 | Serwer MCP tylko do odczytu | Claude Code odpowiada na pytania o osoby, spotkania, notatki i zdjęcia | draft |
+| ISSUE-029 | Opisywanie zdjęć na komputerze i paczka do telefonu | autor zatwierdza paczkę w telefonie, nic nie wchodzi po cichu | draft |
+
+## Parked — each wakes up on an event
+
+| Pomysł | Budzi się, gdy |
+|---|---|
+| „Tego dnia" sprzed lat | po przejściu autor wraca do historii rzadziej niż raz w miesiącu (H4) |
+| Własny rytm znajomości | autor zauważy, że kogoś zaniedbał, a aplikacja milczała |
+| Spotkanie ze zdjęć (data i miejsce ze zdjęcia) | ISSUE-017 gotowe i autor dodaje spotkania z galerii w ręku |
+| Pełne wykresy ze starej aplikacji | autorowi zabraknie ich przy ISSUE-016 |
+| Wspólna historia jako plik do wysłania | pierwsze „wyślij mi to" po pokazaniu |
+| Kopia zdjęć plik po pliku | kopia przekroczy 500 MB |
+| Wyłączenie Firebase i kluczy administratora | trzy miesiące po przejściu, odtworzenie sprawdzone **i** wiadomo, czy są tam inne konta |
+
+## Non-code — author
+
+| Co | Kiedy | Status |
+|---|---|---|
+| Skopiować folder z kopią danych w drugie miejsce | przed etapem 1 | **zrobione 2026-12-14** |
+| Uzupełnić brakujące daty urodzin w starej aplikacji | przed ISSUE-023 | ready |
+| Zainstalować Dysk Google na komputerze | przed ISSUE-027 | draft |

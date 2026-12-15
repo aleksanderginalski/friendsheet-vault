@@ -143,3 +143,6 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
 - Kroki i `PRAGMA user_version` idą w jednej transakcji. Przerwana zmiana zostawia starą wersję w całości, a przerwane tworzenie — pusty plik.
 - **Schemat v1 jest punktem odniesienia** dla testów każdej następnej wersji.
 - **Żadna zmiana schematu nie trafia na telefon z prawdziwymi danymi, zanim nie ma migawki sprzed zmiany** ([[ISSUE-007-restore]]).
+  **2026-12-15:** mechanizm jest. Start aplikacji, zanim otworzy bazę w starszej wersji, zapisuje `pre-update/friendsheet-vN.db` obok bazy.
+  Zostają 3 najnowsze; migawka jest poza kopią, odciskiem i odtworzeniem. Odtworzenie migruje kopię w katalogu tymczasowym, nigdy na
+  żywej bazie.

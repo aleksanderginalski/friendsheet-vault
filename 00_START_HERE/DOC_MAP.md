@@ -19,6 +19,6 @@ updated: 2026-12-15
 | `backlog/BACKLOG.md` | wszystkie zadania, statusy, parking | 2026-12-14 |
 | `backlog/issues/` | szczegóły zadań; dalsze pliki dopisuje `planning` | 2026-12-14 |
 | `04_ARCHITECTURE/` | `data-model.md` — model danych, tabele schematu, mapa pól starej kopii · `backup-format.md` — format pliku kopii, kontrakt na lata, i jak otworzyć kopię bez aplikacji ([[ISSUE-006-backup]]) · `decisions/` — ADR-y (co najmniej trzy opcje, po akceptacji tylko dopisywanie). Powód: pierwszy model danych ([[ISSUE-003-data-model]]) | 2026-12-15 |
-| `05_DESIGN/` | specyfikacje ekranów, po jednym pliku na ekran (`stan-danych.md`, `konfiguracja-kopii.md`); od ISSUE-008 także `brand/` na wytyczne stylu. Powód: pierwsza specyfikacja ekranu ([[ISSUE-005-data-state-screen]]) | 2026-12-15 |
+| `05_DESIGN/` | specyfikacje ekranów, po jednym pliku na ekran (`stan-danych.md`, `konfiguracja-kopii.md`, `odtworzenie.md`); od ISSUE-008 także `brand/` na wytyczne stylu. Powód: pierwsza specyfikacja ekranu ([[ISSUE-005-data-state-screen]]) | 2026-12-15 |
 
 **Powstaną, gdy będą potrzebne:** `07_RETRO/` (pierwsze retro).

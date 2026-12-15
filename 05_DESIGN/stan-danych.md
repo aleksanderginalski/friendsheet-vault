@@ -1,20 +1,21 @@
 ---
 screen: "Stan danych"
-tasks: ["[[ISSUE-005-data-state-screen]]", "[[ISSUE-006-backup]]"]
+tasks: ["[[ISSUE-005-data-state-screen]]", "[[ISSUE-006-backup]]", "[[ISSUE-007-restore]]"]
 journey-step: "n/a — ekran techniczny spoza ścieżki z PROJECT_BRIEF §3a; pilnuje, żeby dane przeżyły (§1) i żeby import przed przejściem dało się sprawdzić (Architecture: import wielokrotny)"
-mockup: "makieta-stan-danych.html (ISSUE-005) i makieta-kopia.html (ISSUE-006) w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwałe)"
+mockup: "makieta-stan-danych.html (ISSUE-005), makieta-kopia.html (ISSUE-006) i makieta-odtworzenie.html (ISSUE-007) w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwałe)"
 updated: 2026-12-15
 ---
 
 # Stan danych — specyfikacja
 
-> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (następne: [[ISSUE-007-restore]]).
+> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (następne: ISSUE-008 — polskie etykiety dostępności i etykiety
+> „Wszystkich tabel”, wiersz w `BACKLOG.md`).
 > Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: ekran „Stan danych” Grobinga (`grobing-code/lib/app/data_state_screen.dart`).
 
 ## Purpose
 Na tym ekranie autor sam sprawdza, czy aplikacja ma wszystkie dane. Widzi liczby, wersję bazy, odcisk danych i datę ostatniej kopii. Stąd też wczytuje kopię
 pierwszej wersji i zaraz potem widzi liczby z pliku obok liczb w aplikacji. Od [[ISSUE-006-backup]] stąd też włącza kopię zapasową, robi ją na żądanie i widzi,
-czy ostatnia próba się udała.
+czy ostatnia próba się udała. Od [[ISSUE-007-restore]] tu wraca aplikacja po odtworzeniu z kopii i mówi, co odtworzono (#1a).
 
 ## Navigation
 - **Wejście:** menu ⋮ w górnym pasku ekranu startowego → „Stan danych” (D1 = A, autor 2026-12-15).
@@ -22,6 +23,8 @@ czy ostatnia próba się udała.
 - **Okno wyboru pliku** jest systemowym oknem Androida „Otwórz”, bez wtyczki, jak `documents.dart` Grobinga. Zamknięcie okna bez wyboru wraca na ekran bez
   zmian i bez komunikatu.
 - **„Skonfiguruj kopię” i „Skonfiguruj kopię od nowa”** prowadzą na [[konfiguracja-kopii]]. Po powrocie ekran czyta sekcję kopii od nowa.
+- **Odtworzenie z kopii** ([[ISSUE-007-restore]]) nie ma wejścia na tym ekranie. Jest w menu ⋮ ekranu startowego, pod „Stanem danych” (D17,
+  [[odtworzenie]] O2). Po odtworzeniu aplikacja wczytuje się od nowa i otwiera ten ekran z komunikatem #1a; „wstecz” prowadzi na ekran startowy.
 - **Niezapisany wpis:** n/a. Ekran nic nie wpisuje.
 
 ## Elements in order
@@ -30,6 +33,7 @@ Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, od
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|
 | 1 | Pasek: „Stan danych” i strzałka wstecz | pasek | wstecz | — | — | Grobing |
+| 1a | **Komunikat po odtworzeniu** ([[ISSUE-007-restore]]): panel nad sekcją „Dane w aplikacji”, tylko po wejściu z [[odtworzenie]]. Po sukcesie panel jak wynik wczytania (#12) z ikoną ✓, po błędzie za punktem zatwierdzenia panel w kolorze uwagi z ikoną. Teksty niżej. Żyje do wyjścia z ekranu | panel | — | ukryty | — | Grobing (`notice`) · [[odtworzenie]] O7 |
 | 2 | Nagłówek „Dane w aplikacji” | tekst | — | — | — | — |
 | 3 | Osiem liczb w kolejności z warunku: Spotkania · Notatki · Osoby · Pary · Aktywności · Tematy · Grupy · Zdjęcia. Etykieta po lewej, liczba po prawej. Każda liczba to liczba wierszy tabeli (`meetings`, `notes`, `persons`, `pairs`, `activities`, `topics`, `friend_groups`, `media`) z tego samego odczytu co odcisk (`readDataState`) | lista | — | 0 przy pustej bazie | — | warunek 1 |
 | 4 | Wersja bazy (`PRAGMA user_version`) | wiersz | — | 1 | — | Scope |
@@ -59,6 +63,17 @@ Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, od
   błędu, bez treści.
 - **Kopia zapasowa w toku** ([[ISSUE-006-backup]]): wczytanie i kopia nie idą naraz. Gdy w chwili wczytania trwa kopia w tle, wynik to odmowa
   z jedynym problemem „Trwa kopia w tle — spróbuj za chwilę.” (tekst Grobinga). Nazwa pliku jest w panelu tylko wtedy, gdy plik już wybrano.
+
+**Teksty komunikatu po odtworzeniu (#1a)** ([[ISSUE-007-restore]], teksty Grobinga `restore_screen.dart` → `_notice`). Zdania jedno pod drugim:
+1. **Co odtworzono:** najnowszy stan → „✓ Odtworzono kopię z RRRR-MM-DD GG:MM.”; starszy dzień → „✓ Odtworzono stan z RRRR-MM-DD z kopii
+   z RRRR-MM-DD GG:MM.”
+2. **Odcisk:** „Odcisk danych w kopii: <16 znaków> — ten sam co niżej.” Po przeniesieniu do nowszej wersji bazy: „Dane przeniesione z wersji N
+   do M, więc odcisk niżej różni się od odcisku w kopii (<16 znaków>).”
+3. **Kopia zapasowa** (zależy od decyzji `planning` o kopii po odtworzeniu, wzór Grobing D3): „Kopia działa jak dotąd: ten sam klucz, ten sam
+   plik.” · „Kopia działa dalej tym samym kluczem, do pliku, z którego odtworzono.” · „Kopia nie jest skonfigurowana: Dysk nie pozwolił
+   zapisywać do tego pliku. Skonfiguruj ją niżej — nowa konfiguracja utworzy nowy klucz.”
+4. **Błąd za punktem zatwierdzenia** (zamiast 1–3, panel w kolorze uwagi): „Odtworzenie zostało przerwane: <komunikat> Aplikacja wczytała dane
+   od nowa — sprawdź odcisk danych.”
 
 **Komunikaty nieudanej kopii** ([[ISSUE-006-backup]], teksty Grobinga `backup_service.dart`). Po polsku, bez ścieżek, treści plików i hasła. Te same
 na tym ekranie (#8, zdanie 1) i na [[konfiguracja-kopii]] (#9):
@@ -90,6 +105,8 @@ Nowy komunikat dopisuje `dev` w tym samym tonie: co się stało i co zrobić. Pr
 | zamknięte okno wyboru | ekran bez zmian, bez komunikatu |
 | drugie dotknięcie „Wczytaj kopię”, zanim okno systemu zasłoni ekran | nic się nie dzieje i wygląd się nie zmienia. **2026-12-15 (przegląd ISSUE-005, U4):** wcześniej drugie dotknięcie dawało odmowę „okno wyboru pliku jest już otwarte”, która zostawała po zamknięciu okna |
 | tryb ciemny | te same role kolorów z motywu ciemnego, a kontrast zmierzony niżej. Telefon decyduje o trybie (`ThemeMode.system`, jak dziś) |
+| po odtworzeniu ([[ISSUE-007-restore]]) | nad „Danymi w aplikacji” panel #1a z ✓: co odtworzono, odcisk „ten sam co niżej”, zdanie o kopii zapasowej. Niżej liczby i odcisk odtworzonych danych. Panel znika po wyjściu z ekranu |
+| odtworzenie przerwane za punktem zatwierdzenia | panel #1a w kolorze uwagi z ikoną i zdaniem 4. Niżej liczby i odcisk danych, które aplikacja wczytała: stare albo nowe w całości |
 | tryb pokazywania | n/a. Ekran nie pokazuje notatek, imion ani nazw, a komunikaty importu nie zawierają wartości z pliku. Tryb pokazywania przyjdzie dopiero w ISSUE-020 |
 
 ## Sketch
@@ -194,6 +211,8 @@ z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
 | [[ISSUE-006-backup]] 3 Stan sprzed wskazanego dnia | n/a na tym ekranie | odzyskanie na komputerze (warunek 4); w aplikacji to [[ISSUE-007-restore]]. #7a mówi, jak daleko wstecz sięga kopia |
 | [[ISSUE-006-backup]] 4 Plik otwiera się na komputerze | n/a na tym ekranie | [[konfiguracja-kopii]] #3 mówi, jakie trzy rzeczy są potrzebne |
 | [[ISSUE-006-backup]] 5 Nieudana kopia na „Stanie danych” | #8 zdanie (1) | data próby i powód w kontenerze uwagi, aż do następnej udanej kopii; także po nieudanej kopii w tle |
+| [[ISSUE-007-restore]] 1 Ten sam odcisk i te same liczby na drugim urządzeniu | #1a, #3, #5 | po odtworzeniu panel mówi „ten sam co niżej”; liczby i odcisk porównuje się z telefonem źródłowym. Reszta warunków na [[odtworzenie]] |
+| [[ISSUE-007-restore]] 2 Przerwane odtworzenie nie rusza danych | #1a zdanie 4 | błąd za punktem zatwierdzenia: aplikacja wczytana od nowa, panel każe sprawdzić odcisk |
 
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
@@ -212,6 +231,7 @@ z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
 | D13 | Nieudana próba w tym samym kontenerze uwagi co wiek kopii (#8), zdanie nad zdaniem; „Kopia już trwa.” osobno pod przyciskiem (#8d) | Jeden znak ostrzeżenia na sekcję, a nie dwa obok siebie. Nieudana próba jest najpilniejsza, więc stoi pierwsza. Uwaga trwa do następnej udanej kopii, więc nieudaną kopię w tle też widać (warunek 5). „Kopia już trwa” to nie nieudana kopia, więc nie trafia do uwagi | — |
 | D14 | Przycisk „Zrób kopię teraz” (Grobing) | Przed „Wczytaj kopię” autor może zrobić kopię tego, co jest. `qa` sprawdza kopię bez czekania na Androida | nikt go nie użyje do ISSUE-023 → zostaje tylko w wersji testowej |
 | D16 | Uwaga o kopii **tylko na tym ekranie**, jak chce warunek 5 | Ekran startowy jest dziś pusty, a aplikacja trafi na telefon autora dopiero w ISSUE-022. Sygnał gdzie indziej to rozszerzenie zakresu | ISSUE-009 da ekranowi startowemu spotkania; wtedy pytanie, czy nieudana albo stara kopia ma być widoczna i tam (do zapisania przy tamtym zadaniu) |
+| D17 | **„Odtwórz z kopii” nie na tym ekranie**, tylko w menu ⋮ ekranu startowego ([[ISSUE-007-restore]]) | Na świeżym telefonie ten ekran pokazuje „Uwaga: kopii jeszcze nie było” i „Skonfiguruj kopię”, które prowadzą do nowego klucza zamiast do odtworzenia. Lekcja Grobinga z przeglądu ISSUE-022. Szczegóły: [[odtworzenie]] O2 | ekran ustawień w późniejszym zadaniu → oba wejścia przenoszą się tam |
 | D15 | Dwa zdania o Dysku i terminie kopii w tle (#7b), przeniesione z Grobinga | Aplikacja bez internetu nie wie, kiedy plik trafił do chmury (Grobing ADR-004); bez tego zdania „udana kopia” obiecywałaby więcej, niż wie. Termin kopii w tle wynika z planu (Grobing: ok. 10 min po zmianie, przy dłuższej pracy co godzinę) | — |
 
 ## Open

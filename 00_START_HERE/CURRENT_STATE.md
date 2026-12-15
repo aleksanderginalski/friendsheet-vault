@@ -14,24 +14,24 @@ updated: 2026-12-15
 MVP.
 
 ## In progress
-Nic.
+Nic. **Etap 1 (dane) zamknięty** — ostatnie było [[ISSUE-007-restore]] na prawdziwych danych.
 
 ## Next
-[[ISSUE-007-restore]] — odtworzenie i migawka przed zmianą bazy. Zamyka etap 1; format kopii i jej odczyt na komputerze już są.
+ISSUE-008 — styl: 2–3 kierunki z ludkiem, jasny i ciemny, makieta dodawania (pierwsze zadanie etapu 2; wiersz w `BACKLOG.md` zbiera też
+drobiazgi z przeglądów ekranów).
 
 ## Recently done
-- [[ISSUE-006-backup]] (2026-12-15) — szyfrowana kopia do Dysku, w tle, ze stanami z 30 dni; nowy ekran „Konfiguracja kopii”, kopia systemu
-  Android wyłączona. Kopia z prawdziwych danych otwarta na komputerze oficjalnym `age`: ten sam odcisk co w ISSUE-004.
-- [[ISSUE-005-data-state-screen]] (2026-12-15) — ekran „Stan danych” (⋮ na ekranie startowym) z wczytaniem kopii pierwszej wersji. Prawdziwa
-  kopia wczytana przyciskiem na jednorazowym emulatorze: 17 liczb zgodnych, ten sam odcisk co w ISSUE-004.
-- [[ISSUE-004-import]] (2026-12-15) — import z kopii Firebase: na prawdziwej kopii liczby = RECON, pole po polu 0 różnic, ten sam odcisk
-  przy powtórce.
+- [[ISSUE-007-restore]] (2026-12-15) — odtworzenie z kopii w dwóch krokach (otwórz i sprawdź → wybierz stan, także z dnia), ⋮ → „Odtwórz
+  z kopii”, migawka bazy przed zmianą schematu. Prawdziwa kopia odtworzona przez ekran na jednorazowym emulatorze: ten sam odcisk co
+  w ISSUE-004.
+- [[ISSUE-006-backup]] (2026-12-15) — szyfrowana kopia do Dysku, w tle, ze stanami z 30 dni; ekran „Konfiguracja kopii”.
+- [[ISSUE-005-data-state-screen]] (2026-12-15) — ekran „Stan danych” z wczytaniem kopii pierwszej wersji.
 
 ## Waiting for the author
 Nic blokującego. Kopia klucza przesyłania — w BACKLOG → *Non-code — author*, przed ISSUE-022.
 
 ## Retro
-6 z 10 zamkniętych zadań.
+7 z 10 zamkniętych zadań.
 
 ## Until the switch (ISSUE-023)
 Spotkania wpisuje się **tylko w starej aplikacji**. Nowa dostaje je importem, który można powtarzać. Starej aplikacji nie odinstalowywać.

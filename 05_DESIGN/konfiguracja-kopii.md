@@ -8,8 +8,8 @@ updated: 2026-12-15
 
 # Konfiguracja kopii — specyfikacja
 
-> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (następne: [[ISSUE-007-restore]], jeśli odtworzenie użyje tych
-> samych tekstów). Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: `grobing-code/lib/app/backup_setup_screen.dart` (Grobing
+> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia. [[ISSUE-007-restore]] go nie zmienia: [[odtworzenie]] pożycza
+> stąd tylko tekst kroku ze scryptem i komunikat „Trwa kopia w tle”. Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: `grobing-code/lib/app/backup_setup_screen.dart` (Grobing
 > ISSUE-008) — teksty i kolejność kroków przeniesione, wygląd domyślny Material jak [[stan-danych]].
 
 ## Purpose

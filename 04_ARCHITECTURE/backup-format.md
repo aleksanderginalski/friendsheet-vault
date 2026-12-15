@@ -67,7 +67,15 @@ W PowerShellu 5.1 wynik `age` zapisuj przez `-o`, nie przez `>`: przekierowanie 
 - „Ostatnia udana kopia” znaczy: Dysk w telefonie przyjął plik, a nie: plik jest już w chmurze.
 - Zapis przerwany w połowie może zostawić w Dysku niepełny plik do następnej udanej kopii; stany zostają w telefonie.
 - Jeden stan na dzień: wcześniejsza wersja z tego samego dnia przepada przy następnej kopii tego dnia.
-- Dwa telefony piszące do jednego pliku: wygrywa ostatni zapis (jak w Grobingu).
+- Dwa telefony piszące do jednego pliku: wygrywa ostatni zapis (jak w Grobingu). **Od [[ISSUE-007-restore]]** świeży telefon po odtworzeniu
+  pisze dalej tym samym kluczem do pliku, z którego odtworzono (Grobing D3), więc stary telefon, jeśli jeszcze żyje i robi kopie, nadpisuje
+  ten sam plik.
+- **Odtworzenie** ([[ISSUE-007-restore]]) czyta v1; kopia nowszego formatu albo schematu jest odrzucana z prośbą o aktualizację. Zastępuje
+  dane w całości. Stan z dnia wraca razem ze zdjęciami **tej** kopii, bo stanów zdjęć z dawnych dni kopia nie ma.
+- **Stany dni po odtworzeniu** = suma stanów telefonu i kopii (w tym samym dniu wygrywa kopia), 30 najnowszych. Świeży telefon dostaje więc
+  historię kopii, a następna kopia jej nie zetrze.
+- Po odtworzeniu plik w Dysku trzyma stan sprzed odtworzenia do pierwszej kopii w tle (ok. 10 min ciszy). Zastąpionych danych telefon nie
+  zachowuje (decyzja D3 = A w [[ISSUE-007-restore]]).
 
 ## Evidence
 Z [[ISSUE-006-backup]] → *Verification* (2026-12-15):
@@ -77,3 +85,10 @@ Z [[ISSUE-006-backup]] → *Verification* (2026-12-15):
 - kopia z prawdziwych danych (testowy klucz, tylko na komputerze): odcisk `a27902c2d1f15ef1…` = ISSUE-004, liczby = RECON, niezależny SQLite
   w Pythonie `integrity_check` ok;
 - rozmiar: wymyślona kopia w rozmiarze prawdziwej, 31 stanów → tar 17,33 MB, **tar.gz 5,31 MB**; prawdziwa z jednym stanem 0,46 MB.
+
+Z [[ISSUE-007-restore]] → *Verification* (2026-12-15), **odtworzenie w aplikacji**:
+- kopia zapisana na jednym emulatorze, odtworzona przez ekran na drugim: odcisk = źródło; plik kopii przed i po odtworzeniu ten sam
+  (SHA-256);
+- kopia z prawdziwych danych (testowy klucz), odtworzona przez ekran na jednorazowym emulatorze: odcisk **`a27902c2d1f15ef1`** = ISSUE-004,
+  osiem liczb = [[RECON]];
+- stan z wybranego dnia: odcisk po odtworzeniu = `history[].data_fingerprint` tego dnia (testy i emulator).

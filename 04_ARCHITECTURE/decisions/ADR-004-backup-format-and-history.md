@@ -67,3 +67,8 @@ accepted — 2026-12-15. Autor przyjął na stopie #1 [[ISSUE-006-backup]] (D1 =
 ## Follow-ups
 - **2026-12-15 — zmierzone w [[ISSUE-006-backup]]** (krok 0 i *Verification*): baza w rozmiarze prawdziwej 0,56 MB; kopia z 31 stanami po gzipie
   **5,31 MB** (próg obalenia 50 MB daleko); 30 stanów w telefonie ok. **17 MB**, a nie 30–45 MB z *Consequences*. Decyzja bez zmian.
+- **2026-12-15 — pkt 4 zrobiony w [[ISSUE-007-restore]]:** odtworzenie stanu z wybranego dnia działa w aplikacji, w dwóch krokach. Najpierw
+  „Otwórz kopię” sprawdza plik i pokazuje dni z liczbami, potem „Odtwórz stan z …” zastępuje dane.
+  - Stan ze starszego schematu przechodzi migracje w katalogu tymczasowym. Sprawdzone na syntetycznej v2, więc obalenie z *Consequences*
+    („odtworzenie nie umie stanu dnia ze starszym schematem → v2”) nie zaszło.
+  - Stany dni z kopii trafiają po odtworzeniu do telefonu ([[backup-format]] → *Known limits*). Decyzja bez zmian.

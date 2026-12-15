@@ -3,7 +3,7 @@ title: "Friendsheet — Document Map"
 type: meta
 status: active
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Document Map
@@ -18,5 +18,6 @@ updated: 2026-12-14
 | `00_START_HERE/kickoff/` | `GOAL` (słowa autora, zamrożone, **tylko lokalnie** — poza gitem) · `RECON` (stan starej aplikacji) · `PROJECT_BRIEF` (po co, zakres, zasady) · `SESSION_STATE` (decyzje) | 2026-12-14 |
 | `backlog/BACKLOG.md` | wszystkie zadania, statusy, parking | 2026-12-14 |
 | `backlog/issues/` | szczegóły zadań; dalsze pliki dopisuje `planning` | 2026-12-14 |
+| `04_ARCHITECTURE/` | `data-model.md` — model danych, tabele schematu, mapa pól starej kopii · `decisions/` — ADR-y (co najmniej trzy opcje, po akceptacji tylko dopisywanie). Powód: pierwszy model danych ([[ISSUE-003-data-model]]) | 2026-12-15 |
 
-**Powstaną, gdy będą potrzebne:** `04_ARCHITECTURE/` (ISSUE-003) · `05_DESIGN/` (ISSUE-008) · `07_RETRO/` (pierwsze retro).
+**Powstaną, gdy będą potrzebne:** `05_DESIGN/` (ISSUE-008) · `07_RETRO/` (pierwsze retro).

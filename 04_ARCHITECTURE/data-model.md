@@ -1,0 +1,145 @@
+---
+title: "Friendsheet — Data model"
+type: data-model
+status: active
+source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
+ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]"]
+created: 2026-12-15
+updated: 2026-12-15
+---
+
+# Friendsheet — Data model
+
+> **Żywy dom modelu danych.** Zmiana modelu trafia tutaj, a zmiana schematu w kodzie idzie razem z migracją (*Schema changes* niżej).
+> **Przyjęty przez autora 2026-12-15** na stopie #1 [[ISSUE-003-data-model]]. Wzór: model Grobinga (jego `04_ARCHITECTURE/data-model.md`), czyli
+> zdjęcie jako rekord z łączami, reguły w ścieżkach zapisu, schemat każdej wersji zapisany w repo.
+> ⚠️ Bez imion, nazw i treści: tu są tylko pola i liczby.
+
+## Stack
+
+- SQLite przez `drift` **2.34.0** na `sqlite3` (^3.5.2), który dołącza własny SQLite. `drift` i `drift_dev` są przypięte **parą**, bo przypięty
+  Flutter 3.41.1 trzyma `analyzer` na 10.x. To pomiar Grobinga na tym samym SDK (jego ADR-005), wzięty bez zmian.
+- **Chwile jako tekst ISO-8601 w UTC z mikrosekundami, dzień spotkania jako data kalendarzowa** ([[ADR-002-meeting-day-and-instants]]).
+- Klucze obce włączone przy każdym otwarciu. Usunięcie osoby, która ma spotkania, kończy się błędem, a nie cichym osieroceniem danych.
+- Wartości z ustalonego zbioru (waga) są w kodzie, nie w `CHECK`: nowa wartość nie wymaga przebudowy tabeli (zasada Grobinga).
+
+```mermaid
+erDiagram
+    MEETING ||--o{ NOTE : "has, in order"
+    MEETING ||--o{ MEETING_PERSON : "who was there"
+    PERSON ||--o{ MEETING_PERSON : "was at"
+    MEETING ||--o{ MEETING_ACTIVITY : "what"
+    ACTIVITY ||--o{ MEETING_ACTIVITY : "done at"
+    ACTIVITY |o--o{ ACTIVITY : "parent of (two levels)"
+    PERSON ||--o{ NICKNAME : "has, in order"
+    PERSON |o--o| PAIR : "is in at most one"
+    FRIEND_GROUP ||--o{ GROUP_MEMBER : has
+    PERSON ||--o{ GROUP_MEMBER : "is in"
+    TOPIC ||--|{ TOPIC_PERSON : "is for"
+    PERSON ||--o{ TOPIC_PERSON : "has"
+    MEDIA ||--o{ MEETING_MEDIA : "shown at"
+    MEDIA ||--o{ PERSON_MEDIA : "shows"
+    MEETING ||--o{ MEETING_MEDIA : has
+    PERSON ||--o{ PERSON_MEDIA : has
+```
+
+## Entities
+
+| Encja | Niesie | Dlaczego taki kształt |
+|---|---|---|
+| **Meeting** | nazwa · **dzień** (data kalendarzowa, bez godziny) · waga · utworzone · poprawione | dzień to nie chwila: zapisany jako chwila przesuwa się o dobę ze strefą czasu ([[ADR-002-meeting-day-and-instants]]) |
+| **Note** | spotkanie · kolejność · tekst | osobny rekord, nie jeden długi tekst: notatki dopisuje się później (ISSUE-011) i po kolei |
+| **Person** | imię · nazwisko (puste dozwolone) · urodziny jako miesiąc i dzień, **bez roku** · utworzona | stara aplikacja nie zna roku urodzenia |
+| **Nickname** | osoba · kolejność · tekst | kilka ksywek na osobę, kolejność ze starej zostaje |
+| **Pair** | dwie osoby · od kiedy razem | **jeden rekord na parę** — w starej ten sam fakt był zapisany dwa razy ([[ADR-003-pair-as-one-record]]) |
+| **Activity** | nazwa · ikona (klucz ze starej aplikacji) · rodzic · czy do wyboru przy spotkaniu · utworzona | drzewo o dwóch poziomach; spotkanie może wskazać oba poziomy |
+| **FriendGroup** | nazwa · ikona · członkowie po kolei · utworzona | `friend_groups`, bo `groups` jest słowem kluczowym SQLite |
+| **Topic** | tekst · kiedy wrócić (`context_label`) · utworzony · zarchiwizowany kiedy | **jeden temat może dotyczyć kilku osób** (łącze `topic_persons`). Import v1 daje każdemu tematowi jedną osobę i niczego nie scala ([[ISSUE-003-data-model]] → *Technical Notes*) |
+| **Media** | ścieżka pliku względem folderu zdjęć | zdjęcie jako rekord, a spotkanie i osoba mają do niego **łącza z kolejnością**. To kształt, do którego Grobing doszedł po przebudowie (jego ADR-009). Kadr, tło i data zdjęcia dojdą migracją z ekranem (ISSUE-017, ISSUE-018) |
+
+Każdy rekord przeniesiony ze starej aplikacji ma `legacy_id` — identyfikator dokumentu Firestore ([[ADR-001-record-identity]]). Notatka
+i ksywka nie miały własnego: ich stary adres to identyfikator rodzica i miejsce na liście (`position`).
+
+## Tables in `friendsheet.db` — schema v1
+
+> Dla kogoś, kto czyta kopię bez aplikacji. Kolumny i ograniczenia są w samej bazie (`SELECT sql FROM sqlite_master`), a wersja
+> w `PRAGMA user_version`. Każde `id` to liczba nadawana przez bazę. Każde `position` liczy się od 0. Tekst wpisu (notatki, ksywki,
+> tematu) jest w kolumnie `content`, nie `text`: generowany pomocnik testów `drift` nie kompiluje się z kolumną `text` ([[ISSUE-003-data-model]] → *Dev report*).
+
+| Tabela | Kolumny | Ograniczenia |
+|---|---|---|
+| `meetings` | `id` · `legacy_id` · `name` · `day` (`RRRR-MM-DD`) · `weight` · `created_at` · `updated_at` | `legacy_id` unikalny · `day` to prawdziwa data |
+| `notes` | `id` · `meeting_id` · `position` · `content` | jedno miejsce na liście na spotkanie |
+| `persons` | `id` · `legacy_id` · `first_name` · `last_name` · `birth_month` · `birth_day` · `created_at` | miesiąc i dzień urodzin oba albo żaden, w zakresie kalendarza |
+| `nicknames` | `person_id` · `position` · `content` | klucz: osoba + miejsce |
+| `pairs` | `id` · `person_a_id` · `person_b_id` · `linked_at` | `person_a_id` < `person_b_id`; każda kolumna unikalna |
+| `meeting_persons` | `meeting_id` · `person_id` · `position` | osoba raz na spotkaniu; indeks po osobie |
+| `activities` | `id` · `legacy_id` · `name` · `icon` · `parent_id` · `is_selectable` · `created_at` | `parent_id` → `activities` |
+| `meeting_activities` | `meeting_id` · `activity_id` · `position` | aktywność raz na spotkaniu |
+| `friend_groups` | `id` · `legacy_id` · `name` · `icon` · `created_at` | |
+| `group_members` | `group_id` · `person_id` · `position` | osoba raz w grupie |
+| `topics` | `id` · `legacy_id` · `content` · `context_label` · `created_at` · `archived_at` | w archiwum ⇔ `archived_at` niepuste |
+| `topic_persons` | `topic_id` · `person_id` | |
+| `media` | `id` · `relative_path` | ścieżka unikalna |
+| `meeting_media` · `person_media` | `meeting_id` / `person_id` · `media_id` · `position` | zdjęcie raz przy spotkaniu albo osobie |
+
+Indeksy: `meeting_persons(person_id)` (wspólna historia) i `meetings(day)` (lista spotkań). Następne dojdą razem z zapytaniami, które ich
+potrzebują.
+
+## Map — old field → new place
+
+> Kopia z 2026-12-14 (`firebase-konto.json` w folderze danych) sprawdzona skryptem, który wypisuje tylko ścieżki pól, typy i liczby.
+> **Każde pole z kopii jest w tej tabeli:** ma miejsce albo powód pominięcia. Import ([[ISSUE-004-import]]) zgłasza każde pole spoza niej.
+
+**Zasady odczytu:** brak pola = `null` = pusta lista (kopia ma wszystkie trzy formy, znaczą to samo) · chwila to `seconds` + `nanoseconds`,
+w kopii zawsze pełne mikrosekundy · stary identyfikator to ostatni człon `path` dokumentu · kolejność list zostaje w `position`.
+
+| Źródło | Pole | Nowe miejsce |
+|---|---|---|
+| spotkanie | `name` · `weight` · `createdAt` · `updatedAt` | `meetings.name` · `weight` · `created_at` · `updated_at` |
+| | `date` | `meetings.day`: **dzień w polskim kalendarzu** (CET/CEST). Godzina wypada ([[ADR-002-meeting-day-and-instants]], D1 w zadaniu) |
+| | `participantIds[]` | `meeting_persons`, kolejność z listy; pusta lista = spotkanie bez uczestników, przyjęte |
+| | `categoryIds[]` | `meeting_activities`, kolejność z listy |
+| | `notes[]` | `notes`, po jednym wierszu na element, kolejność z listy |
+| osoba | `firstName` · `lastName` · `createdAt` | `persons.first_name` · `last_name` · `created_at` |
+| | `nicknames[]` | `nicknames`, kolejność z listy |
+| | `birthDayMonth` (`MM-DD`) | `persons.birth_month` · `birth_day` |
+| | `partnerId` · `partnerLinkedAt` | jeden wiersz `pairs` na parę wskazującą się nawzajem; `linked_at` (w kopii ta sama chwila po obu stronach) |
+| temat (pod osobą) | `text` · `contextLabel` · `createdAt` | `topics.content` · `context_label` · `created_at` |
+| | `isArchived` · `archivedAt` | `topics.archived_at`; w kopii jedno bez drugiego nie występuje |
+| | osoba z `path` | `topic_persons` |
+| aktywność | `name` · `iconIdentifier` · `parentCategoryId` · `isSelectableAsActivity` · `createdAt` | `activities.name` · `icon` · `parent_id` · `is_selectable` · `created_at` |
+| grupa | `name` · `iconIdentifier` · `personIds[]` · `createdAt` | `friend_groups.name` · `icon` · `group_members` (kolejność) · `created_at` |
+| każdy dokument | `path` | `legacy_id` |
+
+**Pominięte, z powodem:**
+
+| Pole | Powód |
+|---|---|
+| `userId` (wszędzie) · `linkedUserId` (osoba) | konta Firebase; nowa aplikacja nie ma kont ani logowania (brief → *Won't*) |
+| `isGlobal` · `copiedFromId` (aktywność) | wspólne szablony aktywności dla wielu kont; `copiedFromId` wskazuje poza kopię, `isGlobal` jest wszędzie fałszem |
+| `sharing_tokens` (cała kolekcja) | udostępnianie między kontami (brief → *Won't*) |
+| pole dokumentu konta (data onboardingu) | ekran powitalny starej aplikacji |
+| `createTime` · `updateTime` · `exists` · `collections` (każdy dokument) | stan techniczny chmury, nie wpis autora. „Poprawione” spotkania jest we własnym `updatedAt` i zostaje; tematy przechodzą przez `collections` osoby |
+| godzina w `date` spotkania | stara aplikacja ma tylko wybór daty i nigdy nie pokazuje godziny ([[ADR-002-meeting-day-and-instants]]) |
+| znacznik typu przy każdej chwili | format pliku kopii, nie dane |
+| koperta pliku: `project` · `startedAt` · `finishedAt` · `counts` · `legacyRootDocuments` (pusty) | opis samej kopii; `counts` to liczby kontrolne dla importu |
+
+Plik kopii zostaje nietknięty w folderze danych, więc nic z listy wyżej nie znika na dobre.
+
+## Rules that are not tables
+
+Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza je przed zapisem:
+- waga z ciągu 1, 2, 3, 5, 8, 13, 21 · nazwa spotkania niepusta, najwyżej 50 znaków;
+- drzewo aktywności ma dwa poziomy: rodzic nie ma rodzica;
+- **osoba jest w najwyżej jednej parze**, niezależnie od kolumny. `UNIQUE` pilnuje tylko jednej kolumny naraz ([[ADR-003-pair-as-one-record]]);
+- `position` na każdej liście to 0, 1, 2… bez dziur.
+
+## Schema changes
+
+- **Zmiana schematu = migracja, nigdy „usuń i stwórz od nowa”.** Każda wersja ma krok migracji testowany z poprzedniej i zapis schematu
+  w `friendsheet-code/drift_schemas/`. Wersja bez kroku kończy się błędem przy otwarciu, zamiast skasować dane. Baza nowsza niż aplikacja
+  też się nie otworzy.
+- Kroki i `PRAGMA user_version` idą w jednej transakcji. Przerwana zmiana zostawia starą wersję w całości, a przerwane tworzenie — pusty plik.
+- **Schemat v1 jest punktem odniesienia** dla testów każdej następnej wersji.
+- **Żadna zmiana schematu nie trafia na telefon z prawdziwymi danymi, zanim nie ma migawki sprzed zmiany** ([[ISSUE-007-restore]]).

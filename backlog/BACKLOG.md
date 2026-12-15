@@ -22,7 +22,7 @@ updated: 2026-12-15
 
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
-| [[ISSUE-003-data-model]] | Model danych i schemat v1 | każde pole ze starej bazy ma miejsce albo zapisany powód pominięcia | draft |
+| [[ISSUE-003-data-model]] | Model danych i schemat v1 | każde pole ze starej bazy ma miejsce albo zapisany powód pominięcia | **done 2026-12-15** |
 | [[ISSUE-004-import]] | Import z kopii Firebase | liczby kontrolne zgodne, porównanie pole po polu bez różnic | draft |
 | [[ISSUE-005-data-state-screen]] | Ekran „Stan danych" | autor sam widzi liczby i porównuje je z kopią | draft |
 | [[ISSUE-006-backup]] | Kopia zapasowa ze stanami z 30 dni | kopia robi się w tle i otwiera się na komputerze bez aplikacji | draft |
@@ -51,7 +51,7 @@ updated: 2026-12-15
 | ISSUE-019 | Wspólna historia: osoby, para, grupa, „co najmniej N z M" | liczby jak w prototypie na komputerze | draft |
 | ISSUE-020 | Tryb pokazywania, bez notatek, także na telewizorze | żadna notatka nie pojawia się w tym trybie (test) | draft |
 | ISSUE-021 | Widget urodzin na pulpicie | dziś, do 7 dni naprzód, do 2 dni wstecz; zmienia się o północy bez otwierania aplikacji | draft |
-| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET | draft |
+| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET · z [[ISSUE-003-data-model]]: baza otwiera się na telefonie (dołączony SQLite `arm64-v8a`; emulator to `x86_64`) | draft |
 | **ISSUE-023** | **PRZEJŚCIE:** świeża kopia z Firebase i ostatni import | nowe liczby zgodne, kopia odtworzona na drugim urządzeniu, zgoda autora | draft |
 
 ## Stage 4 — The marshmallow figure

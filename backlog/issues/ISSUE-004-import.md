@@ -4,7 +4,7 @@ type: issue
 stage: 1
 priority: MUST
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # ISSUE-004 — Import z kopii Firebase
@@ -33,6 +33,15 @@ Aplikacja wczytuje plik pełnej kopii konta i buduje z niego bazę. Import możn
 - Skrypty, które zrobiły i porównały kopię 2026-12-14, leżą w folderze kopii, w podfolderze `narzedzia`. Tym samym skryptem powstanie
   świeża kopia w ISSUE-023. Plik źródłowy jest tylko czytany, nigdy zmieniany.
 - Po imporcie działa na danych każda funkcja dodana później, więc błąd tutaj wychodzi najdrożej.
+- **Z [[ISSUE-003-data-model]] (2026-12-15):**
+  - mapa pól, zasady odczytu (brak pola = `null` = pusta lista) i lista pominiętych są w [[data-model]] → *Map*;
+  - **dzień spotkania liczy się według polskiego kalendarza (CET/CEST), nigdy według strefy urządzenia.** Emulator chodzi w UTC, a 83
+    spotkania różnią się dniem w UTC i w Polsce ([[ADR-002-meeting-day-and-instants]]);
+  - `id` nadawane w kolejności `createdAt`, potem `legacy_id` ([[ADR-001-record-identity]]);
+  - pary z wzajemnych `partnerId` ([[ADR-003-pair-as-one-record]]);
+  - **sprawdzić przed zapisem reguły, których nie pilnuje SQL:** waga z ciągu, nazwa do 50 znaków, dwa poziomy drzewa, osoba w jednej parze;
+  - pierwsze otwarcie bazy przez aplikację na Androidzie jest tutaj;
+  - na kształt prawdziwej kopii: `dart run tool/copy_shape.dart <plik>` (same nazwy pól i liczby).
 
 ## Dependencies
 | Dependency | Type | Status |

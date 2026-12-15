@@ -11,6 +11,8 @@ updated: 2026-12-15
 > Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia. [[ISSUE-007-restore]] go nie zmienia: [[odtworzenie]] pożycza
 > stąd tylko tekst kroku ze scryptem i komunikat „Trwa kopia w tle”. Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: `grobing-code/lib/app/backup_setup_screen.dart` (Grobing
 > ISSUE-008) — teksty i kolejność kroków przeniesione, wygląd domyślny Material jak [[stan-danych]].
+> **Stałe teksty ekranu (`lib/app/`): twarde spacje po jednoliterowych słowach** („a”, „i”, „o”, „u”, „w”, „z”) — nie zostają na końcu linii
+> (2026-12-15, [[ISSUE-030-review-fixes]]). Komunikaty z `lib/backup/` (np. powód nieudanej kopii) jeszcze nie — sprawa w `BACKLOG.md` → *Parked*.
 
 ## Purpose
 Tu autor raz włącza kopię zapasową: wpisuje hasło i wskazuje w Dysku Google miejsce na plik klucza i plik kopii. Ekran zaraz robi pierwszą

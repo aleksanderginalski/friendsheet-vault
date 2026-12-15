@@ -9,6 +9,9 @@ updated: 2026-12-15
 # Odtwórz z kopii — specyfikacja
 
 > Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia. Prawdą o ekranie jest ten plik; makieta to podgląd.
+> **Stałe teksty ekranu (`lib/app/`): twarde spacje po jednoliterowych słowach** („a”, „i”, „o”, „u”, „w”, „z”) — nie zostają na końcu linii
+> (2026-12-15, [[ISSUE-030-review-fixes]]). Komunikaty z `lib/backup/` i `lib/import/` (odmowy, etykiety tabeli wyniku) jeszcze nie —
+> sprawa w `BACKLOG.md` → *Parked*.
 > Wzór: `grobing-code/lib/app/restore_screen.dart` (Grobing ISSUE-009) — teksty, kroki, komunikaty odmowy, ostrzeżenie przy telefonie
 > z danymi. Wygląd domyślny Material jak [[stan-danych]] i [[konfiguracja-kopii]]. **Nowość względem Grobinga:** wybór stanu z jednego
 > z dni zapisanych w kopii ([[ADR-004-backup-format-and-history]] pkt 4), więc odtworzenie ma dwa kroki: najpierw otwarcie kopii, potem
@@ -40,7 +43,7 @@ udanym otwarciu i zastępuje elementy #5–#10 elementami #11–#23.
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|
 | 1 | Pasek „Odtwórz z kopii” ze strzałką wstecz | pasek | wstecz | — | — | Grobing |
-| 2 | Zdanie: „Odtworzenie zastępuje dane w telefonie danymi z kopii. Potrzebne są trzy rzeczy: plik kopii (friendsheet-kopia.age), plik klucza (friendsheet-klucz.age) i hasło.” | tekst | — | — | — | Grobing · nazwy plików z [[backup-format]] |
+| 2 | Zdanie: „Odtworzenie zastępuje dane w telefonie danymi z kopii. Potrzebne są trzy rzeczy: plik kopii (friendsheet-kopia.age), plik klucza (friendsheet-klucz.age) i hasło.” **Łącznik w nazwach plików nierozdzielający** — przy tekście 200 % nazwa nie łamie się w środku (2026-12-15, [[ISSUE-030-review-fixes]]) | tekst | — | — | — | Grobing · nazwy plików z [[backup-format]] |
 | 3 | Zdanie: „Najpierw aplikacja otwiera kopię i ją sprawdza: hasło, sumy kontrolne, spójność bazy, liczby i odcisk danych. Potem pokazuje, co jest w kopii. Do tej chwili nic w telefonie się nie zmienia.” | tekst | — | — | — | Grobing · dwa kroki = O1 |
 | 4 | Zdanie pomocnicze: „Na nowym telefonie folder Dysku w oknie wyboru bywa przez kilka minut pusty. Wtedy dotknij lupy u góry okna i wpisz »friendsheet«. Kopia zrobiona przed chwilą na innym telefonie może jeszcze nie być w chmurze.” | tekst | — | — | — | Grobing SPIKE-003 (M6) · Grobing ISSUE-009, uwaga 2 `qa` |
 | **Faza 1** | | | | | | |
@@ -53,9 +56,9 @@ udanym otwarciu i zastępuje elementy #5–#10 elementami #11–#23.
 | **Faza 2** | | | | | | |
 | 11 | Wiersze „Plik kopii” i „Plik klucza” z nazwą i rozmiarem, bez przycisków; pod nimi przycisk tekstowy „Wybierz inne pliki” | wiersze i przycisk | wraca do fazy 1 z wybranymi plikami i pustym hasłem; rozpakowana kopia jest usuwana | — | — | O10 |
 | 12 | Nagłówek „W kopii” | tekst | — | — | — | — |
-| 13 | Wiersz „Kopia z”: `RRRR-MM-DD GG:MM` (`created_at` w czasie telefonu) i dopisek „dziś”, „wczoraj” albo „N dni temu”, jak [[stan-danych]] #7. **2026-12-15 (przegląd ISSUE-007):** dopisek stoi pod datą, wyrównany do prawej, bo należy do wartości, a nie do etykiety (uwaga z przeglądu ISSUE-006; na [[stan-danych]] #7 poprawka czeka w wierszu ISSUE-008) | wiersz | — | — | — | Grobing (komunikat „Odtworzono kopię z dnia …”) |
+| 13 | Wiersz „Kopia z”: `RRRR-MM-DD GG:MM` (`created_at` w czasie telefonu) i dopisek „dziś”, „wczoraj” albo „N dni temu”, jak [[stan-danych]] #7. **2026-12-15 (przegląd ISSUE-007):** dopisek stoi pod datą, wyrównany do prawej, bo należy do wartości, a nie do etykiety (uwaga z przeglądu ISSUE-006; na [[stan-danych]] #7 poprawione w [[ISSUE-030-review-fixes]]) | wiersz | — | — | — | Grobing (komunikat „Odtworzono kopię z dnia …”) |
 | 14 | Wiersz „Stany bazy w kopii”: „N dni, od RRRR-MM-DD”, ta sama etykieta i ten sam zapis co [[stan-danych]] #7a | wiersz | — | — | — | [[stan-danych]] D12 |
-| 15 | Wiersz „Stan z dnia”: „RRRR-MM-DD · najnowszy” albo sam dzień; z prawej ⌄. Cały wiersz jest celem dotyku 48 dp. Przy jednym stanie w kopii bez ⌄ i nieaktywny. **2026-12-15 (przegląd ISSUE-007):** wartość zajmuje do 60 % szerokości wiersza, jak wiersze #13–#14; przy połowie szerokości „2026-12-15 · najnowszy” łamało się już przy zwykłym tekście | wiersz z wyborem | otwiera arkusz #16 | najnowszy dzień | — | [[ADR-004-backup-format-and-history]] pkt 4 · O3 |
+| 15 | Wiersz „Stan z dnia”: „RRRR-MM-DD · najnowszy” albo sam dzień; z prawej ⌄. Cały wiersz jest celem dotyku 48 dp. Przy jednym stanie w kopii bez ⌄ i nieaktywny. **2026-12-15 (przegląd ISSUE-007):** wartość zajmuje do 60 % szerokości wiersza, jak wiersze #13–#14; przy połowie szerokości „2026-12-15 · najnowszy” łamało się już przy zwykłym tekście. **2026-12-15 ([[ISSUE-030-review-fixes]]):** dopisek „· najnowszy” w `onSurfaceVariant`, data w `onSurface` — także w arkuszu #16 | wiersz z wyborem | otwiera arkusz #16 | najnowszy dzień | — | [[ADR-004-backup-format-and-history]] pkt 4 · O3 |
 | 16 | **Arkusz „Stan z dnia”** (od dołu ekranu): lista dni od najnowszego, każdy dzień z przyciskiem wyboru (radio). Pod datą liczby tego stanu: „spotkania N · notatki N · osoby N”. Najnowszy ma dopisek „najnowszy”. Uszkodzony stan jest nieaktywny i ma dopisek „stan uszkodzony” (O9) | arkusz z listą | dotknięcie dnia wybiera go i zamyka arkusz | zaznaczony bieżący wybór | — | O3 · O5 |
 | 17 | Tabela ośmiu liczb wybranego stanu: kolumna „w kopii” obok kolumny „w telefonie”, w kolejności z [[stan-danych]] #3 (`dataStateMainCounts`). Wiersz z różnicą dostaje znak ≠, **ale tylko wtedy, gdy w telefonie są dane**: przy pustym telefonie różni się prawie każdy wiersz i znak nic nie mówi (makieta, 2026-12-15). Układ przy powiększonym tekście jak [[stan-danych]] #12 | tabela | — | — | — | O4 · warunek 1 |
 | 18 | Wiersze „Wersja bazy” (wersja stanu) i „Odcisk danych” (pierwsze 16 znaków odcisku stanu z manifestu, krój o stałej szerokości) | wiersze | — | — | — | warunki 1 i 3 · [[stan-danych]] #4–#5 |

@@ -8,8 +8,10 @@ updated: 2026-12-15
 
 # Stan danych — specyfikacja
 
-> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (następne: ISSUE-008 — polskie etykiety dostępności i etykiety
-> „Wszystkich tabel”, wiersz w `BACKLOG.md`).
+> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (ostatnio: [[ISSUE-030-review-fixes]] — #6 usunięte, #7 dopisek
+> pod datą, polskie etykiety dostępności, twarde spacje; następne: wygląd z ISSUE-008).
+> **Stałe teksty ekranu (`lib/app/`): twarde spacje po jednoliterowych słowach** („a”, „i”, „o”, „u”, „w”, „z”) — nie zostają na końcu linii
+> (2026-12-15, [[ISSUE-030-review-fixes]]). Komunikaty z `lib/backup/` i `lib/import/` jeszcze nie — sprawa w `BACKLOG.md` → *Parked*.
 > Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: ekran „Stan danych” Grobinga (`grobing-code/lib/app/data_state_screen.dart`).
 
 ## Purpose
@@ -38,8 +40,8 @@ Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, od
 | 3 | Osiem liczb w kolejności z warunku: Spotkania · Notatki · Osoby · Pary · Aktywności · Tematy · Grupy · Zdjęcia. Etykieta po lewej, liczba po prawej. Każda liczba to liczba wierszy tabeli (`meetings`, `notes`, `persons`, `pairs`, `activities`, `topics`, `friend_groups`, `media`) z tego samego odczytu co odcisk (`readDataState`) | lista | — | 0 przy pustej bazie | — | warunek 1 |
 | 4 | Wersja bazy (`PRAGMA user_version`) | wiersz | — | 1 | — | Scope |
 | 5 | Odcisk danych: pierwsze 16 znaków, krój o stałej szerokości. Pod nim zdanie: „Ten sam odcisk znaczy te same dane — co do litery i co do zdjęcia.” | wiersz i tekst | — | — | — | warunek 2, Scope · zdanie = decyzja projektowa |
-| 6 | „Wszystkie tabele”, zwinięte. Po rozwinięciu: 15 tabel pod polskimi nazwami i „Pliki zdjęć”. Tabela spoza listy pojawia się na końcu pod nazwą techniczną (wzór Grobinga) | lista rozwijana | dotknięcie rozwija i zwija | zwinięte | — | decyzja D2 |
-| 7 | Nagłówek „Kopia zapasowa”; wiersz „Ostatnia udana kopia”: `RRRR-MM-DD GG:MM` w czasie telefonu albo „jeszcze nie było”. Po kopii zrobionej w tle dopisek „(w tle)” przy dacie. Przy świeżej kopii drobny dopisek („dziś”, „wczoraj”, „N dni temu”) | wiersz | — | „jeszcze nie było” | — | warunek 4 · „(w tle)”: Grobing, warunek 1 [[ISSUE-006-backup]] |
+| 6 | ~~„Wszystkie tabele”~~ — **usunięte 2026-12-15** ([[ISSUE-030-review-fixes]], D2: przy żadnym odtworzeniu nie była potrzebna). Odcisk dalej liczy 15 tabel i pliki zdjęć | — | — | — | — | decyzja D2 |
+| 7 | Nagłówek „Kopia zapasowa”; wiersz „Ostatnia udana kopia”: `RRRR-MM-DD GG:MM` w czasie telefonu albo „jeszcze nie było”. Po kopii zrobionej w tle dopisek „(w tle)” przy dacie. Przy świeżej kopii drobny dopisek („dziś”, „wczoraj”, „N dni temu”) **pod datą, wyrównany do prawej** — należy do wartości, nie do etykiety (2026-12-15, [[ISSUE-030-review-fixes]]; jak [[odtworzenie]] #13) | wiersz | — | „jeszcze nie było” | — | warunek 4 · „(w tle)”: Grobing, warunek 1 [[ISSUE-006-backup]] |
 | 7a | Wiersz „Stany bazy w kopii”: „N dni, od RRRR-MM-DD” — ile dziennych stanów ma ostatnia udana kopia i z którego dnia jest najstarszy. Tylko po pierwszej udanej kopii | wiersz | — | ukryty | — | decyzja D12 · warunek 2 [[ISSUE-006-backup]] |
 | 7b | Dwa zdania pomocnicze, tylko przy skonfigurowanej kopii: „Kopia jest zapisana w Dysku na telefonie. Do chmury wysyła ją aplikacja Dysk — Friendsheet nie widzi, kiedy.” · „Kopia w tle: <termin z planu>; dokładny termin wyznacza Android.” | tekst | — | ukryte | — | Grobing (ADR-004, SPIKE-003) · brief *Bez dostępu do internetu* · decyzja D15 |
 | 8 | **Uwaga**: jeden kontener z ikoną ostrzeżenia, słowem „Uwaga:” i zdaniami jedno pod drugim, w tej kolejności. (1) **Nieudana próba**, gdy ostatnia próba jest późniejsza niż ostatnia udana kopia: „ostatnia próba kopii (RRRR-MM-DD GG:MM) nie powiodła się: <powód>” — powód z listy *Komunikaty nieudanej kopii*. (2) **Wiek**: brak kopii: „kopii jeszcze nie było. Dane w aplikacji nie mają kopii poza telefonem.” Kopia starsza niż 7 dni: „ostatnia kopia ma N dni. Zmiany z tego czasu nie mają kopii poza telefonem.” | tekst | — | widoczna, gdy jest zdanie (1) albo (2) | — | warunek 4 · warunek 5 [[ISSUE-006-backup]] · „brak kopii” = D3 · jeden kontener = D13 |
@@ -127,12 +129,11 @@ Nowy komunikat dopisuje `dev` w tym samym tonie: co się stało i co zrobić. Pr
 │ Wersja bazy                      1 │
 │ Odcisk danych     3f9c0b7e5a12d4c8 │
 │ Ten sam odcisk znaczy te same dane │
-│ Wszystkie tabele                 ⌄ │
 │ ────────────────────────────────── │
 │ Kopia zapasowa                     │
 │ Ostatnia udana kopia               │
 │            2026-12-12 14:02 (w tle)│
-│ 3 dni temu                         │
+│                         3 dni temu │
 │ Stany bazy w kopii                 │
 │              12 dni, od 2026-12-03 │
 │ Kopia jest zapisana w Dysku na     │
@@ -195,7 +196,7 @@ nowych tokenów nie ma. Role:
 | `outline` / `surface` (obrys przycisków, element ≥ 3:1) — [[ISSUE-006-backup]] | 4,33:1 | 5,87:1 |
 
 Wszystkie pary tekstu przekraczają 4,5:1, obrys przekracza 3:1. **Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)) mają przycisk,
-nagłówek „Wszystkie tabele”, pozycja menu i strzałka wstecz, a od [[ISSUE-006-backup]] także #8a–#8c (`minimumSize` 48 dp jak „Wczytaj kopię”). Zapewnia to domyślne `MaterialTapTargetSize.padded`. Przegląd `ui` przed stopem #2 liczy kontrast
+pozycja menu i strzałka wstecz, a od [[ISSUE-006-backup]] także #8a–#8c (`minimumSize` 48 dp jak „Wczytaj kopię”). Zapewnia to domyślne `MaterialTapTargetSize.padded`. Przegląd `ui` przed stopem #2 liczy kontrast
 z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
 
 ## Criteria → element
@@ -217,7 +218,7 @@ z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
 |---|---|---|---|
-| D2 | „Wszystkie tabele” zwinięte pod ośmioma liczbami | Odcisk liczy 15 tabel i pliki zdjęć. Gdy odcisk na telefonie i na komputerze się nie zgadza (kopia [[ISSUE-006-backup]], odtworzenie [[ISSUE-007-restore]]), trzeba zobaczyć, w której tabeli. Zwinięte, bo na co dzień liczy się osiem liczb | nikt nie rozwinie listy do zamknięcia ISSUE-007 → usunąć |
+| D2 | „Wszystkie tabele” zwinięte pod ośmioma liczbami | Odcisk liczy 15 tabel i pliki zdjęć. Gdy odcisk na telefonie i na komputerze się nie zgadza (kopia [[ISSUE-006-backup]], odtworzenie [[ISSUE-007-restore]]), trzeba zobaczyć, w której tabeli. Zwinięte, bo na co dzień liczy się osiem liczb | nikt nie rozwinie listy do zamknięcia ISSUE-007 → usunąć. **Zamknięte 2026-12-15:** przy odtworzeniach ISSUE-007 lista nie była potrzebna → usunięta w [[ISSUE-030-review-fixes]] |
 | D3 | Brak kopii daje tę samą uwagę co kopia starsza niż 7 dni. „Starsza niż 7 dni” to więcej niż 7 × 24 h od chwili kopii, bez względu na strefę | Brak kopii to najgorszy przypadek warunku 4. Zmęczenie alarmem nie grozi: aplikacja trafi na telefon autora w ISSUE-022, a kopia przyjdzie wcześniej, w ISSUE-006. **2026-12-15 ([[ISSUE-006-backup]]):** pod uwagą o braku kopii stoi „Skonfiguruj kopię” (#8a), więc uwaga od razu mówi, co zrobić | autor uzna uwagę za szum przy stopie #2 |
 | D4 | **Bez okna „czy na pewno?”** przed wczytaniem | Okno wyboru pliku już jest świadomym krokiem, a jego zamknięcie nic nie robi. Import jest „wszystko albo nic” i odmawia, gdy w aplikacji jest coś, czego plik nie odtworzy ([[ISSUE-004-import]]). Do przejścia wszystko w aplikacji da się odtworzyć z pliku | ISSUE-009: wpisy zrobione w nowej aplikacji; wtedy tamto zadanie decyduje o ponownym imporcie |
 | D5 | Wynik pokazuje nazwę i rozmiar pliku oraz czas wczytywania | Nazwa: autor może mieć kilka kopii i widzi, którą wczytał. Czas: *Technical Notes* zadania każą zmierzyć czas importu prawdziwej kopii, a na telefonie (ISSUE-022) autor zobaczy go bez logów | — (tanie); znika razem z przyciskiem po przejściu |

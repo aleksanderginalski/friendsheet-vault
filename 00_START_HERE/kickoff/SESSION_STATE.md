@@ -5,7 +5,7 @@ status: active
 track: 2
 lifecycle: done
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Session State
@@ -26,6 +26,11 @@ updated: 2026-12-14
 - **D-010 (agent, do zmiany na życzenie):** na start kopia w jednym pliku, z historią 30 dni; kopia zdjęć plik po pliku dopiero powyżej 500 MB.
 - **D-011 (2026-12-14, autor):** aplikacja zostaje na GitHubie publicznie, jako portfolio; dane nigdy. Blokada danych przeniesiona z ISSUE-002 do
   ISSUE-001, żeby działała przed pierwszą publikacją.
+- **D-012 (2026-12-15, autor, przy ISSUE-008):** cel postaci przewodniej — **model wyjściowy awatarów znajomych**, „jak Steve z Minecrafta”
+  (awatary robi autor), w stylu osadników z Settlers II, do wizualizacji statystyk. Najpierw prototyp ISSUE-031 (wymyśleni znajomi w jednej
+  statystyce), potem decyzja o zakresie briefu (*Should*: „ludek w pixel arcie”) i o stylu aplikacji (ISSUE-008). Powód: osiem rund szkiców
+  maskotki nie trafiło, bo pytanie dotyczyło systemu awatarów, nie jednej postaci ([[kierunki]] → *End goal of the figure*). D-004 bez zmian
+  do wyniku prototypu.
 
 ## Open questions
 - [ ] Czy w projekcie Firebase są konta innych osób — przed wyłączaniem czegokolwiek.

@@ -31,3 +31,6 @@ plus jedna nowa rzecz: historia.
 - **Wyłączyć kopię systemową Androida** (z [[ISSUE-002-code-repo]], 2026-12-15). Android sam wysyła dane aplikacji na Dysk Google, także bez
   uprawnienia internetu, czyli poza naszą szyfrowaną kopią. Wzór z Grobinga: `android:allowBackup="false"` oraz reguły `dataExtractionRules`
   wykluczające każdą domenę w `cloud-backup` i `device-transfer`, z testem. Musi być gotowe, zanim prawdziwe dane trafią do aplikacji na telefonie.
+- **Z [[ISSUE-005-data-state-screen]] (2026-12-15):** ekran „Stan danych” ma już sekcję „Kopia zapasowa” — wiersz „Ostatnia udana kopia”
+  i regułę `backupWarning` (brak kopii albo więcej niż 7 × 24 h → uwaga; `lib/app/data_state_screen.dart`). Parametr `lastBackupAt` jest dziś
+  `null`. To zadanie podaje datę ostatniej udanej kopii i, przez `ui` ([[stan-danych]]), dokłada widok nieudanej kopii (warunek 5).

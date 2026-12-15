@@ -4,7 +4,7 @@ type: issue
 stage: 1
 priority: MUST
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # ISSUE-006 — Kopia zapasowa ze stanami z 30 dni
@@ -28,3 +28,6 @@ plus jedna nowa rzecz: historia.
 - **Dlaczego historia:** kopia Grobinga nadpisuje jeden plik, więc kopia zepsutych danych zastępuje dobrą. Sama baza to szacunkowo 1–2 MB (kopia tekstowa ma 1,3 MB), więc 30 stanów po kompresji
   nie zmienia rozmiaru w odczuwalny sposób.
 - Format ma pozwolić komputerowi czytać kopię bez wpisywania hasła za każdym razem (ISSUE-027): `planning` sprawdza drugiego odbiorcę klucza.
+- **Wyłączyć kopię systemową Androida** (z [[ISSUE-002-code-repo]], 2026-12-15). Android sam wysyła dane aplikacji na Dysk Google, także bez
+  uprawnienia internetu, czyli poza naszą szyfrowaną kopią. Wzór z Grobinga: `android:allowBackup="false"` oraz reguły `dataExtractionRules`
+  wykluczające każdą domenę w `cloud-backup` i `device-transfer`, z testem. Musi być gotowe, zanim prawdziwe dane trafią do aplikacji na telefonie.

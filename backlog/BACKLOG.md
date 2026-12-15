@@ -3,7 +3,7 @@ title: "Friendsheet — Backlog"
 type: backlog
 status: active
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Backlog
@@ -16,7 +16,7 @@ updated: 2026-12-14
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
 | [[ISSUE-001-agents-repo]] | Repo agentów, blokada danych osobowych, publikacja na GitHubie | `/pm` startuje; blokada odrzuca próbny plik z danymi; przegląd zrobiony przed pierwszym pushem | **done 2026-12-14** |
-| [[ISSUE-002-code-repo]] | Publiczne repo kodu, identyfikator i nazwa aplikacji | pusta aplikacja na emulatorze, README do pokazania | draft |
+| [[ISSUE-002-code-repo]] | Publiczne repo kodu, identyfikator i nazwa aplikacji | pusta aplikacja na emulatorze, README do pokazania | **done 2026-12-15** |
 
 ## Stage 1 — Data (riskiest first)
 
@@ -51,7 +51,7 @@ updated: 2026-12-14
 | ISSUE-019 | Wspólna historia: osoby, para, grupa, „co najmniej N z M" | liczby jak w prototypie na komputerze | draft |
 | ISSUE-020 | Tryb pokazywania, bez notatek, także na telewizorze | żadna notatka nie pojawia się w tym trybie (test) | draft |
 | ISSUE-021 | Widget urodzin na pulpicie | dziś, do 7 dni naprzód, do 2 dni wstecz; zmienia się o północy bez otwierania aplikacji | draft |
-| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane | draft |
+| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET | draft |
 | **ISSUE-023** | **PRZEJŚCIE:** świeża kopia z Firebase i ostatni import | nowe liczby zgodne, kopia odtworzona na drugim urządzeniu, zgoda autora | draft |
 
 ## Stage 4 — The marshmallow figure
@@ -80,6 +80,8 @@ updated: 2026-12-14
 | Pełne wykresy ze starej aplikacji | autorowi zabraknie ich przy ISSUE-016 |
 | Wspólna historia jako plik do wysłania | pierwsze „wyślij mi to" po pokazaniu |
 | Kopia zdjęć plik po pliku | kopia przekroczy 500 MB |
+| Zrzuty w README z wymyślonymi osobami (wyjątek dla obrazów w strażniku, `.gitignore` i testach) — D3 z [[ISSUE-002-code-repo]] | pierwszy ekran z wymyślonymi osobami (ISSUE-009) |
+| „Go" automatem (autor, 2026-12-15): agent sam zakłada repo, robi `git init`, `remote add` i pierwszy push, gdy przegląd plików nie ma wątpliwości, a blokada danych przechodzi. Zmiana w `git-autonomy-boundary.md`, `command-guard.ps1` i jego testach | następne nowe repo (np. serwer MCP, etap 5) |
 | Wyłączenie Firebase i kluczy administratora | trzy miesiące po przejściu, odtworzenie sprawdzone **i** wiadomo, czy są tam inne konta |
 
 ## Non-code — author
@@ -89,3 +91,4 @@ updated: 2026-12-14
 | Skopiować folder z kopią danych w drugie miejsce | przed etapem 1 | **zrobione 2026-12-14** |
 | Uzupełnić brakujące daty urodzin w starej aplikacji | przed ISSUE-023 | ready |
 | Zainstalować Dysk Google na komputerze | przed ISSUE-027 | draft |
+| Kopia klucza przesyłania i haseł w zaszyfrowanym miejscu, poza komputerem (README kodu → *Podpis wydania*) | przed ISSUE-022 | ready |

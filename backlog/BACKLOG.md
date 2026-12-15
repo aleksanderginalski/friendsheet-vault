@@ -25,15 +25,15 @@ updated: 2026-12-15
 | [[ISSUE-003-data-model]] | Model danych i schemat v1 | każde pole ze starej bazy ma miejsce albo zapisany powód pominięcia | **done 2026-12-15** |
 | [[ISSUE-004-import]] | Import z kopii Firebase | liczby kontrolne zgodne, porównanie pole po polu bez różnic | **done 2026-12-15** |
 | [[ISSUE-005-data-state-screen]] | Ekran „Stan danych" | autor sam widzi liczby i porównuje je z kopią | **done 2026-12-15** |
-| [[ISSUE-006-backup]] | Kopia zapasowa ze stanami z 30 dni | kopia robi się w tle i otwiera się na komputerze bez aplikacji | draft |
+| [[ISSUE-006-backup]] | Kopia zapasowa ze stanami z 30 dni | kopia robi się w tle i otwiera się na komputerze bez aplikacji | **done 2026-12-15** |
 | [[ISSUE-007-restore]] | Odtworzenie i migawka przed zmianą bazy | drugie urządzenie pokazuje ten sam odcisk danych | draft |
 
 ## Stage 2 — Daily logging
 
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
-| ISSUE-008 | Styl: 2–3 kierunki z ludkiem, jasny i ciemny, makieta dodawania | autor wybrał kierunek; zmierzone dotknięcia w starej aplikacji i na makiecie (H2) · z [[ISSUE-005-data-state-screen]]: polskie etykiety dostępności Material (`flutter_localizations`; dziś „Back”, „Dismiss menu”) · rozwinięte „Wszystkie tabele” na „Stanie danych” powtarzają etykiety ośmiu liczb | draft |
-| ISSUE-009 | Szybkie dodawanie spotkania: ostatnio widziani, para i grupa jednym dotknięciem | typowe spotkanie (3 osoby) szybciej niż w starej · z [[ISSUE-004-import]]: rozstrzygnąć, co ponowny import robi z wpisami z nowej aplikacji — dziś odmawia przy rekordzie bez `legacy_id`, ale nie widzi notatek ani łączy dopisanych do rekordów z importu | draft |
+| ISSUE-008 | Styl: 2–3 kierunki z ludkiem, jasny i ciemny, makieta dodawania | autor wybrał kierunek; zmierzone dotknięcia w starej aplikacji i na makiecie (H2) · z [[ISSUE-005-data-state-screen]]: polskie etykiety dostępności Material (`flutter_localizations`; dziś „Back”, „Dismiss menu”) · rozwinięte „Wszystkie tabele” na „Stanie danych” powtarzają etykiety ośmiu liczb · z [[ISSUE-006-backup]] (przegląd `ui`): twarde spacje po jednoliterowych słowach w stałych tekstach („z / ostatnich”); dopisek „dziś” pod datą kopii, nie pod etykietą | draft |
+| ISSUE-009 | Szybkie dodawanie spotkania: ostatnio widziani, para i grupa jednym dotknięciem | typowe spotkanie (3 osoby) szybciej niż w starej · z [[ISSUE-004-import]]: rozstrzygnąć, co ponowny import robi z wpisami z nowej aplikacji — dziś odmawia przy rekordzie bez `legacy_id`, ale nie widzi notatek ani łączy dopisanych do rekordów z importu · z [[ISSUE-006-backup]] (D16): czy nieudana albo stara kopia ma być widoczna też na ekranie startowym | draft |
 | ISSUE-010 | Lista spotkań: szukanie, poprawianie, usuwanie z „Cofnij" | spotkanie sprzed lat znalezione po nazwie i osobie | draft |
 | ISSUE-011 | Notatki dopisywane od razu i później | spotkania bez notatki z ostatnich dni są pod ręką | draft |
 | ISSUE-012 | Osoby: lista, szczegóły, ksywki, urodziny | wszystko, co dziś da się zapisać o osobie | draft |
@@ -51,7 +51,7 @@ updated: 2026-12-15
 | ISSUE-019 | Wspólna historia: osoby, para, grupa, „co najmniej N z M" | liczby jak w prototypie na komputerze | draft |
 | ISSUE-020 | Tryb pokazywania, bez notatek, także na telewizorze | żadna notatka nie pojawia się w tym trybie (test) | draft |
 | ISSUE-021 | Widget urodzin na pulpicie | dziś, do 7 dni naprzód, do 2 dni wstecz; zmienia się o północy bez otwierania aplikacji | draft |
-| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET · z [[ISSUE-003-data-model]]: baza otwiera się na telefonie (dołączony SQLite `arm64-v8a`; emulator to `x86_64`) · z [[ISSUE-004-import]]: import przerwany zabiciem aplikacji na telefonie zostawia poprzednie dane (na komputerze sprawdzone na plikach z chwili przerwania) · z [[ISSUE-005-data-state-screen]]: wczytanie prawdziwej kopii przyciskiem na telefonie — czas na ekranie (emulator 3,5 s) i odczucie autora („Stan danych”, stop #2: „pomiń”) | draft |
+| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET · z [[ISSUE-003-data-model]]: baza otwiera się na telefonie (dołączony SQLite `arm64-v8a`; emulator to `x86_64`) · z [[ISSUE-004-import]]: import przerwany zabiciem aplikacji na telefonie zostawia poprzednie dane (na komputerze sprawdzone na plikach z chwili przerwania) · z [[ISSUE-005-data-state-screen]]: wczytanie prawdziwej kopii przyciskiem na telefonie — czas na ekranie (emulator 3,5 s) i odczucie autora („Stan danych”, stop #2: „pomiń”) · z [[ISSUE-006-backup]]: kopia do prawdziwego Dysku Google (na emulatorze były Pobrane) · kopia w tle na telefonie przy oszczędzaniu baterii · czas zabezpieczenia klucza na telefonie (emulator 30,9 s; tekst „do minuty” można wtedy zawęzić) · plik klucza otwarty oficjalnym `age` z hasłem wpisanym w terminalu · `aapt` na wydaniu: bez `INTERNET`, cztery uprawnienia WorkManagera | draft |
 | **ISSUE-023** | **PRZEJŚCIE:** świeża kopia z Firebase i ostatni import | nowe liczby zgodne, kopia odtworzona na drugim urządzeniu, zgoda autora · z [[ISSUE-005-data-state-screen]]: po przejściu przycisk „Wczytaj kopię” znika (D9) | draft |
 
 ## Stage 4 — The marshmallow figure
@@ -66,7 +66,7 @@ updated: 2026-12-15
 
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
-| ISSUE-027 | Najnowsza kopia na komputerze bez ręcznej pracy | komputer czyta wczorajszą kopię | draft |
+| ISSUE-027 | Najnowsza kopia na komputerze bez ręcznej pracy | komputer czyta wczorajszą kopię · z [[ISSUE-006-backup]]: bez wpisywania hasła za każdym razem — drugi odbiorca przy konfiguracji albo klucz odszyfrowany raz i trzymany na komputerze; format v1 pozwala na oba | draft |
 | ISSUE-028 | Serwer MCP tylko do odczytu | Claude Code odpowiada na pytania o osoby, spotkania, notatki i zdjęcia | draft |
 | ISSUE-029 | Opisywanie zdjęć na komputerze i paczka do telefonu | autor zatwierdza paczkę w telefonie, nic nie wchodzi po cichu | draft |
 
@@ -82,6 +82,7 @@ updated: 2026-12-15
 | Kopia zdjęć plik po pliku | kopia przekroczy 500 MB |
 | Zrzuty w README z wymyślonymi osobami (wyjątek dla obrazów w strażniku, `.gitignore` i testach) — D3 z [[ISSUE-002-code-repo]] | pierwszy ekran z wymyślonymi osobami (ISSUE-009) |
 | „Go" automatem (autor, 2026-12-15): agent sam zakłada repo, robi `git init`, `remote add` i pierwszy push, gdy przegląd plików nie ma wątpliwości, a blokada danych przechodzi. Zmiana w `git-autonomy-boundary.md`, `command-guard.ps1` i jego testach | następne nowe repo (np. serwer MCP, etap 5) |
+| Wektory C2SP modułu `age` w `flutter test` (z [[ISSUE-006-backup]]): pliki binarne, więc wymagają wyjątku w strażniku danych, `.gitignore` i testach strażnika — decyzja autora (`personal-data.md`). Dziś sprawdzane skryptem poza repo | następna zmiana modułu `age` albo wersji `cryptography` / `pointycastle` |
 | Wyłączenie Firebase i kluczy administratora | trzy miesiące po przejściu, odtworzenie sprawdzone **i** wiadomo, czy są tam inne konta |
 
 ## Non-code — author
@@ -92,3 +93,4 @@ updated: 2026-12-15
 | Uzupełnić brakujące daty urodzin w starej aplikacji | przed ISSUE-023 | ready |
 | Zainstalować Dysk Google na komputerze | przed ISSUE-027 | draft |
 | Kopia klucza przesyłania i haseł w zaszyfrowanym miejscu, poza komputerem (README kodu → *Podpis wydania*) | przed ISSUE-022 | ready |
+| Hasło kopii zapasowej zapisać poza telefonem i poza Dyskiem — bez niego kopii nie da się otworzyć ([[ISSUE-006-backup]], [[konfiguracja-kopii]]) | przy pierwszej konfiguracji kopii na telefonie (ISSUE-022) | draft |

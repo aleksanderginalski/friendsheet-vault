@@ -1,25 +1,27 @@
 ---
 screen: "Stan danych"
-tasks: ["[[ISSUE-005-data-state-screen]]"]
+tasks: ["[[ISSUE-005-data-state-screen]]", "[[ISSUE-006-backup]]"]
 journey-step: "n/a — ekran techniczny spoza ścieżki z PROJECT_BRIEF §3a; pilnuje, żeby dane przeżyły (§1) i żeby import przed przejściem dało się sprawdzić (Architecture: import wielokrotny)"
-mockup: "makieta-stan-danych.html w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwała)"
+mockup: "makieta-stan-danych.html (ISSUE-005) i makieta-kopia.html (ISSUE-006) w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwałe)"
 updated: 2026-12-15
 ---
 
 # Stan danych — specyfikacja
 
-> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (następne: [[ISSUE-006-backup]], [[ISSUE-007-restore]]).
+> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (następne: [[ISSUE-007-restore]]).
 > Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: ekran „Stan danych” Grobinga (`grobing-code/lib/app/data_state_screen.dart`).
 
 ## Purpose
 Na tym ekranie autor sam sprawdza, czy aplikacja ma wszystkie dane. Widzi liczby, wersję bazy, odcisk danych i datę ostatniej kopii. Stąd też wczytuje kopię
-pierwszej wersji i zaraz potem widzi liczby z pliku obok liczb w aplikacji.
+pierwszej wersji i zaraz potem widzi liczby z pliku obok liczb w aplikacji. Od [[ISSUE-006-backup]] stąd też włącza kopię zapasową, robi ją na żądanie i widzi,
+czy ostatnia próba się udała.
 
 ## Navigation
 - **Wejście:** menu ⋮ w górnym pasku ekranu startowego → „Stan danych” (D1 = A, autor 2026-12-15).
 - **Powrót:** strzałka w pasku albo systemowe „wstecz” prowadzi na ekran startowy. **W trakcie wczytywania kopii „wstecz” nie działa** (D7).
 - **Okno wyboru pliku** jest systemowym oknem Androida „Otwórz”, bez wtyczki, jak `documents.dart` Grobinga. Zamknięcie okna bez wyboru wraca na ekran bez
   zmian i bez komunikatu.
+- **„Skonfiguruj kopię” i „Skonfiguruj kopię od nowa”** prowadzą na [[konfiguracja-kopii]]. Po powrocie ekran czyta sekcję kopii od nowa.
 - **Niezapisany wpis:** n/a. Ekran nic nie wpisuje.
 
 ## Elements in order
@@ -33,8 +35,14 @@ Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, od
 | 4 | Wersja bazy (`PRAGMA user_version`) | wiersz | — | 1 | — | Scope |
 | 5 | Odcisk danych: pierwsze 16 znaków, krój o stałej szerokości. Pod nim zdanie: „Ten sam odcisk znaczy te same dane — co do litery i co do zdjęcia.” | wiersz i tekst | — | — | — | warunek 2, Scope · zdanie = decyzja projektowa |
 | 6 | „Wszystkie tabele”, zwinięte. Po rozwinięciu: 15 tabel pod polskimi nazwami i „Pliki zdjęć”. Tabela spoza listy pojawia się na końcu pod nazwą techniczną (wzór Grobinga) | lista rozwijana | dotknięcie rozwija i zwija | zwinięte | — | decyzja D2 |
-| 7 | Nagłówek „Kopia zapasowa”; wiersz „Ostatnia udana kopia”: `RRRR-MM-DD GG:MM` w czasie telefonu albo „jeszcze nie było”. Przy świeżej kopii drobny dopisek („dziś”, „wczoraj”, „N dni temu”) | wiersz | — | „jeszcze nie było” (do [[ISSUE-006-backup]] zawsze) | — | warunek 4 |
-| 8 | **Uwaga**: kontener z ikoną ostrzeżenia, słowo „Uwaga:” i zdanie. Brak kopii: „kopii jeszcze nie było. Dane w aplikacji nie mają kopii poza telefonem.” Kopia starsza niż 7 dni: „ostatnia kopia ma N dni. Zmiany z tego czasu nie mają kopii poza telefonem.” | tekst | — | widoczna, gdy kopii nie ma albo minęło więcej niż 7 × 24 h | — | warunek 4 · „brak kopii” = decyzja D3 |
+| 7 | Nagłówek „Kopia zapasowa”; wiersz „Ostatnia udana kopia”: `RRRR-MM-DD GG:MM` w czasie telefonu albo „jeszcze nie było”. Po kopii zrobionej w tle dopisek „(w tle)” przy dacie. Przy świeżej kopii drobny dopisek („dziś”, „wczoraj”, „N dni temu”) | wiersz | — | „jeszcze nie było” | — | warunek 4 · „(w tle)”: Grobing, warunek 1 [[ISSUE-006-backup]] |
+| 7a | Wiersz „Stany bazy w kopii”: „N dni, od RRRR-MM-DD” — ile dziennych stanów ma ostatnia udana kopia i z którego dnia jest najstarszy. Tylko po pierwszej udanej kopii | wiersz | — | ukryty | — | decyzja D12 · warunek 2 [[ISSUE-006-backup]] |
+| 7b | Dwa zdania pomocnicze, tylko przy skonfigurowanej kopii: „Kopia jest zapisana w Dysku na telefonie. Do chmury wysyła ją aplikacja Dysk — Friendsheet nie widzi, kiedy.” · „Kopia w tle: <termin z planu>; dokładny termin wyznacza Android.” | tekst | — | ukryte | — | Grobing (ADR-004, SPIKE-003) · brief *Bez dostępu do internetu* · decyzja D15 |
+| 8 | **Uwaga**: jeden kontener z ikoną ostrzeżenia, słowem „Uwaga:” i zdaniami jedno pod drugim, w tej kolejności. (1) **Nieudana próba**, gdy ostatnia próba jest późniejsza niż ostatnia udana kopia: „ostatnia próba kopii (RRRR-MM-DD GG:MM) nie powiodła się: <powód>” — powód z listy *Komunikaty nieudanej kopii*. (2) **Wiek**: brak kopii: „kopii jeszcze nie było. Dane w aplikacji nie mają kopii poza telefonem.” Kopia starsza niż 7 dni: „ostatnia kopia ma N dni. Zmiany z tego czasu nie mają kopii poza telefonem.” | tekst | — | widoczna, gdy jest zdanie (1) albo (2) | — | warunek 4 · warunek 5 [[ISSUE-006-backup]] · „brak kopii” = D3 · jeden kontener = D13 |
+| 8a | Przycisk „Skonfiguruj kopię”, obrysowany, na całą szerokość, pod uwagą. Tylko gdy kopia nie jest skonfigurowana | przycisk | otwiera [[konfiguracja-kopii]] | — | — | decyzja K1 z [[konfiguracja-kopii]] |
+| 8b | Przycisk „Zrób kopię teraz”, obrysowany, na całą szerokość. Tylko przy skonfigurowanej kopii. W trakcie: wskaźnik i „Robię kopię…” w miejscu przycisku | przycisk | robi kopię; wynik pojawia się w #7, #7a albo #8 | — | — | Grobing · decyzja D14 |
+| 8c | Przycisk tekstowy „Skonfiguruj kopię od nowa”. Tylko przy skonfigurowanej kopii | przycisk | otwiera [[konfiguracja-kopii]] z uwagą o nowym kluczu | — | — | Grobing · komunikaty błędów do niego odsyłają |
+| 8d | Komunikat pod #8b, gdy kopia nie mogła ruszyć, choć nie jest nieudana („Kopia już trwa.”): tekst w kolorze `error`, do następnego dotknięcia albo wyjścia. **2026-12-15 (przegląd ISSUE-006):** w praktyce to „Trwa kopia w tle — spróbuj za chwilę.”, gdy blokadę trzyma kopia w tle; „Kopia już trwa.” jest z ekranu prawie nieosiągalne, bo przycisk zamienia się we wskaźnik | tekst | — | ukryty | — | decyzja D13 |
 | 9 | Nagłówek „Kopia z pierwszej wersji” i zdanie: „Wczytanie zastępuje dane w aplikacji zawartością pliku kopii. Plik się nie zmienia. Przerwane wczytywanie zostawia dane takie, jakie były.” | tekst | — | — | — | Scope (D1 z [[ISSUE-004-import]]) · zdanie opisuje transakcję z ISSUE-004 |
 | 10 | Przycisk „Wczytaj kopię”, wypełniony, na całą szerokość | przycisk | otwiera okno „Otwórz” | aktywny; nieaktywny przy błędzie odczytu bazy | — | Scope |
 | 11 | W trakcie wczytywania wskaźnik i „Wczytuję kopię…” w miejscu przycisku | stan | — | — | — | Scope |
@@ -49,17 +57,35 @@ Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, od
   problemem. **2026-12-15 (przegląd ISSUE-005).**
 - **Błąd w trakcie wczytywania:** „Wczytywanie przerwane błędem”, pod spodem „Liczby wyżej pokazują, co jest teraz w aplikacji.” i typ
   błędu, bez treści.
+- **Kopia zapasowa w toku** ([[ISSUE-006-backup]]): wczytanie i kopia nie idą naraz. Gdy w chwili wczytania trwa kopia w tle, wynik to odmowa
+  z jedynym problemem „Trwa kopia w tle — spróbuj za chwilę.” (tekst Grobinga). Nazwa pliku jest w panelu tylko wtedy, gdy plik już wybrano.
+
+**Komunikaty nieudanej kopii** ([[ISSUE-006-backup]], teksty Grobinga `backup_service.dart`). Po polsku, bez ścieżek, treści plików i hasła. Te same
+na tym ekranie (#8, zdanie 1) i na [[konfiguracja-kopii]] (#9):
+- „Pliku kopii nie ma już w Dysku. Skonfiguruj kopię od nowa.”
+- „Aplikacja nie ma już dostępu do pliku kopii. Skonfiguruj kopię od nowa.”
+- „Brak miejsca w telefonie na przygotowanie kopii.”
+- „Nie udało się zapisać pliku w Dysku (<kod>).”
+- „Kopia nie powiodła się (<typ błędu>).”
+
+Nowy komunikat dopisuje `dev` w tym samym tonie: co się stało i co zrobić. Przegląd `ui` sprawdza go z listą.
 
 ## States
 | Stan | Co widać |
 |---|---|
-| pusty (pierwsze uruchomienie) | osiem zer, wersja 1, odcisk pustej bazy, uwaga „kopii jeszcze nie było”, aktywny przycisk „Wczytaj kopię” |
+| pusty (pierwsze uruchomienie) | osiem zer, wersja 1, odcisk pustej bazy, uwaga „kopii jeszcze nie było”, pod nią „Skonfiguruj kopię”; aktywny przycisk „Wczytaj kopię” |
+| kopia świeża ([[ISSUE-006-backup]]) | „Ostatnia udana kopia 2026-12-15 14:02 (w tle)” i „dziś”, „Stany bazy w kopii 12 dni, od 2026-12-03”, zdania #7b, „Zrób kopię teraz”, „Skonfiguruj kopię od nowa”. Bez uwagi |
+| robię kopię (po „Zrób kopię teraz”) | wskaźnik i „Robię kopię…” w miejscu #8b; #8c i „Wczytaj kopię” nieaktywne. „Wstecz” działa: kopia idzie dalej, a wynik widać przy następnym wejściu |
+| nieudana próba | data ostatniej udanej kopii bez zmian; uwaga ze zdaniem (1), a pod nim zdanie (2), gdy kopia jest też za stara albo jej nie było. Zdanie (2) stoi w nowym wierszu i zaczyna się wielką literą. Uwaga znika przy następnej udanej kopii. **2026-12-15 (przegląd ISSUE-006):** ponowna konfiguracja też ją kasuje — stara próba opisywała stary plik, a nowa zapisze się sama |
+| kopia skonfigurowana, pierwsza kopia nieudana | „jeszcze nie było”, uwaga ze zdaniami (1) i (2), „Zrób kopię teraz” i „Skonfiguruj kopię od nowa” |
+| wczytywanie, a kopia w tle właśnie trwa | odmowa „Trwa kopia w tle — spróbuj za chwilę.”, dane bez zmian (*Teksty wyniku*) |
+| błąd odczytu stanu kopii | w miejscu #7–#7b: „Nie udało się odczytać stanu kopii (<typ błędu>).” w kolorze `error`; aktywne tylko „Skonfiguruj kopię od nowa”, bo tylko ono to naprawia |
 | typowy (po wczytaniu) | nowe liczby i nowy odcisk; pod przyciskiem wynik „17 z 17 liczb zgodnych” z tabelą |
 | odczyt (wejście na ekran) | wskaźnik w miejscu sekcji „Dane w aplikacji”, dopóki trwa liczenie odcisku |
-| wczytywanie | wskaźnik i „Wczytuję kopię…” w miejscu przycisku; liczby wyżej bez zmian aż do końca; strzałka wstecz wygaszona, „wstecz” nie działa |
+| wczytywanie | wskaźnik i „Wczytuję kopię…” w miejscu przycisku; liczby wyżej bez zmian aż do końca; strzałka wstecz wygaszona, „wstecz” nie działa; #8a–#8c nieaktywne |
 | odmowa | panel w kolorze uwagi z ikoną, wniosek, pełna lista problemów bez skracania; tabela tylko wtedy, gdy plik dało się odczytać. Liczby wyżej bez zmian |
 | błąd w trakcie wczytywania | panel w kolorze uwagi z ikoną: „Wczytywanie przerwane błędem”, nazwa i rozmiar pliku, zdanie „Liczby wyżej pokazują, co jest teraz w aplikacji.” i typ błędu, bez treści. Ekran czyta stan od nowa. Nie obiecuje „bez zmian”, bo nie wie, w którym miejscu przyszedł błąd; dane są albo stare, albo nowe w całości (jedna transakcja z ISSUE-004). **2026-12-15 (przegląd ISSUE-005):** stan dodany przez `dev`, specyfikacja go nie miała |
-| skrajny | **lista problemów** (np. 30 nieznanych pól) w całości, a ekran się przewija · **długa nazwa pliku** łamie się na dwie linie · **tekst powiększony do 200 %**: etykiety się łamią, liczby nie; **odcisk** też nie: gdy nie mieści się obok etykiety, stoi pod nią w jednej linii (2026-12-15: przy 200 % łamał się 13 + 3, a odcisk porównuje się znak po znaku) · **tabela wyniku** zostaje tabelą trzech kolumn, dopóki najdłuższe słowo etykiety mieści się obok kolumn liczb (pomiar przy bieżącym powiększeniu). Gdy nie, każdy wiersz ma etykietę, a pod nią „w pliku X · w aplikacji Y”; para „etykieta liczba” nigdy się nie rozdziela. **2026-12-15 (przegląd ISSUE-005):** przy 200 % kolumny liczb zostawiały etykietom ok. 1/3 szerokości i słowa łamały się w środku („aktywnoś/ci”), więc założenie, że trzy kolumny zmieszczą się w 360 dp, nie wytrzymało pomiaru · **liczby pięciocyfrowe** bez skracania |
+| skrajny | **lista problemów** (np. 30 nieznanych pól) w całości, a ekran się przewija · **długa nazwa pliku** łamie się na dwie linie · **tekst powiększony do 200 %**: etykiety się łamią, liczby nie; **odcisk** też nie: gdy nie mieści się obok etykiety, stoi pod nią w jednej linii (2026-12-15: przy 200 % łamał się 13 + 3, a odcisk porównuje się znak po znaku) · **tabela wyniku** zostaje tabelą trzech kolumn, dopóki najdłuższe słowo etykiety mieści się obok kolumn liczb (pomiar przy bieżącym powiększeniu). Gdy nie, każdy wiersz ma etykietę, a pod nią „w pliku X · w aplikacji Y”; para „etykieta liczba” nigdy się nie rozdziela. **2026-12-15 (przegląd ISSUE-005):** przy 200 % kolumny liczb zostawiały etykietom ok. 1/3 szerokości i słowa łamały się w środku („aktywnoś/ci”), więc założenie, że trzy kolumny zmieszczą się w 360 dp, nie wytrzymało pomiaru · **liczby pięciocyfrowe** bez skracania · **data kopii z „(w tle)”** przy 200 % stoi pod etykietą jak odcisk (`_Row`), a data z godziną nie łamie się w środku · **długi powód nieudanej kopii** łamie się w kontenerze uwagi bez skracania ([[ISSUE-006-backup]]) |
 | błąd odczytu bazy | zamiast sekcji „Dane w aplikacji”: „Nie udało się odczytać danych” i komunikat techniczny. Przycisk „Wczytaj kopię” jest nieaktywny, bo ekran nie umie pokazać, co wczytanie by zastąpiło |
 | zamknięte okno wyboru | ekran bez zmian, bez komunikatu |
 | drugie dotknięcie „Wczytaj kopię”, zanim okno systemu zasłoni ekran | nic się nie dzieje i wygląd się nie zmienia. **2026-12-15 (przegląd ISSUE-005, U4):** wcześniej drugie dotknięcie dawało odmowę „okno wyboru pliku jest już otwarte”, która zostawała po zamknięciu okna |
@@ -87,10 +113,21 @@ Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, od
 │ Wszystkie tabele                 ⌄ │
 │ ────────────────────────────────── │
 │ Kopia zapasowa                     │
-│ Ostatnia udana kopia  jeszcze nie… │
+│ Ostatnia udana kopia               │
+│            2026-12-12 14:02 (w tle)│
+│ 3 dni temu                         │
+│ Stany bazy w kopii                 │
+│              12 dni, od 2026-12-03 │
+│ Kopia jest zapisana w Dysku na     │
+│ telefonie. Do chmury wysyła ją …   │
+│ Kopia w tle: …                     │
 │ ┌────────────────────────────────┐ │
-│ │ ⚠ Uwaga: kopii jeszcze nie było│ │
+│ │ ⚠ Uwaga: ostatnia próba kopii  │ │
+│ │ (2026-12-15 09:40) nie powiodła│ │
+│ │ się: Aplikacja nie ma już …    │ │
 │ └────────────────────────────────┘ │
+│ (       Zrób kopię teraz         ) │
+│      Skonfiguruj kopię od nowa     │
 │ ────────────────────────────────── │
 │ Kopia z pierwszej wersji           │
 │ Wczytanie zastępuje dane…          │
@@ -120,6 +157,9 @@ nowych tokenów nie ma. Role:
 | `primary` | nagłówki sekcji |
 | `errorContainer` / `onErrorContainer` | uwaga o kopii, panel odmowy. **Kolor nie jest jedynym nośnikiem:** ikona i słowo „Uwaga:” albo „Nie wczytano” |
 | `FilledButton` (`primary` / `onPrimary`) | „Wczytaj kopię” |
+| `OutlinedButton` (`primary` na `surface`, obrys `outline`) | „Skonfiguruj kopię”, „Zrób kopię teraz” ([[ISSUE-006-backup]]). Obrysowane, a nie wypełnione: na ekranie zostaje jedno wypełnione działanie |
+| `TextButton` (`primary`) | „Skonfiguruj kopię od nowa” |
+| `error` na `surface` | #8d i błąd odczytu stanu kopii |
 | `surfaceContainer` | panel wyniku po sukcesie |
 | krój `monospace` | odcisk |
 
@@ -134,9 +174,11 @@ nowych tokenów nie ma. Role:
 | `primary` / `surface` (nagłówki sekcji) | 6,12:1 | 10,91:1 |
 | `onSurface` / `surfaceContainer` (panel wyniku) | 14,85:1 | 12,57:1 |
 | `onSurfaceVariant` / `surfaceContainer` | 8,13:1 | 9,56:1 |
+| `error` / `surface` (#8d) — [[ISSUE-006-backup]] | 6,21:1 | 10,89:1 |
+| `outline` / `surface` (obrys przycisków, element ≥ 3:1) — [[ISSUE-006-backup]] | 4,33:1 | 5,87:1 |
 
-Wszystkie pary przekraczają 4,5:1. **Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)) mają przycisk,
-nagłówek „Wszystkie tabele”, pozycja menu i strzałka wstecz. Zapewnia to domyślne `MaterialTapTargetSize.padded`. Przegląd `ui` przed stopem #2 liczy kontrast
+Wszystkie pary tekstu przekraczają 4,5:1, obrys przekracza 3:1. **Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)) mają przycisk,
+nagłówek „Wszystkie tabele”, pozycja menu i strzałka wstecz, a od [[ISSUE-006-backup]] także #8a–#8c (`minimumSize` 48 dp jak „Wczytaj kopię”). Zapewnia to domyślne `MaterialTapTargetSize.padded`. Przegląd `ui` przed stopem #2 liczy kontrast
 z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
 
 ## Criteria → element
@@ -147,19 +189,30 @@ z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
 | 3 Po imporcie „w pliku” obok „w aplikacji” | #12 | tabela dwóch kolumn z 17 liczbami kontrolnymi zaraz po wczytaniu |
 | 4 Data ostatniej udanej kopii, przy starszej niż 7 dni wyraźna uwaga | #7, #8 | data albo „jeszcze nie było”; uwaga w kolorze, z ikoną i słowem „Uwaga:”, przy braku kopii i po 7 × 24 h |
 | Scope: przycisk, wybór pliku, komunikat importu | #9–#12 | przycisk otwiera okno systemu, wskaźnik w trakcie, wynik albo odmowa z problemami |
+| [[ISSUE-006-backup]] 1 Kopia w tle po zmianie danych | #7 „(w tle)”, #7b | po kopii z tła data ma dopisek „(w tle)”; autor widzi to bez logów |
+| [[ISSUE-006-backup]] 2 Stany z 30 dni | #7a | „N dni, od …” po każdej udanej kopii |
+| [[ISSUE-006-backup]] 3 Stan sprzed wskazanego dnia | n/a na tym ekranie | odzyskanie na komputerze (warunek 4); w aplikacji to [[ISSUE-007-restore]]. #7a mówi, jak daleko wstecz sięga kopia |
+| [[ISSUE-006-backup]] 4 Plik otwiera się na komputerze | n/a na tym ekranie | [[konfiguracja-kopii]] #3 mówi, jakie trzy rzeczy są potrzebne |
+| [[ISSUE-006-backup]] 5 Nieudana kopia na „Stanie danych” | #8 zdanie (1) | data próby i powód w kontenerze uwagi, aż do następnej udanej kopii; także po nieudanej kopii w tle |
 
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
 |---|---|---|---|
 | D2 | „Wszystkie tabele” zwinięte pod ośmioma liczbami | Odcisk liczy 15 tabel i pliki zdjęć. Gdy odcisk na telefonie i na komputerze się nie zgadza (kopia [[ISSUE-006-backup]], odtworzenie [[ISSUE-007-restore]]), trzeba zobaczyć, w której tabeli. Zwinięte, bo na co dzień liczy się osiem liczb | nikt nie rozwinie listy do zamknięcia ISSUE-007 → usunąć |
-| D3 | Brak kopii daje tę samą uwagę co kopia starsza niż 7 dni. „Starsza niż 7 dni” to więcej niż 7 × 24 h od chwili kopii, bez względu na strefę | Brak kopii to najgorszy przypadek warunku 4. Zmęczenie alarmem nie grozi: aplikacja trafi na telefon autora w ISSUE-022, a kopia przyjdzie wcześniej, w ISSUE-006 | autor uzna uwagę za szum przy stopie #2 |
+| D3 | Brak kopii daje tę samą uwagę co kopia starsza niż 7 dni. „Starsza niż 7 dni” to więcej niż 7 × 24 h od chwili kopii, bez względu na strefę | Brak kopii to najgorszy przypadek warunku 4. Zmęczenie alarmem nie grozi: aplikacja trafi na telefon autora w ISSUE-022, a kopia przyjdzie wcześniej, w ISSUE-006. **2026-12-15 ([[ISSUE-006-backup]]):** pod uwagą o braku kopii stoi „Skonfiguruj kopię” (#8a), więc uwaga od razu mówi, co zrobić | autor uzna uwagę za szum przy stopie #2 |
 | D4 | **Bez okna „czy na pewno?”** przed wczytaniem | Okno wyboru pliku już jest świadomym krokiem, a jego zamknięcie nic nie robi. Import jest „wszystko albo nic” i odmawia, gdy w aplikacji jest coś, czego plik nie odtworzy ([[ISSUE-004-import]]). Do przejścia wszystko w aplikacji da się odtworzyć z pliku | ISSUE-009: wpisy zrobione w nowej aplikacji; wtedy tamto zadanie decyduje o ponownym imporcie |
 | D5 | Wynik pokazuje nazwę i rozmiar pliku oraz czas wczytywania | Nazwa: autor może mieć kilka kopii i widzi, którą wczytał. Czas: *Technical Notes* zadania każą zmierzyć czas importu prawdziwej kopii, a na telefonie (ISSUE-022) autor zobaczy go bez logów | — (tanie); znika razem z przyciskiem po przejściu |
-| D6 | Wynik żyje do wyjścia z ekranu i nigdzie się nie zapisuje | Zapis wymagałby nowej tabeli, czyli zmiany schematu (stop danych), dla czegoś oglądanego raz. Liczby w aplikacji zostają w sekcji #3. **2026-12-15 (przegląd ISSUE-005):** wynik znika w chwili wybrania następnego pliku, a nie po imporcie. Pod „Wczytuję kopię…” opisywałby dane, które właśnie się zmieniają. Zamknięte okno go zostawia | autor zechce wrócić do wyniku później → razem z ustawieniami kopii w ISSUE-006 |
+| D6 | Wynik żyje do wyjścia z ekranu i nigdzie się nie zapisuje | Zapis wymagałby nowej tabeli, czyli zmiany schematu (stop danych), dla czegoś oglądanego raz. Liczby w aplikacji zostają w sekcji #3. **2026-12-15 (przegląd ISSUE-005):** wynik znika w chwili wybrania następnego pliku, a nie po imporcie. Pod „Wczytuję kopię…” opisywałby dane, które właśnie się zmieniają. Zamknięte okno go zostawia | autor zechce wrócić do wyniku później → razem z ustawieniami kopii w ISSUE-006. **2026-12-15:** autor o to nie prosił, [[ISSUE-006-backup]] tego nie dokłada |
 | D7 | „Wstecz” nie działa w trakcie wczytywania | Wynik nie może przepaść niewidziany. Przerwanie przez zabicie aplikacji zostaje bezpieczne (transakcja) | zmierzony czas powyżej ok. 10 s → potrzebny postęp z etapami |
-| D8 | Bez przycisku „Odśwież” (Grobing go ma) | Dane zmieniają się tylko przez wczytanie z tego ekranu, po którym ekran czyta się sam. Drugi odczyt (warunek 2) to ponowne wejście | ISSUE-006: kopia w tle zmienia datę przy otwartym ekranie |
+| D8 | Bez przycisku „Odśwież” (Grobing go ma) | Dane zmieniają się tylko przez wczytanie z tego ekranu, po którym ekran czyta się sam. Drugi odczyt (warunek 2) to ponowne wejście. **2026-12-15 ([[ISSUE-006-backup]]):** nadal bez przycisku. Sekcja kopii czyta się od nowa przy wejściu, po „Zrób kopię teraz”, po powrocie z [[konfiguracja-kopii]] i po powrocie do aplikacji z tła. Na czas odczytu zostaje ostatni znany stan, więc nic poniżej nie skacze (przegląd ISSUE-006) | autor przy stopie #2 zobaczy datę kopii, która się nie zgadza z tym, co zrobił |
 | D9 | Przycisk „Wczytaj kopię” także w wydaniu ze sklepu | Do przejścia autor wczytuje kopię na swoim telefonie. Po przejściu przycisk znika, a decyzję podejmuje ISSUE-023 | — |
 | D10 | **Bez przycisku „wymyślone dane”** w wersji testowej (Grobing ma kilka). Zrzuty i stop #2 dostają wymyśloną kopię wgraną na emulator i wczytaną przez to samo okno wyboru | Sprawdza całą drogę autora (okno, wczytanie, wynik), a nie skrót obok niej | `qa` nie umie wgrać pliku do folderu widocznego w oknie → wtedy przycisk tylko w wersji testowej |
+| D11 | Konfiguracja kopii na osobnym ekranie, wejście z tej sekcji (#8a, #8c) | Opis i obalenie: K1 w [[konfiguracja-kopii]]. Wejście tutaj, bo menu ⋮ ma jedną pozycję, a sekcja kopii już jest na tym ekranie (Grobing tak samo) | ekran ustawień w późniejszym zadaniu → wejście przenosi się tam |
+| D12 | Wiersz „Stany bazy w kopii: N dni, od …” (#7a) | Historia to jedyna nowość względem Grobinga (warunek 2). Bez tego wiersza autor nie zobaczy jej bez komputera, a przy warunku 3 musi wiedzieć, jak daleko wstecz sięga kopia | `planning`: telefon nie zna tej liczby bez czytania pliku z Dysku → wiersz wypada |
+| D13 | Nieudana próba w tym samym kontenerze uwagi co wiek kopii (#8), zdanie nad zdaniem; „Kopia już trwa.” osobno pod przyciskiem (#8d) | Jeden znak ostrzeżenia na sekcję, a nie dwa obok siebie. Nieudana próba jest najpilniejsza, więc stoi pierwsza. Uwaga trwa do następnej udanej kopii, więc nieudaną kopię w tle też widać (warunek 5). „Kopia już trwa” to nie nieudana kopia, więc nie trafia do uwagi | — |
+| D14 | Przycisk „Zrób kopię teraz” (Grobing) | Przed „Wczytaj kopię” autor może zrobić kopię tego, co jest. `qa` sprawdza kopię bez czekania na Androida | nikt go nie użyje do ISSUE-023 → zostaje tylko w wersji testowej |
+| D16 | Uwaga o kopii **tylko na tym ekranie**, jak chce warunek 5 | Ekran startowy jest dziś pusty, a aplikacja trafi na telefon autora dopiero w ISSUE-022. Sygnał gdzie indziej to rozszerzenie zakresu | ISSUE-009 da ekranowi startowemu spotkania; wtedy pytanie, czy nieudana albo stara kopia ma być widoczna i tam (do zapisania przy tamtym zadaniu) |
+| D15 | Dwa zdania o Dysku i terminie kopii w tle (#7b), przeniesione z Grobinga | Aplikacja bez internetu nie wie, kiedy plik trafił do chmury (Grobing ADR-004); bez tego zdania „udana kopia” obiecywałaby więcej, niż wie. Termin kopii w tle wynika z planu (Grobing: ok. 10 min po zmianie, przy dłuższej pracy co godzinę) | — |
 
 ## Open
 Brak. **D1 rozstrzygnięte przez autora 2026-12-15 na stopie #1 [[ISSUE-005-data-state-screen]]: wariant (A)** — menu ⋮ na ekranie startowym.

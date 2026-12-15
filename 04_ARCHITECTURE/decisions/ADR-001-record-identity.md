@@ -43,3 +43,8 @@ kopia dokłada nowe rekordy na końcu i nie przenumerowuje starszych.
 - **Negative:** `id` jest stabilne tylko w obrębie jednej bazy i jej kopii. Gdyby coś poza telefonem zapamiętało `id` (paczka
   z komputera, ISSUE-029) przed ponownym importem, wskazywałoby źle. Po przejściu (ISSUE-023) importów już nie ma.
 - **Co to obali:** ISSUE-004 — drugi import tego samego pliku daje inny odcisk.
+
+## Verified
+- 2026-12-15, [[ISSUE-004-import]]: na prawdziwej kopii import do świeżej bazy, drugi import do tej samej i import do drugiej świeżej bazy
+  dają ten sam odcisk. Na wymyślonej kopii z remisami `createdAt` też. Warunek: `id` nadaje import jawnie, a nie `AUTOINCREMENT` — mutant
+  z `AUTOINCREMENT` wywraca test.

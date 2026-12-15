@@ -48,3 +48,9 @@ Zmierzone na kopii z 2026-12-14 (skrypt wypisuje same liczby):
   wcześniejszych dat nie ma. Tekst ISO z `drift` sortuje źle tylko w obrębie jednej milisekundy.
 - **Co to obali:** pierwszy krok `dev` — chwila z mikrosekundami zapisana i odczytana przez `drift` w trybie tekstowym nie wraca identyczna
   (wtedy wraca opcja trzecia) · ISSUE-004 — dzień po imporcie różni się od dnia w starej aplikacji w którymkolwiek spotkaniu.
+
+## Verified
+- 2026-12-15, [[ISSUE-003-data-model]] krok 0: chwila z mikrosekundami wraca z `drift` w trybie tekstowym identyczna.
+- 2026-12-15, [[ISSUE-004-import]]: dzień według reguły UE w kodzie = dzień w kalendarzu komputera w strefie polskiej (tak liczy go stara
+  aplikacja na telefonie w Polsce) w 1029 z 1029 spotkań prawdziwej kopii; od dnia w UTC różni się w 83. Na emulatorze w strefie GMT dni
+  wymyślonej kopii są te same co na komputerze.

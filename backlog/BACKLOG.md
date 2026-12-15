@@ -23,7 +23,7 @@ updated: 2026-12-15
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
 | [[ISSUE-003-data-model]] | Model danych i schemat v1 | każde pole ze starej bazy ma miejsce albo zapisany powód pominięcia | **done 2026-12-15** |
-| [[ISSUE-004-import]] | Import z kopii Firebase | liczby kontrolne zgodne, porównanie pole po polu bez różnic | draft |
+| [[ISSUE-004-import]] | Import z kopii Firebase | liczby kontrolne zgodne, porównanie pole po polu bez różnic | **done 2026-12-15** |
 | [[ISSUE-005-data-state-screen]] | Ekran „Stan danych" | autor sam widzi liczby i porównuje je z kopią | draft |
 | [[ISSUE-006-backup]] | Kopia zapasowa ze stanami z 30 dni | kopia robi się w tle i otwiera się na komputerze bez aplikacji | draft |
 | [[ISSUE-007-restore]] | Odtworzenie i migawka przed zmianą bazy | drugie urządzenie pokazuje ten sam odcisk danych | draft |
@@ -33,7 +33,7 @@ updated: 2026-12-15
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
 | ISSUE-008 | Styl: 2–3 kierunki z ludkiem, jasny i ciemny, makieta dodawania | autor wybrał kierunek; zmierzone dotknięcia w starej aplikacji i na makiecie (H2) | draft |
-| ISSUE-009 | Szybkie dodawanie spotkania: ostatnio widziani, para i grupa jednym dotknięciem | typowe spotkanie (3 osoby) szybciej niż w starej | draft |
+| ISSUE-009 | Szybkie dodawanie spotkania: ostatnio widziani, para i grupa jednym dotknięciem | typowe spotkanie (3 osoby) szybciej niż w starej · z [[ISSUE-004-import]]: rozstrzygnąć, co ponowny import robi z wpisami z nowej aplikacji — dziś odmawia przy rekordzie bez `legacy_id`, ale nie widzi notatek ani łączy dopisanych do rekordów z importu | draft |
 | ISSUE-010 | Lista spotkań: szukanie, poprawianie, usuwanie z „Cofnij" | spotkanie sprzed lat znalezione po nazwie i osobie | draft |
 | ISSUE-011 | Notatki dopisywane od razu i później | spotkania bez notatki z ostatnich dni są pod ręką | draft |
 | ISSUE-012 | Osoby: lista, szczegóły, ksywki, urodziny | wszystko, co dziś da się zapisać o osobie | draft |
@@ -51,7 +51,7 @@ updated: 2026-12-15
 | ISSUE-019 | Wspólna historia: osoby, para, grupa, „co najmniej N z M" | liczby jak w prototypie na komputerze | draft |
 | ISSUE-020 | Tryb pokazywania, bez notatek, także na telewizorze | żadna notatka nie pojawia się w tym trybie (test) | draft |
 | ISSUE-021 | Widget urodzin na pulpicie | dziś, do 7 dni naprzód, do 2 dni wstecz; zmienia się o północy bez otwierania aplikacji | draft |
-| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET · z [[ISSUE-003-data-model]]: baza otwiera się na telefonie (dołączony SQLite `arm64-v8a`; emulator to `x86_64`) | draft |
+| ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET · z [[ISSUE-003-data-model]]: baza otwiera się na telefonie (dołączony SQLite `arm64-v8a`; emulator to `x86_64`) · z [[ISSUE-004-import]]: import przerwany zabiciem aplikacji na telefonie zostawia poprzednie dane (na komputerze sprawdzone na plikach z chwili przerwania) | draft |
 | **ISSUE-023** | **PRZEJŚCIE:** świeża kopia z Firebase i ostatni import | nowe liczby zgodne, kopia odtworzona na drugim urządzeniu, zgoda autora | draft |
 
 ## Stage 4 — The marshmallow figure

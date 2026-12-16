@@ -5,7 +5,7 @@ status: active
 source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
 ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]"]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Friendsheet — Data model
@@ -134,6 +134,16 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
 - drzewo aktywności ma dwa poziomy: rodzic nie ma rodzica;
 - **osoba jest w najwyżej jednej parze**, niezależnie od kolumny. `UNIQUE` pilnuje tylko jednej kolumny naraz ([[ADR-003-pair-as-one-record]]);
 - `position` na każdej liście to 0, 1, 2… bez dziur.
+
+**Wpis z ekranu „Nowe spotkanie”** ([[ISSUE-009-quick-add]], `lib/meetings/meeting_writer.dart`; od 2026-12-16):
+- nazwa obcięta ze spacji na brzegach przed sprawdzeniem i zapisem; co najmniej jedna osoba i jedna aktywność (spotkanie bez osób z importu
+  zostaje ważne);
+- aktywność z drugiego poziomu zapisuje też rodzica, zaraz po sobie i bez powtórzeń — jak stara aplikacja, więc historia i nowe wpisy liczą
+  się w statystykach tak samo;
+- nowa osoba o imieniu i nazwisku innej (bez wielkości liter i polskich znaków) wymaga ksywki; nowa aktywność nie powtarza nazwy aktywności
+  do wyboru i powstaje na pierwszym poziomie, z ikoną `category`;
+- wszystko — nowe osoby, aktywności, spotkanie, łącza i notatka — w jednej transakcji: przerwany zapis nie zostawia nic. Ścieżka tylko dodaje
+  wiersze; rekordy z importu zostają nietknięte. Rekordy z ekranu nie mają `legacy_id`, więc ponowny import odmawia, dopóki są w bazie (D4).
 
 ## Schema changes
 

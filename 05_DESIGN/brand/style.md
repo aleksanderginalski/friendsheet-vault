@@ -95,6 +95,8 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
 | panel (wynik, komunikat po odtworzeniu, uwaga) | promień 16 dp, wnętrze 14 dp z każdej strony (także `WarningBox`) | **decyzja projektowa:** jeden promień dla panelu i przycisku (`WarningBox` miał 12 dp, od ISSUE-008 ma 16) |
 | działanie w toku | wskaźnik 24 dp, obok zdanie w kolorze tekstu pomocniczego („Wczytuję kopię…”, „Robię kopię…”, kroki konfiguracji i odtworzenia) — na każdym ekranie tak samo | przegląd `ui` 2026-12-16 |
 | fokus z klawiatury na przycisku z wargą | ramka 3 dp wewnątrz przycisku | `lip_button.dart`; kolor i pomiar — *Measurement* |
+| kafelek wyboru (od [[ISSUE-009-quick-add]]) | promień 14 dp, **wysokość 44 dp** (wnętrze 8 dp u góry i u dołu, z lewej 8 dp przy kółku, 14 dp bez niego, z prawej 12 dp; rośnie z tekstem), cel dotyku 48 dp, rzędy co 4 dp (`runSpacing`), krawędź 2 dp i warga 4 dp; niewybrany — lico tła, krawędź i warga kafelka; wybrany — lico *wybrane*, krawędź i warga w kolorze obrysu wybranego, ✓ po prawej | [[nowe-spotkanie]] |
+| fokus z klawiatury na kafelku wyboru i wierszu podpowiedzi | ramka 3 dp **odsunięta o 2 dp od krawędzi**, w kolorze napisu, na którym leży (tekst; na wybranym — *na wybranym*). Bez odsunięcia ramka na wybranym stykałaby się z obrysem wybranego przy 2,50 / 1,98:1. Na kafelku ramka jest nakładką 4 dp od zewnętrznej krawędzi — nie przesuwa treści — a między nią a kółkiem zostaje 1 dp lica (ramka na kółku: 1,47–2,55:1 w jasnym) | [[nowe-spotkanie]] → pomiar 2026-12-16 |
 | cel dotyku | ≥ 48 dp: przycisk z wargą (`minimumSize` 48), przycisk tekstowy, wiersz z wyborem, pozycja menu, strzałka wstecz | *Thresholds* |
 
 - **Głębia tylko z wargi:** warga to pas koloru z ostrą krawędzią (w kodzie cień przesunięty o 4 dp, bez rozmycia); rozmytych cieni pod
@@ -255,12 +257,19 @@ Wartości zmienia `dev` w `theme.dart`, zachowanie przycisku w `lip_button.dart`
 **Otwarte:** nic — wszystkie pary z progiem przechodzą w obu trybach, także pod nakładkami.
 
 ## Known gaps
-- **Fokus z klawiatury ma ramkę tylko na przycisku z wargą.** Przycisk tekstowy pokazuje fokus samą nakładką akcentu (6 %), a wiersze,
-  przycisk wyboru i pozycje menu — samą nakładką tekstu 6 % (*Measurement*). Wystarcza przy dotyku i TalkBacku (własna
-  ramka); wraca przy pierwszym ekranie do wpisywania — ISSUE-009 — gdzie klawiatura fizyczna przestaje być rzadkością.
+- **Fokus z klawiatury ma ramkę na przycisku z wargą, kafelku wyboru i wierszu podpowiedzi** (kafelek i wiersz od [[ISSUE-009-quick-add]],
+  sprawdzone w przeglądzie `ui` 2026-12-16). Przycisk tekstowy pokazuje fokus samą nakładką akcentu (6 %), a wiersze „Stanu danych”, przycisk
+  wyboru i pozycje menu — samą nakładką tekstu 6 % (*Measurement*). Wystarcza przy dotyku i TalkBacku (własna ramka); wraca, gdy któryś
+  z tych elementów trafi na ekran do wpisywania.
 - **Wygląd na prawdziwym telefonie** autora — ISSUE-022.
 
 ## History
+- 2026-12-16 — v1.6 (`ui`, przegląd [[ISSUE-009-quick-add]] przed stopem #2): kafelek wyboru 40 → **44 dp** z wnętrzem 8 dp i rzędami co 4 dp —
+  przy 40 dp kółko 28 dp stało 6 dp od krawędzi i wchodziło pod ramkę fokusu (7 dp), a ramka na kółku ma w jasnym 1,47–2,55:1. Kółko zostaje
+  28 dp (miejsce popiersia), ramka 3 dp odsunięta o 2 dp bez zmian. Rola *wybrane / na wybranym / obrys wybranego* także dla wybranego dnia
+  i roku w kalendarzu (`datePickerTheme`) — „niebieski to wybór”.
+- 2026-12-16 — v1.5 (`ui`, specyfikacja [[nowe-spotkanie]]): kształt kafelka wyboru i ramka fokusu odsunięta o 2 dp na kafelkach i wierszach
+  podpowiedzi (pomiar kandydatów w [[nowe-spotkanie]] → *Style rules applied*). Role *wybrane*, panel „Zapisane!” i kolory osób wchodzą do kodu w ISSUE-009.
 - 2026-12-16 — v1 (`ui`, [[ISSUE-008-style]] krok 1, po wyborze autora D i D2 = popiersia): role w obu trybach z mapowaniem na
   `FriendsheetPalette` i `ColorScheme`, role opisane przed kodem (wybór, panel „Zapisane!”, tło awatara, kolory osób i aktywności), krój
   i wagi, ikony, kształty, ton, reguły postaci z [[kierunki]] → *Version 9*, ruch, progi ze źródłem, pomiar z `theme.dart`. Trzy pary poniżej

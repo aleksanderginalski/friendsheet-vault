@@ -3,14 +3,15 @@ screen: "Konfiguracja kopii"
 tasks: ["[[ISSUE-006-backup]]"]
 journey-step: "n/a — ekran techniczny spoza ścieżki z PROJECT_BRIEF §3a; jednorazowe włączenie kopii, bez której dane żyją tylko w telefonie (§1, How we build: kopia szyfrowana w telefonie, plik klucza i hasło trzyma autor)"
 mockup: "makieta-kopia.html w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwała)"
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Konfiguracja kopii — specyfikacja
 
 > Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia. [[ISSUE-007-restore]] go nie zmienia: [[odtworzenie]] pożycza
 > stąd tylko tekst kroku ze scryptem i komunikat „Trwa kopia w tle”. Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: `grobing-code/lib/app/backup_setup_screen.dart` (Grobing
-> ISSUE-008) — teksty i kolejność kroków przeniesione, wygląd domyślny Material jak [[stan-danych]].
+> ISSUE-008) — teksty i kolejność kroków przeniesione. Wygląd: styl D ([[style]]) jak [[stan-danych]].
+> **2026-12-16 ([[ISSUE-008-style]]):** styl D zamiast domyślnego Material — *Style rules applied*.
 > **Stałe teksty ekranu (`lib/app/`): twarde spacje po jednoliterowych słowach** („a”, „i”, „o”, „u”, „w”, „z”) — nie zostają na końcu linii
 > (2026-12-15, [[ISSUE-030-review-fixes]]). Komunikaty z `lib/backup/` (np. powód nieudanej kopii) jeszcze nie — sprawa w `BACKLOG.md` → *Parked*.
 
@@ -69,7 +70,7 @@ kopię i wraca na „Stan danych”, gdzie widać jej datę.
 | błąd | problem z listy, pola wypełnione, przycisk aktywny. **Pierwsza kopia nieudana po zapisaniu obu plików** = kopia jest skonfigurowana, a próba nieudana: ekran wraca na „Stan danych”, gdzie uwaga #8 pokazuje próbę i powód (warunek 5) |
 | sukces | ekran znika; „Stan danych” pokazuje „Ostatnia udana kopia … dziś” |
 | skrajny | **tekst 200 %**: zdania i etykiety się łamią, ekran się przewija, przycisk rośnie w pionie; **długi powód błędu** łamie się w kontenerze bez skracania |
-| tryb ciemny | te same role z motywu ciemnego; kontrast niżej. Tryb wybiera telefon (`ThemeMode.system`) |
+| tryb ciemny | te same role z ciemnej palety stylu D; kontrast w [[style]] → *Measurement*. Tryb wybiera telefon (`ThemeMode.system`) |
 | tryb pokazywania | n/a — ekran nie pokazuje notatek ani osób |
 
 ## Sketch
@@ -104,30 +105,29 @@ n/a dla H2 — ekran jednorazowy. Dla porządku: ⋮ → „Stan danych” → �
 „Zapisz” w dwóch oknach systemu. To 6 dotknięć plus pisanie i wybór folderu w Dysku. Tyle samo co w Grobingu.
 
 ## Style rules applied
-**Domyślny Material 3 Fluttera 3.41.1**, jak [[stan-danych]]; nowych tokenów nie ma. Role:
+**Styl D od [[ISSUE-008-style]] (2026-12-16)**, jak [[stan-danych]] — role, krój, kształty i progi: [[style]]. Do ISSUE-008 ekran stał na
+domyślnym Material 3 Fluttera. Role tego ekranu (nazwa z [[style]] → *Token roles*, w nawiasie rola `ColorScheme`):
 
 | Rola | Gdzie |
 |---|---|
-| `onSurface` na `surface` | zdania 2–4, wpisywany tekst |
-| `onSurfaceVariant` na `surface` | etykiety pól, zdanie kroku |
-| `outline` | obrys pól |
-| `error` | komunikat pod polem i obrys pola z błędem. Kolor nie jest jedynym nośnikiem: komunikat mówi słowami, co jest źle |
-| `errorContainer` / `onErrorContainer` | uwaga #5 i problem #9, z ikoną i słowem „Uwaga:” albo zdaniem problemu |
-| `FilledButton` (`primary` / `onPrimary`) | „Utwórz klucz i pierwszą kopię” |
+| tekst na tle (`onSurface` na `surface`) | zdania 2–4 |
+| tekst na powierzchni (`onSurface` na `surfaceContainer`) | wpisywany tekst (kropki hasła) |
+| tekst pomocniczy (`onSurfaceVariant`) | etykieta pola bez fokusu, zdanie kroku |
+| powierzchnia (`surfaceContainer`) | wypełnienie pól, promień 14 dp |
+| obrys (`outline`), 2 dp | ramka pól — jedyna granica pola i tła |
+| akcent (`primary`) | ramka i etykieta pola z fokusem, wskaźnik kroku |
+| błąd (`error`) | komunikat pod polem, ramka i etykieta pola z błędem. Kolor nie jest jedynym nośnikiem: komunikat mówi słowami, co jest źle |
+| uwaga (`errorContainer` / `onErrorContainer`) | uwaga #5 i problem #9, z ikoną i słowem „Uwaga:” albo zdaniem problemu |
 
-**Kontrast** z tokenów SDK (`theme_data.dart` → `_colorSchemeLightM3`, `_colorSchemeDarkM3`), 2026-12-15,
-wzór [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Pary wspólne ze „Stanem danych” są w [[stan-danych]]:
+**Przycisk:** „Utwórz klucz i pierwszą kopię” to przycisk z wargą, **wypełniony** (napis wersalikami, czytnik dostaje zwykłą pisownię);
+w trakcie kroków wyłączony — szary, bez wargi. Przycisków obrysowanych i tekstowych ten ekran nie ma.
 
-| Para | Jasny | Ciemny | Próg |
-|---|---|---|---|
-| `outline` / `surface` (obrys pola) | 4,33:1 | 5,87:1 | 3:1 (element) |
-| `error` / `surface` (komunikat pod polem) | 6,21:1 | 10,89:1 | 4,5:1 |
-| `onSurfaceVariant` / `surface` (etykieta, krok) | 8,88:1 | 10,91:1 | 4,5:1 |
-| `onErrorContainer` / `errorContainer` | 7,17:1 | 7,17:1 | 4,5:1 |
-| `onPrimary` / `primary` (przycisk) | 6,44:1 | 7,71:1 | 4,5:1 |
-
-Elementy nieaktywne w trakcie kroków są zwolnione z progu (WCAG 1.4.3). **Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)):
-pola mają 56 dp, a przycisk `minimumSize` 48 dp jak „Wczytaj kopię”.
+**Kontrast:** każda para tego ekranu jest w [[style]] → *Measurement* (2026-12-16, oba tryby). Dwie pary z pierwszego pomiaru poniżej progu
+w trybie jasnym — **etykieta pola z fokusem** (akcent na wypełnieniu pola) i ramka pola wobec własnego wypełnienia — poprawione tego samego
+dnia: akcent i obrys jasny są o krok ciemniejsze niż na makiecie ([[style]] → *History*). Wszystkie pary przechodzą w obu trybach.
+Elementy nieaktywne w trakcie kroków są zwolnione z progu (WCAG 1.4.3). **Cele dotyku** ≥ 48 dp
+([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)): pola mają 56 dp, a przycisk `minimumSize` 48 dp i 4 dp miejsca
+na wargę pod spodem.
 
 ## Criteria → element
 | Warunek [[ISSUE-006-backup]] | Element | Jak widać spełnienie |

@@ -23,16 +23,19 @@ the figure*). Status: `draft`.
 ok. 11 × 19 px, płaskie kolory bez konturu ([[awatary]]). To wejście do wyboru kierunku stylu (D1); ludek na makietach tego zadania
 powinien być już w tym stylu.
 
+**2026-12-16 — wybór autora:** *„Duolingo, z pikselowymi awatarami jako akcentem”* → kierunek **D** ([[kierunki]] → *Choice*). Awatary
+i ludek trafiają do aplikacji dopiero w etapie 4 (ISSUE-024–026, ISSUE-033); kod tego zadania to motyw D na czterech istniejących ekranach.
+
 ## Acceptance Criteria
-- [ ] **Kierunek wybrany:** 2–3 kierunki (po uwadze autora na stopie #1 — cztery), każdy jasny i ciemny, z ludkiem, na makiecie dodawania
+- [x] **Kierunek wybrany:** 2–3 kierunki (po uwadze autora na stopie #1 — cztery), każdy jasny i ciemny, z ludkiem, na makiecie dodawania
       spotkania. Wybór autora zapisany z datą
       w `05_DESIGN/brand/`.
-- [ ] **Wytyczne stylu** w `05_DESIGN/brand/`: role kolorów, krój, ikony, progi z pomiarem kontrastu w obu trybach. Wartości kolorów żyją
+- [x] **Wytyczne stylu** w `05_DESIGN/brand/`: role kolorów, krój, ikony, progi z pomiarem kontrastu w obu trybach. Wartości kolorów żyją
       tylko w kodzie (`vault-as-sot.md` → *Ownership*).
-- [ ] **H2 — dotknięcia:** typowe spotkanie (trzy osoby, dwie aktywności, nazwa, kilka słów notatki — definicja `ui`; [[PROJECT_BRIEF]] §3a)
+- [x] **H2 — dotknięcia:** typowe spotkanie (trzy osoby, dwie aktywności, nazwa, kilka słów notatki — definicja `ui`; [[PROJECT_BRIEF]] §3a)
       policzone w starej aplikacji i na makiecie. Wynik zapisany przy makiecie. Makieta nie jest krótsza → to wynik, który idzie do autora
       przed ISSUE-009.
-- [ ] **Styl w aplikacji:** ekran startowy, „Stan danych”, „Konfiguracja kopii” i „Odtwórz z kopii” w wybranym stylu, jasnym i ciemnym;
+- [x] **Styl w aplikacji:** ekran startowy, „Stan danych”, „Konfiguracja kopii” i „Odtwórz z kopii” w wybranym stylu, jasnym i ciemnym;
       tryb wybiera telefon. Kontrast tekstu ≥ 4,5:1 i elementów ≥ 3:1 w obu trybach.
 - Dawne warunki 5–10 (polskie etykiety, „Wszystkie tabele”, „dziś” pod datą, twarde spacje, „najnowszy”, łącznik) →
   [[ISSUE-030-review-fixes]] (2026-12-15).
@@ -52,8 +55,8 @@ powinien być już w tym stylu.
 - **Dziś w kodzie** (`{code}/lib/app/friendsheet_app.dart`): `ThemeData(brightness: …)` jasny i ciemny bez własnych kolorów,
   `ThemeMode.system`. Ekrany biorą kolory z ról `colorScheme` (`onSurface`, `onSurfaceVariant`, `primary`, `outlineVariant`, `error`),
   więc zmiana motywu przejdzie przez nie bez przepisywania ekranów. Własnego `theme.dart` jeszcze nie ma.
-- **Specyfikacje do aktualizacji przez `ui`:** [[stan-danych]] (#6 usunięte, #7 dopisek, sekcja wyglądu „domyślny Material” → wytyczne),
-  [[konfiguracja-kopii]] i [[odtworzenie]] (sekcje kontrastu liczone z nowych tokenów).
+- **Specyfikacje do aktualizacji przez `ui`:** [[stan-danych]], [[konfiguracja-kopii]] i [[odtworzenie]] — sekcje wyglądu („domyślny
+  Material” → wytyczne) i kontrastu liczone z nowych ról. Zmiany elementów (#6, #7 „Stanu danych”) zrobiło [[ISSUE-030-review-fixes]].
 - **Stara aplikacja** (`{old_app}`, tylko do odczytu): dotknięcia dodawania spotkania da się policzyć z kodu ekranu (najkrótsza droga).
   Dawny wygląd i ludek z Midjourney są punktem odniesienia, nie wzorem — wygląd powstaje od nowa ([[PROJECT_BRIEF]] §2).
 - **Czas w starej aplikacji** (H2 mówi „dotknięcia i czas”, wiersz tabeli — tylko dotknięcia): autor może zmierzyć stoperem najbliższe
@@ -65,113 +68,237 @@ powinien być już w tym stylu.
   repozytoriami.
 
 ## Implementation plan
-> `planning`, 2026-12-15, auto-flow. **Nie dotyka danych:** schemat, kopia, odtworzenie i import bez zmian.
-> Kierunki, pomiar kontrastu i H2: [[kierunki]] (`05_DESIGN/brand/kierunki.md`, `ui`, 2026-12-15). Makieta (nietrwała):
-> `file:///C:/Users/user/AppData/Local/Temp/claude/s/737640841073/scratchpad/makieta-styl.html`.
-> Wzór: Grobing — `05_DESIGN/brand/style-b.md` (role, progi ze źródłem) i `grobing-code/lib/app/theme.dart` (jeden dom wartości).
+> `planning`, 2026-12-15, **przepisany 2026-12-16** (auto-flow) po wyborze autora i D-013 — dawne kroki 3–6 i warunki 5–10 są
+> w [[ISSUE-030-review-fixes]]. **Nie dotyka danych:** schemat, kopia, odtworzenie i import bez zmian.
+> Kierunki, wybór, pomiar i H2: [[kierunki]]. Makieta wersja 9 (nietrwała, poza repo):
+> `file:///C:/Users/user/AppData/Local/Temp/claude/s/491988545661/scratchpad/styl9/makieta-styl9.html` (`#demo` — wypełnione i po
+> zapisie, `#demo0` — to samo z inicjałami). Wzór: Grobing — `05_DESIGN/brand/style-b.md` (role, progi ze źródłem)
+> i `grobing-code/lib/app/theme.dart` (jeden dom wartości; tło okna Androida w `values/colors.xml` jako lustro motywu).
 
-### Already done before stop #1 (`ui`)
-- **Wersja 1:** trzy kierunki (A, B, C) na tym samym ekranie „Nowe spotkanie”, jasny i ciemny, ze szkicem ludka 14 × 16 → [[kierunki]].
-- **Wersja 2** — uwaga autora na stopie #1 (2026-12-15: „w stronę Duolingo”, ludek „zbyt prosty”): kierunek **D — Pianka** i ludek
-  narysowany od nowa z kształtów, w rozdzielczościach 24–56; propozycja 44 piksele szerokości.
-- **Wersja 3** — uwaga autora (2026-12-15: „SNES-owy, Sega Genesis vibe”, **tylko maskotka**): ludek jako sprite 16-bit — jedna paleta
-  15 kolorów, rampy z przesunięciem barwy, kontur selektywny; palety SNES i Genesis do porównania → [[kierunki]] → *Postać przewodnia*.
-  Ekrany kierunków bez zmian; ludek trafia do aplikacji dopiero w ISSUE-024–026, więc wersja 3 nie zmienia kosztu ISSUE-008.
-- **Kontrast** 8 palet, wszystkie pary przechodzą (najciaśniej: obrys pola D jasny 3,08 przy progu 3, przycisk D jasny 4,64). Jasna zieleń
-  Duolingo z białym napisem miałaby 2,09:1, dlatego przycisk D jest ciemniejszy.
-- **H2:** stara aplikacja **15 dotknięć · 7 wpisywań** (z kodu), makieta **9 · 2** (7–9 z parą albo grupą). Warunek 3 spełniony przy
-  makiecie; czasu nie mierzono.
-- **Kroje:** Fraunces i Pixelify Sans mają polskie znaki (zrzut). Blokada danych przepuszcza `.ttf`/`.otf` (`$KnownBinary` w strażniku),
-  więc kroje nie potrzebują wyjątku.
-
-### Scope note
-Drobiazgi z przeglądów zostają w tym zadaniu (`pm` pytał o wydzielenie): sześć z siedmiu leży na trzech ekranach, które i tak dostają nowy
-motyw, więc jedno przejście `qa` i jeden przegląd `ui` obejmują wszystko. Uwaga z [[ISSUE-005-data-state-screen]] o powtórzonych etykietach
-nie wymaga pracy — znika razem z listą „Wszystkie tabele”.
+### Already done before stop #1
+- **Wersje 1–8 (2026-12-15):** cztery kierunki (A, B, C, D) na ekranie „Nowe spotkanie”, kontrast ośmiu palet, osiem rund ludka →
+  [[kierunki]] → *History*. Ludka rozstrzygnęło ISSUE-031 (D-013: głowa-pianka na bazie awatara, styl osadników).
+- **Kierunek wybrany (2026-12-16):** autor do `pm`: *„Duolingo, z pikselowymi awatarami jako akcentem”* → **D — Pianka**, zapis z datą
+  w [[kierunki]] → *Choice* (warunek 1; odhacza `docs` przy zamknięciu).
+- **Wersja 9 (`ui`, 2026-12-16):** D z awatarami z rundy 3 w dwóch odmianach (popiersia, scena) i B do porównania, jasny i ciemny,
+  z przełącznikiem „inicjały — do etapu 4” → [[kierunki]] → *Version 9*. Pomiar tła awatara: w jasnym trybie kółko odcina jasne piksele
+  barwą, nie jasnością (pianka 1,12 na kółku, 1,13 na bieli) — awatar stoi obok imienia, więc to nie jest próg dostępności.
+- **H2 (warunek 3):** stara aplikacja **15 dotknięć · 7 wpisywań** (z kodu), makieta **9 · 2** przy wyborze z list; przy wpisywaniu z palca,
+  czyli drodze autora (stop #1), **11 · 7** — [[kierunki]] → *H2*. Czasu nie mierzono.
+- **Drobiazgi z przeglądów** (dawne warunki 5–10) → [[ISSUE-030-review-fixes]], `done` 2026-12-15. Polskie etykiety
+  (`flutter_localizations`) są już w kodzie.
 
 ### Decisions for stop #1
-**⚠️ STOP (2026-12-15):** autor opisał cel ludka — baza awatarów dla znajomych (jak „Steve” z Minecrafta), w stylu osadników
-z Settlers II, do wizualizacji statystyk ([[kierunki]] → *End goal of the figure*). To rozszerzenie zakresu poza ISSUE-008 (model danych,
-etap 4, statystyki) — decyzja autora, zanim wygląd ludka i UI pójdą dalej.
-
-**⚠️ D1 otwarte** — autor 2026-12-15 sprostował wcześniejszy zapis „D wybrany”: najpierw kierunek ludka, potem decyzja o UI (A–D).
-Ludek w palecie SNES (autor: „Pianka z ludkiem w palecie SNES” — ta część zostaje). Wersje 4–6: warianty ludka,
-sześć ujęć i model narysowany metodą sprite'a z RPG na SNES (arkusz 4 kierunki × 4 klatki) jako punkt wyjścia ISSUE-024–025 ([[kierunki]] →
-*Figure variants*, *Figure views*, *Figure as an RPG sprite*); nie zmieniają zakresu ISSUE-008. Budowa czeka na „tak” autora.
-
 | # | Decyzja | Opcje | Rekomendacja |
 |---|---|---|---|
-| D1 | **Kierunek stylu** (⚠️ OPEN w [[kierunki]]) | **D — Pianka** (w stronę Duolingo): biel, płaskie kolory, przyciski i kafelki z wargą, które się wciskają, ludek mówi w dymku i cieszy się po zapisie, wybór niebieski, działanie zielone · **A — Zeszyt:** kartka i atrament, tytuły szeryfowe, ludek wygląda z rogu paska · **B — Piksel:** grube kontury i twarde cienie, tytuły pikselowe · **C — Spokojny Material:** kolory z jednej zieleni, kroje systemowe, ludek tylko w pustych stanach | **D.** Tego chcesz teraz i to samo zapisałeś rok temu w briefie pierwszej wersji („Inspiration: Duolingo”), więc to gust, a nie chwila. D stawia ludka w centrum, czyli tam, gdzie pójdzie praca ISSUE-024–026. Koszt: własny przycisk i kafelek z wargą oraz paleta kolorów aktywności w ISSUE-014. Tracimy spokój A; ekrany do czytania notatek trzymamy białe, z kolorem tylko w akcentach |
+| D1 | Kierunek stylu | — | ✅ **D** (autor, 2026-12-16) |
+| D2 | **Awatary jako akcent** — ✅ **popiersia** (autor, 2026-12-16: *„tak, popiersia”*; [[kierunki]] → *Choice*). Nie zmienia kodu tego zadania: ustala, co `style.md` mówi o postaciach i co dostanie specyfikacja ISSUE-009 | **popiersia** — twarz na kółku w chipie osoby, para i grupa jako nakładające się kółka · **scena** — „Ostatnio widziani” jako pięć stojących postaci na kafelkach z wargą, imię pod spodem | **Popiersia.** To jest „akcent” z Twojego zdania: postać tylko tam, gdzie jest osoba, i na miejscu inicjału, więc ekran z ISSUE-009 nie zmieni układu, gdy w ISSUE-033 przyjdą awatary. Scena daje więcej gry przy tej samej liczbie dotknięć, ale mieści pięć osób w rzędzie i ucina długie imię |
+
+**Stop #1 — 2026-12-16: „tak, popiersia”.** Uwaga autora przy tym: w „Kto” i „Co robiliście” wpisuje z palca, bo ostatnio widziani
+i częste rzadko pasują. Kodu tego zadania nie zmienia; H2 przeliczone dla tej drogi w [[kierunki]] → *H2* — **11 · 7 wobec 15 · 7**
+(wcześniej 9 · 2 przy wyborze z list). Wejście do specyfikacji ISSUE-009 (wiersz w BACKLOG przy zamknięciu).
+
+### What you will see after this task
+Cztery ekrany, które już są — start, „Stan danych”, „Konfiguracja kopii”, „Odtwórz z kopii” — w stylu D, jasnym i ciemnym według telefonu:
+biel (w ciemnym — bardzo ciemna zieleń), gruby krągły krój Nunito, główne przyciski zielone z „wargą” na dole, które przy dotknięciu się
+wciskają, napisy przycisków wersalikami, pełne zaokrąglone ikony. Start w trybie ciemnym bez białego mignięcia. **Awatarów, ludka i ekranu
+dodawania jeszcze nie ma** — żaden z tych ekranów nie pokazuje osób.
 
 ### Technical choices (not for decision)
-- **Jeden dom wartości:** nowy `lib/app/theme.dart` z `FriendsheetTheme.light` i `.dark` (`ColorScheme`, `TextTheme`, kształty chipów, pól
-  i przycisków). `friendsheet_app.dart` bierze motyw stamtąd; `ThemeMode.system` zostaje. Ekrany dalej czytają role `colorScheme`, więc
-  się ich nie przepisuje. Przy C: `ColorScheme.fromSeed(seedColor: #43A047)` bez własnych wartości.
-- **Kroje (D, A, B)** w `assets/fonts/` z plikiem licencji OFL obok i wpisem w `LicenseRegistry`. **Statyczne odmiany** z oficjalnych
-  wydań (D: Nunito 600/700/800/900; A, B: 400/600/700), nie pliki zmienne — Flutter nie mapuje sam `FontWeight` na oś `wght`. Rozmiar
-  aplikacji: zmierzony przy wydaniu.
-- **Przy D — przycisk i kafelek z wargą:** motyw Fluttera nie rysuje grubszej dolnej krawędzi, więc powstaje jeden własny widżet przycisku
-  (pełny i obrysowany) w `lib/app/`, który zastępuje `FilledButton`/`OutlinedButton` na trzech ekranach. Wciśnięcie przesuwa go o wargę;
-  przy wyłączonych animacjach bez ruchu. Kafelek wyboru (chip z wargą) powstanie dopiero z pierwszym ekranem, który wybiera (ISSUE-009) —
-  dziś żaden ekran go nie ma.
-- **Polskie etykiety dostępności:** `flutter_localizations` (SDK, nie pub.dev), `GlobalMaterialLocalizations` i `GlobalWidgetsLocalizations`,
-  `supportedLocales` i `locale` = `pl`. Nic nie ściąga z sieci.
-- **Twarde spacje:** w stałych tekstach `\u00A0` po „a, i, o, u, w, z” (i wielkich); test skanuje literały tekstowe w `lib/app/`.
-- **Łącznik w nazwie pliku:** nierozdzielający (`\u2011`), jeśli krój ma ten znak; inaczej łącznik otoczony `\u2060`. `dev` sprawdza na zrzucie,
-  że nie ma pustego prostokąta.
-- **Tło okna Androida** w obu trybach = tło motywu (`values/colors.xml`, `values-night/colors.xml`, `launch_background`), żeby start
-  w trybie ciemnym nie mignął bielą ([[ISSUE-002-code-repo]]). Obraz ekranu startu zostaje dla ISSUE-026.
+- **Jeden dom wartości:** nowy `lib/app/theme.dart` — `FriendsheetColors` (wartości D z [[kierunki]] → *Proposed values*, jasne i ciemne)
+  i `FriendsheetTheme.light` / `.dark`: `ColorScheme` z rolami, których używają ekrany (`primary`, `onPrimary`, `surface`, `onSurface`,
+  `onSurfaceVariant`, `outline`, `outlineVariant`, `error`), `TextTheme` w Nunito, kształty pól i przycisków. `friendsheet_app.dart` bierze
+  motyw stamtąd, `ThemeMode.system` zostaje. Ekrany czytają role `colorScheme`, więc się ich nie przepisuje.
+- **Role bez pomiaru z 15.12:** `error` (komunikaty na „Stanie danych” i „Odtwórz z kopii”) i `outlineVariant` (dzielniki) — kierunki mierzyły
+  tekst, pola, przyciski i wybór. `ui` podaje je w `style.md` z pomiarem (krok 1); wartości idą do `theme.dart`.
+- **Krój:** Nunito, statyczne odmiany 400/600/700/800/900 z oficjalnego wydania, w `assets/fonts/` z licencją OFL obok i wpisem
+  w `LicenseRegistry` (`main.dart`, jak Grobing z krojem ikon). Nie plik zmienny — Flutter nie mapuje sam `FontWeight` na oś `wght`.
+  Polskie znaki są w zestawie latin-ext. Blokada danych przepuszcza `.ttf` (`$KnownBinary`), bez wyjątku. Kroju nic nie pobiera
+  w aplikacji; rozmiar wydania zmierzony przy `aapt`.
+- **Przycisk z wargą:** motyw Fluttera nie rysuje grubszej dolnej krawędzi, więc powstaje jeden widżet w `lib/app/` (pełny i obrysowany),
+  który zastępuje `FilledButton` i `OutlinedButton` na trzech ekranach (`data_state_screen.dart`, `backup_setup_screen.dart`,
+  `restore_screen.dart`). `TextButton` (linki, przyciski okien) zostaje z motywu. Wciśnięcie przesuwa przycisk o wargę; przy wyłączonych
+  animacjach zmienia tylko kolor. Wyłączony: szary, bez wargi (rola `off` z [[kierunki]]). Cel dotyku ≥ 48 dp jak dziś.
+- **Wersaliki tylko na ekranie:** czytnik dostaje zwykły zapis (`Semantics` z etykietą w zwykłej pisowni), bo wersaliki bywają czytane litera
+  po literze. Testy, które szukają przycisku po tekście, przechodzą na zwykły zapis przez semantykę — zmienia je `qa`.
+- **Ikony:** pełne zaokrąglone warianty z SDK (`Icons.*_rounded`) zamiast obrysowanych (`check_circle_outline`, `error_outline`, `block`,
+  `expand_more`). Bez nowego kroju ikon.
+- **Nie teraz:** kafelek wyboru z wargą (pierwszy ekran, który wybiera — ISSUE-009) i rola „tło awatara” (pierwszy ekran z postacią —
+  ISSUE-033). Oba opisuje `style.md`, w kodzie nie ma ich, bo żaden z czterech ekranów ich nie używa.
+- **Tło okna Androida** w obu trybach = tło motywu: `values/colors.xml` i `values-night/colors.xml`, z których biorą je `launch_background.xml`
+  (`drawable` i `drawable-v21`) oraz `NormalTheme` w obu `styles.xml` — start w ciemnym nie miga bielą ([[ISSUE-002-code-repo]]). Wartość
+  lustrzana do `theme.dart` z komentarzem po obu stronach, jak w Grobingu. Obraz ekranu startu zostaje dla ISSUE-026.
 
-### Steps (dev)
-> 2026-12-15: kroki 3–6 i dowody warunków 5–10 przeniesione do [[ISSUE-030-review-fixes]]; tu zostają tylko motyw i kroje.
-
-0. **Falsyfikator:** motyw z wybranego kierunku i (D, A, B) krój na ekranie startowym, zrzut na emulatorze w obu trybach, „Zażółć gęślą
-   jaźń” we wszystkich odmianach; przy D także przycisk z wargą wciśnięty i puszczony. Złe znaki, odmiana albo warga → stop, zanim reszta.
-1. `ui` po „tak”: `05_DESIGN/brand/style.md` (wybrany kierunek słowami autora, role w obu trybach, krój, ikony, odstępy, ton, pomiar) oraz
-   sekcje wyglądu i kontrastu w [[stan-danych]], [[konfiguracja-kopii]], [[odtworzenie]]; [[stan-danych]] #6 usunięte, #7 z dopiskiem pod datą.
-2. `lib/app/theme.dart` + `friendsheet_app.dart`; kroje i `pubspec.yaml` (D, A, B); przy D przycisk z wargą na trzech ekranach; tło
-   okna Androida.
-3. `flutter_localizations` i polskie etykiety.
-4. „Stan danych”: bez „Wszystkie tabele” (`data_state_screen.dart`; lista tabel w kodzie zostaje tylko tam, gdzie liczy odcisk), „dziś” pod datą
-   w wierszu „Ostatnia udana kopia”.
-5. „Odtwórz z kopii”: „najnowszy” w kolorze tekstu pomocniczego (#15, #16), łącznik w nazwie pliku (#2).
-6. Twarde spacje w stałych tekstach czterech ekranów.
+### Steps
+0. **Falsyfikator** (`dev`, przed resztą): `theme.dart` z wartościami D i Nunito na ekranie startowym oraz jeden przycisk z wargą na „Stanie
+   danych”. Zrzuty z emulatora w obu trybach: „Zażółć gęślą jaźń” we wszystkich pięciu odmianach, przycisk wciśnięty i puszczony, start
+   w ciemnym (seria zrzutów). Złe znaki, odmiana, warga albo białe mignięcie → stop, zanim reszta.
+1. **`ui`** (subagent, po kroku 0): `05_DESIGN/brand/style.md` — kierunek D słowami autora, role w obu trybach (także `error`, `outlineVariant`,
+   `off`, panel, kafelek, tło awatara), krój i odmiany, ikony, odstępy, ton tekstów, reguły postaci z *Version 9* z wyborem D2, pomiar z datą.
+   W [[stan-danych]], [[konfiguracja-kopii]] i [[odtworzenie]]: sekcje wyglądu („domyślny Material” → `style.md`) i kontrastu liczone
+   z nowych ról.
+2. **`dev`:** `theme.dart` w całości + `friendsheet_app.dart`; kroje w `assets/fonts/`, `pubspec.yaml`, licencja w `main.dart`.
+3. **`dev`:** przycisk z wargą na trzech ekranach; ikony zaokrąglone.
+4. **`dev`:** tło okna Androida w obu trybach.
 
 ### AC → evidence
 | Warunek | Dowód |
 |---|---|
-| 1 kierunek wybrany | odpowiedź na stopie #1, zapisana w [[kierunki]] → *Choice* z datą |
-| 2 wytyczne | `style.md` od `ui`; przegląd `ui` przed stopem #2 porównuje go z `theme.dart` |
-| 3 H2 | [[kierunki]] → *H2* (zrobione) |
-| 4 styl w aplikacji | test kontrastu liczony z `FriendsheetTheme.light/dark` (pary z [[kierunki]], progi 4,5 i 3) · test `repo_invariants`: kolory tła okna w obu trybach · zrzuty czterech ekranów × dwa tryby |
-| 5 polskie etykiety | test widżetu: `backButtonTooltip` = „Wstecz”, etykieta zamykania menu po polsku · zrzut drzewa dostępności z emulatora |
-| 6 bez „Wszystkie tabele” | test: tekst nie występuje; testy odcisku bez zmian i zielone |
-| 7 „dziś” pod datą | test widżetu: dopisek niżej niż data i wyrównany do prawej (jak test #13 w `restore_screen_test.dart`) |
-| 8 twarde spacje | test skanujący literały w `lib/app/` — zero spacji zwykłej po jednoliterowym słowie |
-| 9 „najnowszy” | test widżetu: kolor = `onSurfaceVariant` |
-| 10 łącznik | test: nazwa pliku bez zwykłego łącznika · zrzut przy tekście 200 % |
+| 1 kierunek wybrany | ✅ [[kierunki]] → *Choice* (D, 2026-12-16); D2 dopisane tam po stopie #1 |
+| 2 wytyczne | `style.md` od `ui` (krok 1); przegląd `ui` przed stopem #2 porównuje go z `theme.dart` |
+| 3 H2 | ✅ [[kierunki]] → *H2* i *Version 9* |
+| 4 styl w aplikacji | test kontrastu liczony z `FriendsheetTheme.light` / `.dark` — pary z [[kierunki]] → *Contrast* i z `style.md` (`error`, `outlineVariant`), progi 4,5 i 3 · test widżetu przycisku: warga, wciśnięcie, bez ruchu przy wyłączonych animacjach, etykieta czytnika w zwykłej pisowni · test `repo_invariants`: tło okna = tło motywu w obu trybach · zrzuty czterech ekranów × dwa tryby · testy danych bez edycji i zielone |
 
 ### When the task touches data
-Nie dotyka: zmienia wygląd i stałe teksty. Baza, schemat, kopia i odtworzenie bez zmian; testy danych mają zostać zielone bez edycji. Bramka
-„Dotyka danych” nie obowiązuje; przerwanie w połowie zostawia najwyżej niespójny wygląd w kodzie, nie w danych.
+Nie dotyka: zmienia wygląd. Baza, schemat, kopia i odtworzenie bez zmian; testy danych mają zostać zielone bez edycji. Bramka „Dotyka
+danych” nie obowiązuje; przerwanie w połowie zostawia najwyżej niespójny wygląd w kodzie, nie w danych.
 
 ### Verification steps
 **Agent na emulatorze** (wymyślone dane): `flutter test`, `flutter analyze`, `dart format` · zrzuty: start, „Stan danych”, „Konfiguracja kopii”,
-„Odtwórz z kopii” (obie fazy) w jasnym i ciemnym · tekst 200 % na „Odtwórz z kopii” · drzewo dostępności po polsku · start w trybie ciemnym
-bez białego mignięcia (nagranie ekranu albo seria zrzutów) · `aapt` na wydaniu: dalej bez `INTERNET` · przegląd `ui` jako subagent.
+„Odtwórz z kopii” (obie fazy) w jasnym i ciemnym · tekst 200 % na czterech ekranach (Nunito jest szersze od Roboto — nic się nie ucina) ·
+start w trybie ciemnym bez białego mignięcia (seria zrzutów) · drzewo dostępności: przyciski czytane zwykłym zapisem · `aapt` na wydaniu:
+dalej bez `INTERNET`, rozmiar · przegląd `ui` jako subagent.
 
-**Autor: odczucie** (stop #2, jeden krok): **wygląd** — zrzuty czterech ekranów w obu trybach i to samo na emulatorze: czy to kierunek,
-który wybrałeś?
+**Autor: odczucie** (stop #2, jeden krok): **wygląd** — zrzuty czterech ekranów w obu trybach i to samo na emulatorze: czy to D, który
+wybrałeś?
 
 ### Closing (docs)
-- **Kod:** `lib/app/theme.dart`, `friendsheet_app.dart`, ekrany z kroków 4–6, `pubspec.yaml`, `assets/fonts/` (D, A, B), przy D widżet
-  przycisku z wargą, zasoby Androida z tłem okna, testy.
-- **Vault:** ten plik · `BACKLOG.md` · `CURRENT_STATE.md` · `05_DESIGN/brand/kierunki.md` i `style.md` · [[stan-danych]], [[konfiguracja-kopii]],
-  [[odtworzenie]] · `DOC_MAP.md`: wiersz `05_DESIGN/` z `brand/` (`kierunki.md`, `style.md`) · wiersz ISSUE-009: układ „Nowe spotkanie”
-  z [[kierunki]] jako propozycja do specyfikacji; czas typowego spotkania w starej aplikacji mierzy autor stoperem przed stopem #2 ISSUE-009
-  (opcjonalnie, do *Waiting for the author* bez blokady).
+- **Kod:** `lib/app/theme.dart`, `friendsheet_app.dart`, `main.dart` (licencja kroju), widżet przycisku z wargą, trzy ekrany, `pubspec.yaml`,
+  `assets/fonts/` (Nunito i OFL), `android/app/src/main/res/` (`values/colors.xml`, `values-night/colors.xml`, oba `styles.xml`, oba
+  `launch_background.xml`), testy.
+- **Vault:** ten plik · `BACKLOG.md` · `CURRENT_STATE.md` (licznik retro: to dziesiąte zamknięte zadanie → retro przed następnym) ·
+  `05_DESIGN/brand/kierunki.md` i `style.md` · [[stan-danych]], [[konfiguracja-kopii]], [[odtworzenie]] · `DOC_MAP.md`: wiersz `05_DESIGN/`
+  z `brand/style.md` · wiersz ISSUE-009: układ „Nowe spotkanie” i decyzje projektowe z [[kierunki]] → *Version 9* (wynik D2, ✓ po prawej
+  stronie chipa) jako propozycja do specyfikacji, **i droga autora: wpisywanie z palca w „Kto” i „Co robiliście” jako główna droga, H2
+  11 · 7 wobec 15 · 7** ([[kierunki]] → *H2*); czas typowego spotkania w starej aplikacji autor może zmierzyć stoperem przed stopem #2
+  ISSUE-009 (opcjonalnie, bez blokady).
 - **`friendsheet-agents`:** nic.
 
 ### What this plan does not give
-Ludka w aplikacji (ISSUE-024–026) · ekranu dodawania (ISSUE-009) · ikon 43 aktywności (ISSUE-014) · wyglądu na prawdziwym telefonie autora
-(ISSUE-022) · czasu dodawania w starej aplikacji (H2 — tylko dotknięcia).
+Awatarów i ludka w aplikacji (ISSUE-033, ISSUE-024–026) · ekranu dodawania i kafelka wyboru z wargą (ISSUE-009) · ikon 43 aktywności
+(ISSUE-014) · wyglądu na prawdziwym telefonie autora (ISSUE-022) · czasu dodawania w starej aplikacji (H2 — tylko dotknięcia).
+
+## Dev report
+> `dev`, 2026-12-16. Flutter 3.41.1 (przypięty). `flutter analyze` czyste, `dart format` zrobione. Testów nie ruszałem. Nowych bibliotek
+> nie ma (kroje to zasoby, `flutter_localizations` był wcześniej); uprawnienia bez zmian.
+
+### What was built
+- **`lib/app/theme.dart`** — `FriendsheetPalette` (`ThemeExtension`, jasna i ciemna: jedyny dom wartości) i `FriendsheetTheme.light` /
+  `.dark`. `ColorScheme` z rolami ekranów, plus `errorContainer` / `onErrorContainer` (ramka ostrzeżenia), neutralne `surfaceContainer*`
+  (menu, okna) i przezroczysty `surfaceTint`. Nunito w wagach 400/600/700/800 (bez 500, której nie ma w plikach). Pola wypełnione,
+  ramka 2 dp, promień 14.
+- **`lib/app/lip_button.dart`** — `LipButton.filled` / `.outlined` na `TextButton` (`backgroundBuilder`, `clipBehavior: Clip.none`).
+  Warga 4 dp to twardy cień; wciśnięcie przesuwa przycisk o wargę. Bez animacji wypełniony ciemnieje, a obrysowany zmienia ramkę na
+  `outline`. Wyłączony jest szary, bez wargi. Fokus z klawiatury: ramka 3 dp (`onPrimary` na zielonym, `text` na obrysowanym).
+  Wersaliki tylko na ekranie; czytnik dostaje zwykły zapis (`semanticsLabel`).
+- **Trzy ekrany:** „Wczytaj kopię”, „Skonfiguruj kopię” i „Zrób kopię teraz” na „Stanie danych”, „Utwórz klucz i pierwszą kopię”
+  na „Konfiguracji kopii”, pomocnicze `_filled` / `_outlined` na „Odtwórz z kopii”. `TextButton` (linki, przyciski okien) bez zmian.
+- **Ikony pełne zaokrąglone:** `check_circle_rounded`, `error_rounded`, `block_rounded`, `expand_more_rounded`, `warning_rounded`.
+  `WarningBox`: promień 12 → 16.
+- **Kroje:** `assets/fonts/` — pięć plików Nunito (razem 660 KB) i `OFL-Nunito.txt`; `pubspec.yaml` (`fonts`, `assets`); `main.dart` —
+  licencja w `LicenseRegistry`.
+- **Tło okna Androida:** `values/colors.xml` i `values-night/colors.xml` (`window_background`, lustro `FriendsheetPalette.*.background`),
+  oba `launch_background.xml`, `NormalTheme` w obu `styles.xml`.
+- **`friendsheet_app.dart`:** motyw z `FriendsheetTheme`, `ThemeMode.system` bez zmian.
+
+### Deviations from the plan
+1. **Kroje nie są z gotowego wydania statycznego, bo go nie ma.** `googlefonts/nunito` i `google/fonts` mają tylko plik zmienny, a paczka
+   z fonts.google.com zwraca dziś stronę HTML. Odmiany 400–900 zrobione z oficjalnego `Nunito[wght].ttf` (google/fonts, commit
+   `604936664fd6`, SHA-256 `bb55a5ca…5207`) narzędziem fontTools 4.69.1 (`varLib.instancer --static --update-name-table`). OFL bez
+   zastrzeżonej nazwy, więc nazwa Nunito zostaje. Polskie znaki sprawdzone w tabeli znaków wszystkich pięciu plików i na emulatorze.
+2. **Dwie wartości jasne o krok ciemniejsze niż na makiecie** — po pomiarze `ui`: `primary` `#1A871D` → `#19821C` (etykieta pola
+   z fokusem 4,32 → 4,60), `outline` `#8C958F` → `#868F89` (ramka wobec wypełnienia pola 2,87 → 3,10). Zapis: [[style]] → *History*.
+3. **Poza planem, z przeglądu `ui`:** widoczny fokus z klawiatury (SC 2.4.7), wciśnięty obrysowany bez animacji zmienia ramkę zamiast
+   przyciemniać lico (3,74 → 4,94), `WarningBox` z promieniem 16 (decyzja projektowa w [[style]]).
+4. **Piąta ikona:** `warning_amber_rounded` (obrysowany trójkąt) → `warning_rounded`; plan wymieniał cztery, reguła ikon z [[style]]
+   obejmuje wszystkie.
+
+### Falsifier (step 0)
+- „Zażółć gęślą jaźń”: pięć wyraźnie różnych odmian w obu trybach, komplet polskich znaków.
+- **Warga — pierwsza próba nie przeszła:** przycisk z `backgroundBuilder` domyślnie przycina do kształtu (`Clip.antiAlias`), a warga leży
+  poza nim. Po `clipBehavior: Clip.none` warga jest, a wciśnięty przycisk zjeżdża o 4 dp i warga znika.
+- **Start w ciemnym:** 10 klatek od zimnego startu — systemowy ekran startu Androida 12+ ma tło stylu D, bez bieli. Jasne koło w środku
+  to domyślna ikona aplikacji (ISSUE-026).
+
+### Checked on the emulator
+`Medium_Phone_API_36.1`, wymyślone dane (odcisk `2e61284c…`, nie odcisk prawdziwej kopii). Zrzuty nietrwałe, poza repo:
+`file:///C:/Users/user/AppData/Local/Temp/claude/s/491988545661/scratchpad/dev008/`.
+- Start, „Stan danych”, „Konfiguracja kopii”, „Odtwórz z kopii” (faza 1) w jasnym i ciemnym: przyciski z wargą, ramka ostrzeżenia,
+  pola, błąd „Wpisz hasło”, wyłączony „Otwórz kopię”.
+- Tekst 200 %: nic się nie ucina; „Utwórz klucz i pierwszą kopię” łamie się na dwie linie.
+- Wyłączone animacje: wciśnięcie bez ruchu (wypełniony ciemnieje, obrysowany ma ciemniejszą ramkę).
+- Cel dotyku: przyciski mają 126 px = 48 dp.
+- Czytnik: `content-desc` przycisków w zwykłej pisowni („Utwórz klucz i pierwszą kopię”, „Otwórz kopię”).
+
+### For qa
+- **Testy, które pewnie padną** (szukają po typie przycisku, ikonie albo tekście napisu): `backup_section_test`,
+  `backup_setup_screen_test`, `data_state_screen_test`, `restore_screen_test`. Napis jest na ekranie wersalikami — `find.text` po zwykłym
+  zapisie go nie znajdzie; zostaje semantyka (`find.bySemanticsLabel`) albo `find.byType(LipButton)`. Ikony mają końcówkę `_rounded`.
+- **Nowe testy z planu:** kontrast liczony z `FriendsheetTheme` (pary z [[style]] → *Measurement*) · `LipButton`: warga, wciśnięcie,
+  bez ruchu przy wyłączonych animacjach, etykieta czytnika, fokus · `repo_invariants`: `window_background` = `FriendsheetPalette.*.background`
+  w obu trybach.
+- **Nie sprawdzone przez `dev`:** faza 2 „Odtwórz z kopii” (wybór stanu — potrzebna otwarta kopia testowa) w obu trybach · `aapt` na
+  wydaniu: bez `INTERNET`, rozmiar (kroje +660 KB).
+
+## Verification
+> `qa`, 2026-12-16. Flutter 3.41.1. **`flutter test`: 405 zielonych** (było 329 + 49 padniętych po zmianie przycisków: testy szukały
+> `FilledButton`, starych ikon i napisów w zwykłej pisowni; poprawione pomocnikiem `findButton`, który szuka przycisku po etykiecie
+> z kodu) · `flutter analyze` czyste · `dart format` bez zmian. Zadanie **nie dotyka danych** — bramka „Dotyka danych” nie dotyczy:
+> schemat, kopia, import i odtworzenie bez zmian, ich testy zielone bez edycji.
+
+### Conditions → evidence
+| Warunek | Dowód |
+|---|---|
+| 1 kierunek wybrany | [[kierunki]] → *Choice*: D (autor, 2026-12-16), popiersia (stop #1, 2026-12-16) |
+| 2 wytyczne | [[style]] (`ui`): role w obu trybach, krój, ikony, kształty, ton, reguły postaci, pomiar z datą; przegląd `ui` porównał go z `theme.dart` — wszystkie pary z progiem zgodne z tokenami |
+| 3 H2 | [[kierunki]] → *H2*: 15 · 7 w starej, 9 · 2 przy wyborze z list, **11 · 7 przy wpisywaniu z palca** (droga autora) |
+| 4 styl w aplikacji | `theme_test` (8): każda para z [[style]] → *Measurement* ≥ 4,5 / 3 w obu trybach, role `ColorScheme` = paleta, Nunito tylko w wagach z plików, pięć plików i licencja w paczce, wyłączone pole w kształcie stylu, nakładki trzymają 4,5 · `lip_button_test` (15): warga, wciśnięcie, bez ruchu przy wyłączonych animacjach, wyłączony, ramka fokusu, etykieta czytnika w zwykłej pisowni, cel ≥ 48 dp, warga nie jest ucinana · `repo_invariants`: tło okna i ekranu startu = tło motywu w obu trybach · testy dotyku i kontrastu ekranów (`expectTouchAndContrast`, oba tryby) zielone na nowym motywie |
+
+### Emulator (`Medium_Phone_API_36.1`, wymyślone dane, odcisk `2e61284c…` przed i po)
+- Cztery ekrany × dwa tryby; „Odtwórz z kopii” obie fazy: tabela, arkusz „Stan z dnia”, starszy dzień z „≠ 1012” (waga 600), okno
+  „Zastąpić dane w telefonie?” zamknięte „Anuluj” (wymyślona kopia z ISSUE-007, hasło testowe; nic nie odtworzono).
+- Pole z fokusem (zielona ramka i etykieta), wyłączone pole w trakcie otwierania — w obu trybach w kształcie stylu (po poprawce z przeglądu).
+- Tekst 200 %: nic się nie ucina. Wyłączone animacje: wciśnięcie bez ruchu. Przyciski 48 dp.
+- Zimny start w ciemnym: 10 klatek bez bieli.
+- `aapt` na wydaniu: **bez `INTERNET`**; cztery uprawnienia WorkManagera jak od ISSUE-006. APK 55,5 MB (wszystkie architektury), kroje 665 KB.
+- `logcat` aplikacji: same wiersze silnika, bez danych.
+- Zrzuty (nietrwałe, poza repo): `file:///C:/Users/user/AppData/Local/Temp/claude/s/491988545661/scratchpad/dev008/` i `…/qa008/`.
+
+### ui review (subagent, 2026-12-16)
+- **Błąd, poprawiony przed stopem:** wyłączone pole (w trakcie scryptu) wracało do kształtu Material (promień 4, ramka 1 dp) →
+  `disabledBorder` w motywie, bez `OutlineInputBorder()` w trzech polach.
+- **Drobiazgi poprawione w kodzie:** nakładki przycisków tekstowych i wierszy 6 % (zielony napis wciśnięty 4,30 → ≥ 4,5), także fokus
+  i najechanie (domyślne 12 % czerni dawało tekst pomocniczy 4,26 → 5,07) · zdania postępu
+  w tekście pomocniczym · wskaźnik 24 dp · wnętrze ramki ostrzeżenia 14 dp · komentarze bez skopiowanych liczb.
+- **Drobiazgi zapisane przez `ui` w [[style]] i specyfikacjach:** menu ⋮ jako wyjątek (kształt i cień Material 3) · fokus z klawiatury
+  tylko na przycisku z wargą — luka do ISSUE-009 · nazwa pliku pod etykietą już przy zwykłym tekście (Nunito szersze) · „(w tle)” w kolorze
+  tekstu.
+- Poza zakresem (z przeglądu): komunikat pod polem chowa się za klawiaturą (zachowanie z ISSUE-006 — warto przy formularzu ISSUE-009) ·
+  reguła 60 % na telefonie 360 dp (ISSUE-022).
+
+### Stop #2 — author
+**Wygląd: „ok”** (autor, 2026-12-16) — zrzuty czterech ekranów w obu trybach i emulator z ostateczną wersją.
+
+### Not checked live
+- Wygląd na telefonie autora: kroje, kolory, ekran startu — do sprawdzenia po instalacji (ISSUE-022).
+- Ramka fokusu z klawiatury fizycznej — tylko test.
+- Wciśnięcie przycisku w trybie ciemnym na żywo — tylko test i zrzut próby.
+- „Konfiguracja kopii” w trakcie tworzenia klucza — na żywo nie (to by nadpisało konfigurację emulatora); ten sam motyw pola sprawdzony
+  na „Odtwórz z kopii”, stan w testach widżetu.
+- Panel wyniku wczytania (#12), komunikat po odtworzeniu (#1a), odmowy — tylko testy widżetu z kontrastem w obu trybach.
+- Zimny start w trybie jasnym — kod i test, bez serii zrzutów.
+- TalkBack na głos — drzewo dostępności (etykiety w zwykłej pisowni), nie mowa.
+
+### Package files (for `docs`)
+- **`friendsheet-code`:** `lib/app/theme.dart` (nowy) · `lib/app/lip_button.dart` (nowy) · `lib/app/friendsheet_app.dart` ·
+  `lib/app/data_state_screen.dart` · `lib/app/backup_setup_screen.dart` · `lib/app/restore_screen.dart` · `lib/app/restore_notice.dart` ·
+  `lib/app/warning_box.dart` · `lib/main.dart` · `pubspec.yaml` · `assets/fonts/Nunito-Regular.ttf`, `Nunito-SemiBold.ttf`, `Nunito-Bold.ttf`,
+  `Nunito-ExtraBold.ttf`, `Nunito-Black.ttf`, `OFL-Nunito.txt` (nowe) · `android/app/src/main/res/values/colors.xml`,
+  `values-night/colors.xml` (nowe) · `values/styles.xml`, `values-night/styles.xml`, `drawable/launch_background.xml`,
+  `drawable-v21/launch_background.xml` · `test/app/theme_test.dart`, `test/app/lip_button_test.dart` (nowe) · `test/repo_invariants_test.dart` ·
+  `test/support/screen_helpers.dart` · `test/app/backup_section_test.dart`, `backup_setup_screen_test.dart`, `data_state_screen_test.dart`,
+  `restore_screen_test.dart`.
+- **`friendsheet-vault`:** `backlog/issues/ISSUE-008-style.md` · `backlog/BACKLOG.md` · `05_DESIGN/brand/kierunki.md` · `05_DESIGN/brand/style.md`
+  (nowy) · `05_DESIGN/stan-danych.md`, `konfiguracja-kopii.md`, `odtworzenie.md` · przy zamknięciu `docs`: `00_START_HERE/CURRENT_STATE.md`,
+  `00_START_HERE/DOC_MAP.md`.
+- **`friendsheet-agents`:** nic.

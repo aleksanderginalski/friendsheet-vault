@@ -3,7 +3,7 @@ title: "Kierunki stylu — cztery propozycje i wybór autora (ISSUE-008)"
 type: design-directions
 status: active
 owner: ui
-source: "PROJECT_BRIEF §1, §3, §4 (H2) · SESSION_STATE D-004 (postać przewodnia) · dawny design brief pierwszej wersji ({old_app}/docs/friendsheet_design_brief.md: „Inspiration: Duolingo”) · uwaga autora na stopie #1 (2026-12-15) · Grobing 05_DESIGN/brand/ (wzór procesu) · WCAG 2.2 · Android 48 dp"
+source: "PROJECT_BRIEF §1, §3, §4 (H2) · SESSION_STATE D-004 (postać przewodnia), D-013 (awatary i ludek w stylu osadników) · wybór autora 2026-12-16 · dawny design brief pierwszej wersji ({old_app}/docs/friendsheet_design_brief.md: „Inspiration: Duolingo”) · uwaga autora na stopie #1 (2026-12-15) · Grobing 05_DESIGN/brand/ (wzór procesu) · WCAG 2.2 · Android 48 dp"
 created: 2026-12-15
 updated: 2026-12-16
 ---
@@ -14,9 +14,10 @@ updated: 2026-12-16
 > (wytyczne: role, krój, ikony, progi, pomiar), a **wartości kolorów mają jeden dom — plik motywu w kodzie**. Tabele wartości niżej
 > są zapisem tego, co pokazano, nie źródłem do utrzymywania.
 >
-> Makieta (nietrwała, poza repo): `file:///C:/Users/user/AppData/Local/Temp/claude/s/737640841073/scratchpad/makieta-styl.html` —
-> ten sam ekran „Nowe spotkanie” w czterech kierunkach, jasny i ciemny, z licznikiem dotknięć; `#demo` na końcu adresu pokazuje D
-> wypełnione i po zapisie. Wyłącznie wymyślone osoby.
+> **Makieta aktualna — wersja 9** (nietrwała, poza repo): `file:///C:/Users/user/AppData/Local/Temp/claude/s/491988545661/scratchpad/styl9/makieta-styl9.html`
+> — D z pikselowymi awatarami (*Version 9* niżej); `#demo` pokazuje wypełnione i po zapisie, `#demo0` to samo z inicjałami.
+> Wersje 1–8 (cztery kierunki i ludek): `file:///C:/Users/user/AppData/Local/Temp/claude/s/737640841073/scratchpad/makieta-styl.html`.
+> Wyłącznie wymyślone osoby.
 
 ## History
 - **Wersja 1 (2026-12-15):** kierunki A, B, C i ludek 14 × 16.
@@ -32,10 +33,14 @@ updated: 2026-12-16
 - **Wersja 7 (2026-12-15):** autor z kolażem postaci 16-bit: „dalej źle wygląda”; plan autora: najpierw styl ludka, potem UI → ludek
   narysowany ręcznie w czterech technikach (*Figure in 16-bit styles* niżej); zapis „D wybrany” sprostowany (*Choice*).
 - **Wersja 8 (2026-12-15):** autor poprosił o sześć stylów spoza samego pixel artu → *Figure in six art styles* niżej.
+- **2026-12-16, D-013:** ludek i awatary to pixel art w stylu osadników ([[awatary]]) — wersje 3–8 ludka są historią.
+- **Wersja 9 (2026-12-16):** autor wybrał UI: *„Duolingo, z pikselowymi awatarami jako akcentem”* → D z awatarami z rundy 3 w dwóch
+  odmianach i B do porównania (*Version 9* niżej).
 
 ## Inputs — what every direction respects
 - **Wizja** ([[PROJECT_BRIEF]] §1): prywatny dziennik znajomości jednej osoby — zapis w minutę, powrót po latach.
-- **Postać przewodnia** (D-004): głowa jak pianka, zielone ciało, pixel art. Żadnych obrazów z Midjourney.
+- **Postać przewodnia** (D-004): głowa jak pianka, zielone ciało, pixel art. Żadnych obrazów z Midjourney. Od D-013 (2026-12-16): ludek to
+  głowa-pianka na bazie awatara znajomych, w tym samym stylu ([[awatary]]).
 - **Tryb ciemny jest Must** ([[PROJECT_BRIEF]] §3); tryb wybiera telefon.
 - **Bez internetu:** krój spoza systemu jest dołączony do aplikacji (licencja OFL), nigdy pobierany. Blokada danych przepuszcza `.ttf`/`.otf`.
 - **Pierwsza wersja** (dawny brief: „ciepły, zabawny, godny zaufania”, „dziennik przyjaciela”, inspiracja Duolingo, zieleń `#43A047`, krój
@@ -43,6 +48,8 @@ updated: 2026-12-16
 - **Progi** — każdy kierunek zmierzony w obu trybach, *Contrast* niżej.
 
 ## Postać przewodnia — sprite 16-bit, wersja 3
+> **Historia — zastąpione przez D-013 (2026-12-16):** ludek to głowa-pianka na bazie awatara, styl osadników ([[awatary]], *Version 9* niżej).
+
 **Tylko ludek** ma wygląd z konsoli 16-bitowej (SNES, Sega Genesis); ekrany zostają takie, jak w wybranym kierunku (autor, 2026-12-15).
 Ludek jest rysowany z kształtów, więc ten sam projekt da się wyrysować w dowolnej liczbie pikseli: na makiecie 14 (było), 32, **44
 (propozycja)** i 56. Na telefonie jeden piksel ludka to 1–2 dp (44–88 dp szerokości). **To nie jest arkusz póz** — zatwierdzasz go
@@ -175,6 +182,21 @@ Kierunek nie zmienia liczby dotknięć, bo układ jest wspólny.
 **Warunek:** osoby i aktywności są wśród ostatnich i częstych; osoba spoza kosztuje +2 dotknięcia i 1 wpisywanie, jak w starej. **Czego to nie
 mówi:** czasu (w starej aplikacji mierzy go tylko autor, na telefonie) ani tego, jak często typowe osoby są naprawdę „ostatnio widziane” — to ISSUE-009.
 
+**Droga autora — 2026-12-16, przy „tak” na stopie #1:** *„w kto bym wpisywał po prostu osoby, bo niestety rzadko się zdarza, że by to
+pasowało”*, a w „Co robiliście” też *„z palca”*. Warunek z wyniku wyżej zwykle więc **nie** zachodzi. Przeliczone dla wpisywania:
+
+| Krok | Stara | Makieta, wpisywanie |
+|---|---|---|
+| kto, 3 osoby | 4 · 3 | 4 · 3 — pole, potem 3× litery i podpowiedź; pole zostaje aktywne po wyborze, jak w starej |
+| co, 2 aktywności | 4 · 2 (pole traci fokus) | 3 · 2 — pole zostaje aktywne po wyborze (w starej traci: wtedy 4 · 2) |
+| reszta (wejście, nazwa, zapisz, notatka) | 7 · 2 | 4 · 2 |
+| **razem** | **15 · 7** | **11 · 7** (12 · 7, gdy pole aktywności traci fokus) |
+
+**Wynik po poprawce:** makieta dalej krótsza, ale tylko o 4 dotknięcia, a wpisywań tyle samo. Zysk daje notatka na tym samym ekranie
+(−3), aktywne pole aktywności (−1) i zawsze widoczny „Zapisz”, a nie „Ostatnio widziani”. **Dla ISSUE-009:** pole wpisywania jest główną
+drogą w „Kto” i „Co robiliście”, a nie dodatkiem pod listą; czy listy podpowiedzi zostają na ekranie i w jakiej wielkości — pytanie do
+specyfikacji.
+
 ## Design decisions on the mockup (proposals for ISSUE-009, not decided here)
 Układ ekranu „Nowe spotkanie” jest wspólny dla czterech kierunków, żeby porównywać wygląd. Rozstrzyga go specyfikacja ISSUE-009:
 „Kiedy” jako trzy chipy (Dziś zaznaczone) · „Ostatnio widziani” i „Pary i grupy” jednym dotknięciem (wiersz ISSUE-009) · „Szukaj albo dodaj
@@ -281,9 +303,54 @@ i warianty dla osób — z wpływem na model danych (awatar przy osobie), etap 4
 w ISSUE-008 wstrzymane do decyzji autora. **Wynik (2026-12-16, D-013):** prototyp w trzech rundach → [[awatary]]; ludek-pianka
 w tym samym stylu co awatary.
 
+## Version 9 — D with pixel avatars (2026-12-16)
+`pm` zapytał przed nową rundą makiet, czy UI idzie za awatarami (cały w pikselu, bliżej B), czy zostaje D z awatarami jako akcentem, czy jest
+aplikacja-wzór. Autor: *„Duolingo, z pikselowymi awatarami jako akcentem”*. Ten sam ekran „Nowe spotkanie”, wartości D bez zmian od 15.12;
+awatary to siatka i kolory z rundy 3 ([[awatary]]) bez zmian.
+
+| | **D · popiersia** (rekomendacja `ui`) | **D · scena** | **B · Piksel** (dla porównania) |
+|---|---|---|---|
+| Osoba | popiersie 11 × 12 px w 2× na kółku w chipie; para i grupa — do trzech nakładających się kółek | „Ostatnio widziani” jako pięć całych postaci 11 × 20 px w 2× na kafelkach z wargą, imię pod spodem | jak popiersia, kółka kwadratowe |
+| Ludek (szkic) | baza z rundy 3 z głową z pianki i zielonym ciałem, 3× na kafelku obok dymku „Kto dziś był?” | to samo | to samo |
+| Po zapisie | ludek i wybrani (do czterech) podskakują na zielonym panelu „Zapisane!” | to samo | to samo |
+| Koszt / ryzyko | najmniej miejsca na osobę; ten sam układ przed awatarami i po nich | długie imię się ucina, w rzędzie mieści się pięć osób, awatar przestaje być akcentem | krój pikselowy ma ozdobne Z, C i J — „ZAPISZ” i „Co robiliście?” czyta się gorzej |
+
+**Przed etapem 4** (awatar przy osobie dopiero w ISSUE-033, ludek w aplikacji w ISSUE-024–026): inicjały na kolorowym kółku, tytuł „Kto dziś
+był?” bez ludka, panel z ✓. Popiersie zajmuje miejsce inicjału, więc awatary wejdą bez zmiany układu. Tak wygląda D przez etapy 2 i 3.
+
+**Reguły dla pikselowych postaci w D** (propozycja do `style.md` po „tak”):
+1. **Postać nigdy na gołym tle** — na kółku albo kafelku w roli *tło awatara* (jasny błękit, w ciemnym granat). Postać nie ma konturu, więc
+   potrzebuje własnego pola, jak osadnicy na trawie. W jasnym trybie kółko odcina jasne piksele **barwą, nie jasnością** (pomiar niżej).
+2. **Tylko całkowite powiększenia**, bez wygładzania: 2× w chipie i na panelu, 3× w nagłówku.
+3. **Imię zawsze obok:** awatar nie jest jedynym nośnikiem informacji (SC 1.4.1), więc nie podlega progowi 3:1 dla grafiki (SC 1.4.11). Wybór
+   pokazuje ✓ i niebieski obrys.
+4. **Ruch staje** przy wyłączonych animacjach.
+5. **Kolory interfejsu D bez zmian** — *Contrast* z 15.12 obowiązuje; nowa jest tylko rola *tło awatara*.
+
+**Pomiar tła awatara — 2026-12-16** (wzór WCAG, skrypt poza repo; wartości pokazane: jasny `#CFE8F7`, ciemny `#2B4A5C`):
+
+| Para | na kółku | na tle ekranu |
+|---|---|---|
+| pianka H1, jasny | 1,12 | 1,13 |
+| cień pianki H3, jasny | 1,90 | 2,42 |
+| jasna skóra, jasny | 1,14 | 1,45 |
+| siwe włosy, jasny | 1,04 | 1,32 |
+| pianka H1, ciemny | 8,29 | — |
+| czarne włosy, ciemny | 1,47 | 1,26 |
+| kółko / tło ekranu | — | jasny 1,27 · ciemny 1,85 |
+
+Wniosek: w jasnym trybie kółko nie podnosi jasności jasnych pikseli (skóra i siwe włosy mają jej nawet mniej niż na bieli); postać czyta się
+dzięki barwie i cieniom rampy. W ciemnym trybie kółko pomaga też jasnością. To nie jest próg dostępności (reguła 3).
+
+**Decyzje projektowe na makiecie** (propozycje do specyfikacji ISSUE-009): ✓ wybranego stoi po prawej stronie chipa, a awatar albo inicjał
+zostaje (15.12 ✓ zastępował inicjał — przy awatarze znikałaby twarz) · para i grupa jako nakładające się kółka zamiast ikony.
+
+**H2:** bez zmian — układ ten sam, a scena kosztuje jedno dotknięcie na osobę, jak chip (9 · 2 wobec 15 · 7).
+
 ## Choice
-- ⚠️ **OPEN — kierunek UI.** 2026-12-15 `ui` zapisał D jako wybrany po zdaniu *„Pianka z ludkiem w palecie SNES”*; autor sprostował tego
-  samego dnia: *„plan jest taki: 1 — wybrać kierunek ludka, 2 — ustalić, jaki chcemy mieć UI, bo tutaj jeszcze nie podjąłem decyzji”*.
-  Kolejność: najpierw ludek, potem UI; `style.md` powstaje dopiero po wyborze UI.
-- ✅ **Ludek: paleta SNES** (to samo zdanie): wartości kolorów jak na SNES-ie, do 15 kolorów na sprite. Wersja 6 („dalej źle wygląda”) odrzucona.
-- ⚠️ **OPEN — styl ludka** (krok 1 autora): jeden ze stylów wersji 7–8; potem kierunek UI (krok 2). Ujęcie i arkusz póz w ISSUE-024–025.
+- ✅ **Kierunek UI: D — Pianka** (2026-12-16, autor do `pm`: *„Duolingo, z pikselowymi awatarami jako akcentem”*). Zamyka wcześniejsze
+  „⚠️ OPEN — kierunek UI” (2026-12-15: najpierw ludek, potem UI — ludek rozstrzygnięty przez D-013).
+- ✅ **Styl ludka: D-013** (2026-12-16) — głowa-pianka na bazie awatara, pixel art w stylu osadników ([[awatary]]). Wersje 3–8 to historia.
+  Paleta ludka (zapis „paleta SNES” z 2026-12-15) — do sprawdzenia przy arkuszu póz, ISSUE-024.
+- ✅ **Awatary jako akcent: D · popiersia** (2026-12-16, autor na stopie #1 [[ISSUE-008-style]]: *„tak, popiersia”*) — twarz na kółku
+  w chipie osoby, para i grupa jako nakładające się kółka; scena odrzucona. Reguły postaci z *Version 9* idą do `style.md`.

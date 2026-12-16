@@ -3,7 +3,7 @@ screen: "Odtwórz z kopii"
 tasks: ["[[ISSUE-007-restore]]"]
 journey-step: "n/a — ekran techniczny spoza ścieżki z PROJECT_BRIEF §3a; to druga połowa „kopii i odtwarzania” z Must (§3) i warunek wyjścia z etapu 1: kopia, której nikt nie odtworzył, jest obietnicą"
 mockup: "makieta-odtworzenie.html w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwała)"
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Odtwórz z kopii — specyfikacja
@@ -13,7 +13,8 @@ updated: 2026-12-15
 > (2026-12-15, [[ISSUE-030-review-fixes]]). Komunikaty z `lib/backup/` i `lib/import/` (odmowy, etykiety tabeli wyniku) jeszcze nie —
 > sprawa w `BACKLOG.md` → *Parked*.
 > Wzór: `grobing-code/lib/app/restore_screen.dart` (Grobing ISSUE-009) — teksty, kroki, komunikaty odmowy, ostrzeżenie przy telefonie
-> z danymi. Wygląd domyślny Material jak [[stan-danych]] i [[konfiguracja-kopii]]. **Nowość względem Grobinga:** wybór stanu z jednego
+> z danymi. Wygląd: styl D ([[style]]) jak [[stan-danych]] i [[konfiguracja-kopii]] — **2026-12-16 ([[ISSUE-008-style]])** zamiast
+> domyślnego Material, *Style rules applied*. **Nowość względem Grobinga:** wybór stanu z jednego
 > z dni zapisanych w kopii ([[ADR-004-backup-format-and-history]] pkt 4), więc odtworzenie ma dwa kroki: najpierw otwarcie kopii, potem
 > wybór stanu (O1).
 
@@ -47,7 +48,7 @@ udanym otwarciu i zastępuje elementy #5–#10 elementami #11–#23.
 | 3 | Zdanie: „Najpierw aplikacja otwiera kopię i ją sprawdza: hasło, sumy kontrolne, spójność bazy, liczby i odcisk danych. Potem pokazuje, co jest w kopii. Do tej chwili nic w telefonie się nie zmienia.” | tekst | — | — | — | Grobing · dwa kroki = O1 |
 | 4 | Zdanie pomocnicze: „Na nowym telefonie folder Dysku w oknie wyboru bywa przez kilka minut pusty. Wtedy dotknij lupy u góry okna i wpisz »friendsheet«. Kopia zrobiona przed chwilą na innym telefonie może jeszcze nie być w chmurze.” | tekst | — | — | — | Grobing SPIKE-003 (M6) · Grobing ISSUE-009, uwaga 2 `qa` |
 | **Faza 1** | | | | | | |
-| 5 | Wiersz „Plik kopii”: „nie wybrano” albo „<nazwa> · <rozmiar>” (KB poniżej 1 MB, wyżej MB z jednym miejscem po przecinku; rozmiar nieznany → sama nazwa). Pod nim przycisk „Wybierz plik kopii”, obrysowany, na całą szerokość | wiersz i przycisk | otwiera okno „Otwórz” | „nie wybrano” | — | Grobing (z odstępstwem `dev`: nazwa pliku z okna) |
+| 5 | Wiersz „Plik kopii”: „nie wybrano” albo „<nazwa> · <rozmiar>” (KB poniżej 1 MB, wyżej MB z jednym miejscem po przecinku; rozmiar nieznany → sama nazwa). Pod nim przycisk „Wybierz plik kopii”, obrysowany, na całą szerokość. **2026-12-16 (przegląd `ui`, [[ISSUE-008-style]]):** nazwa z rozmiarem stoi pod etykietą już przy zwykłej wielkości tekstu (tu, w #6 i w #11), bo Nunito jest szersze od Roboto, a wiersz przenosi wartość pod etykietę, gdy obok się nie mieści — oczekiwane, kod bez zmian | wiersz i przycisk | otwiera okno „Otwórz” | „nie wybrano” | — | Grobing (z odstępstwem `dev`: nazwa pliku z okna) |
 | 6 | Wiersz „Plik klucza” i przycisk „Wybierz plik klucza”, jak #5 | wiersz i przycisk | jak #5 | „nie wybrano” | — | Grobing |
 | 7 | Pole „Hasło”: ukryte znaki | pole | `visiblePassword`, bez podpowiedzi i autokorekty; „Gotowe” chowa klawiaturę | puste | puste → #10 nieaktywny | Grobing |
 | 8 | **Problem**: kontener uwagi z ikoną, komunikat z listy *Komunikaty odmowy*, a w nowej linii „Dane w telefonie są nietknięte.” | tekst | — | ukryty | — | Grobing · warunek 2 |
@@ -126,7 +127,7 @@ Nowy komunikat dopisuje `dev` w tym samym tonie: co się stało i co zrobić. Pr
 | błąd odczytu danych w telefonie | kolumna „w telefonie” ma „—”; uwaga #20: „Uwaga: nie udało się odczytać danych w telefonie. Odtworzenie zastąpi je w całości.”; okno #22 pojawia się zawsze. To przypadek, w którym odtworzenie jest najbardziej potrzebne, więc ekran działa dalej |
 | zły rodzaj pliku | plik pierwszej wersji (JSON) jako plik kopii → komunikat O8; plik kopii jako plik klucza → „To nie jest plik klucza Friendsheet…” |
 | skrajny | **tekst 200 %**: zdania i etykiety się łamią, a wiersze #13–#15 i #18 mają wartość pod etykietą jak [[stan-danych]] (`_Row`). Data z godziną i odcisk nie łamią się w środku. Tabela #17 przechodzi w układ „etykieta, pod nią »w kopii X · w telefonie Y«”, jak [[stan-danych]] #12 · **30 dni** w arkuszu: arkusz się przewija, a wybrany dzień jest widoczny po otwarciu · **długa nazwa pliku** łamie się na dwie linie · **liczby pięciocyfrowe** bez skracania · **długi komunikat odmowy** łamie się w kontenerze bez skracania. **2026-12-15 (przegląd ISSUE-007):** twarde spacje trzymają razem liczbę z jednostką („2,2 MB”), nazwę kolumny w cudzysłowie („w telefonie” w #20) i parę „etykieta liczba” w arkuszu („notatki 286”), więc wiersz łamie się tylko przy „·”. Wiersz #15 przy 200 % nie przechodzi pod etykietę: wartość łamie się przy „·” w swoich 60 %, etykieta na dwie linie, data zostaje w całości, a ⌄ i cel dotyku bez zmian |
-| tryb ciemny | te same role z motywu ciemnego, kontrast niżej. Tryb wybiera telefon (`ThemeMode.system`) |
+| tryb ciemny | te same role z ciemnej palety stylu D, kontrast w [[style]] → *Measurement*. Okno #22 stoi w ciemnym na powierzchni, w jasnym na tle. Tryb wybiera telefon (`ThemeMode.system`) |
 | tryb pokazywania | n/a. Ekran nie pokazuje notatek, imion ani nazw, tylko liczby, daty i odciski. Tryb pokazywania przyjdzie w ISSUE-020 |
 
 ## Sketch
@@ -176,38 +177,38 @@ dotknięć plus hasło i nawigacja po folderach okna. Starszy dzień: +2 (wiersz
 krok mniej, a różnicę daje O1.
 
 ## Style rules applied
-**Domyślny Material 3 Fluttera 3.41.1**, jak [[stan-danych]] i [[konfiguracja-kopii]]; nowych tokenów nie ma. Role:
+**Styl D od [[ISSUE-008-style]] (2026-12-16)**, jak [[stan-danych]] i [[konfiguracja-kopii]] — role, krój, kształty i progi: [[style]].
+Do ISSUE-008 ekran stał na domyślnym Material 3 Fluttera. Role tego ekranu (nazwa z [[style]] → *Token roles*, w nawiasie rola
+`ColorScheme`):
 
 | Rola | Gdzie |
 |---|---|
-| `onSurface` na `surface` | zdania #2–#3, wartości wierszy, liczby |
-| `onSurfaceVariant` na `surface` | zdanie #4, etykiety, dopiski („dziś”, „najnowszy”), zdanie kroku, zdanie #19 |
-| `primary` | nagłówek „W kopii”, zaznaczony przycisk wyboru w arkuszu, ⌄ |
-| `outline` | obrys pola hasła i przycisków #5–#6 |
-| `errorContainer` / `onErrorContainer` | problem #8 i #23, uwaga #20. **Kolor nie jest jedynym nośnikiem:** ikona i słowo „Uwaga:” albo zdanie „Dane w telefonie są nietknięte.” |
-| `FilledButton` (`primary` / `onPrimary`) | „Otwórz kopię”, „Odtwórz stan z …” — na ekranie zawsze jedno wypełnione działanie, bo fazy się nie nakładają |
-| `OutlinedButton` | „Wybierz plik kopii”, „Wybierz plik klucza” |
-| `TextButton` (`primary`) | „Wybierz inne pliki”; w oknie #22 „Anuluj” i „Zastąp dane” |
-| `surfaceContainerLow` (arkusz, domyślny `BottomSheet` M3) · `surfaceContainerHigh` (okno, domyślny `AlertDialog` M3) | #16, #22 |
-| krój `monospace` | odcisk #18 |
+| tekst na tle (`onSurface` na `surface`) | zdania #2–#3, wartości wierszy, liczby |
+| tekst pomocniczy (`onSurfaceVariant`) | zdanie #4, etykiety, dopiski („dziś”, „· najnowszy”), zdanie kroku, zdanie #19, etykieta pola bez fokusu, niezaznaczony przycisk wyboru w arkuszu |
+| akcent (`primary`) | nagłówek „W kopii”, zaznaczony przycisk wyboru w arkuszu, ⌄, ramka i etykieta pola z fokusem, wskaźnik kroku |
+| powierzchnia (`surfaceContainer`) | wypełnienie pola hasła; okno #22 w trybie ciemnym (M3 `AlertDialog` → `surfaceContainerHigh`) |
+| tło (`surface`) | arkusz #16 (M3 `BottomSheet` → `surfaceContainerLow`); okno #22 w trybie jasnym — od ekranu odcina je przyciemnienie pod oknem |
+| obrys (`outline`), 2 dp | ramka pola hasła |
+| uwaga (`errorContainer` / `onErrorContainer`) | problem #8 i #23, uwaga #20. **Kolor nie jest jedynym nośnikiem:** ikona i słowo „Uwaga:” albo zdanie „Dane w telefonie są nietknięte.” |
+| dzielnik (`outlineVariant`) | linia przed „W kopii”, wiersze tabeli #17 — dekoracja |
+| krój o stałej szerokości (`monospace`) | odcisk #18 |
 | znak ≠ | różnica w tabeli #17; kolor nie jest jedynym nośnikiem |
 
-**Kontrast** z tokenów SDK (`theme_data.dart` → `_colorSchemeLightM3`, `_colorSchemeDarkM3`), 2026-12-15, wzór
-[WCAG 2.2](https://www.w3.org/TR/WCAG22/). Pary na `surface`, `surfaceContainer` i kontenerze uwagi są już zmierzone w [[stan-danych]]
-i [[konfiguracja-kopii]]. Nowe pary dochodzą przez okno #22:
+**Przyciski — przycisk z wargą** ([[style]] → *Spacing and shapes*): napis wersalikami, czytnik dostaje zwykłą pisownię.
+- **wypełniony:** „Otwórz kopię”, „Odtwórz stan z …” — na ekranie zawsze jedno wypełnione działanie, bo fazy się nie nakładają. „Otwórz
+  kopię” bez pliku albo hasła jest wyłączony: szary, bez wargi;
+- **obrysowany:** „Wybierz plik kopii”, „Wybierz plik klucza”;
+- **przycisk tekstowy bez zmian** (akcent, zwykła pisownia): „Wybierz inne pliki”; w oknie #22 „Anuluj” i „Zastąp dane”.
 
-| Para | Jasny | Ciemny | Próg |
-|---|---|---|---|
-| `onSurface` / `surfaceContainerHigh` (tytuł okna) | 13,94:1 | 11,08:1 | 4,5:1 |
-| `onSurfaceVariant` / `surfaceContainerHigh` (treść okna) | 7,63:1 | 8,42:1 | 4,5:1 |
-| `primary` / `surfaceContainerHigh` („Anuluj”, „Zastąp dane”) | 5,26:1 | 8,42:1 | 4,5:1 |
-| `primary` / `surface` (zaznaczony wybór, ⌄; element) | 6,12:1 | 10,91:1 | 3:1 |
-| `onSurfaceVariant` / `surface` (niezaznaczony wybór; element) | 8,88:1 | 10,91:1 | 3:1 |
+**Ikony** pełne zaokrąglone, także ⌄ wiersza #15 ([[style]] → *Icons*).
 
-Arkusz `surfaceContainerLow` jest jaśniejszy w trybie jasnym i ciemniejszy w ciemnym niż `surfaceContainer`, na którym pary już
-przechodzą (`onSurfaceVariant` 8,13 / 9,56). Przegląd `ui` przed stopem #2 i tak liczy kontrast z `Theme.of(context).colorScheme`
-uruchomionej aplikacji. **Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)) mają
-przyciski (`minimumSize` 48 dp jak „Wczytaj kopię”), wiersz #15 i każdy dzień w arkuszu (`ListTile` ma co najmniej 56 dp). Elementy
+**Kontrast:** każda para tego ekranu jest w [[style]] → *Measurement* (2026-12-16, oba tryby) — także okno #22 (w ciemnym tekst, tekst
+pomocniczy i akcent na powierzchni) i arkusz #16 (pary na tle). Trzy pary z pierwszego pomiaru poniżej progu w trybie jasnym — **etykieta
+pola hasła z fokusem**, ramka pola wobec własnego wypełnienia i wciśnięty obrysowany przycisk przy wyłączonych animacjach — poprawione tego
+samego dnia ([[style]] → *History*), tak samo tekst pomocniczy w wierszu #15 i w dniach arkusza #16 pod nakładką fokusu z klawiatury
+(przegląd `ui`, [[style]] → *Measurement* → *Over press and focus overlays*). Wszystkie pary przechodzą w obu trybach.
+**Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)) mają przyciski z wargą (`minimumSize`
+48 dp i 4 dp miejsca na wargę), przyciski tekstowe, wiersz #15 i każdy dzień w arkuszu (`ListTile` ma co najmniej 56 dp). Elementy
 nieaktywne w trakcie kroków są zwolnione z progu (WCAG 1.4.3).
 
 ## Criteria → element

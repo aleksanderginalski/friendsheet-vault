@@ -3,13 +3,14 @@ screen: "Stan danych"
 tasks: ["[[ISSUE-005-data-state-screen]]", "[[ISSUE-006-backup]]", "[[ISSUE-007-restore]]"]
 journey-step: "n/a — ekran techniczny spoza ścieżki z PROJECT_BRIEF §3a; pilnuje, żeby dane przeżyły (§1) i żeby import przed przejściem dało się sprawdzić (Architecture: import wielokrotny)"
 mockup: "makieta-stan-danych.html (ISSUE-005), makieta-kopia.html (ISSUE-006) i makieta-odtworzenie.html (ISSUE-007) w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwałe)"
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Stan danych — specyfikacja
 
-> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (ostatnio: [[ISSUE-030-review-fixes]] — #6 usunięte, #7 dopisek
-> pod datą, polskie etykiety dostępności, twarde spacje; następne: wygląd z ISSUE-008).
+> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (ostatnio: [[ISSUE-008-style]], 2026-12-16 — styl D: role,
+> przyciski z wargą i pomiar w [[style]], *Style rules applied*; wcześniej [[ISSUE-030-review-fixes]] — #6 usunięte, #7 dopisek pod datą,
+> polskie etykiety dostępności, twarde spacje).
 > **Stałe teksty ekranu (`lib/app/`): twarde spacje po jednoliterowych słowach** („a”, „i”, „o”, „u”, „w”, „z”) — nie zostają na końcu linii
 > (2026-12-15, [[ISSUE-030-review-fixes]]). Komunikaty z `lib/backup/` i `lib/import/` jeszcze nie — sprawa w `BACKLOG.md` → *Parked*.
 > Prawdą o ekranie jest ten plik; makieta to podgląd. Wzór: ekran „Stan danych” Grobinga (`grobing-code/lib/app/data_state_screen.dart`).
@@ -106,7 +107,7 @@ Nowy komunikat dopisuje `dev` w tym samym tonie: co się stało i co zrobić. Pr
 | błąd odczytu bazy | zamiast sekcji „Dane w aplikacji”: „Nie udało się odczytać danych” i komunikat techniczny. Przycisk „Wczytaj kopię” jest nieaktywny, bo ekran nie umie pokazać, co wczytanie by zastąpiło |
 | zamknięte okno wyboru | ekran bez zmian, bez komunikatu |
 | drugie dotknięcie „Wczytaj kopię”, zanim okno systemu zasłoni ekran | nic się nie dzieje i wygląd się nie zmienia. **2026-12-15 (przegląd ISSUE-005, U4):** wcześniej drugie dotknięcie dawało odmowę „okno wyboru pliku jest już otwarte”, która zostawała po zamknięciu okna |
-| tryb ciemny | te same role kolorów z motywu ciemnego, a kontrast zmierzony niżej. Telefon decyduje o trybie (`ThemeMode.system`, jak dziś) |
+| tryb ciemny | te same role kolorów z ciemnej palety stylu D, kontrast w [[style]] → *Measurement*. Telefon decyduje o trybie (`ThemeMode.system`, jak dziś) |
 | po odtworzeniu ([[ISSUE-007-restore]]) | nad „Danymi w aplikacji” panel #1a z ✓: co odtworzono, odcisk „ten sam co niżej”, zdanie o kopii zapasowej. Niżej liczby i odcisk odtworzonych danych. Panel znika po wyjściu z ekranu |
 | odtworzenie przerwane za punktem zatwierdzenia | panel #1a w kolorze uwagi z ikoną i zdaniem 4. Niżej liczby i odcisk danych, które aplikacja wczytała: stare albo nowe w całości |
 | tryb pokazywania | n/a. Ekran nie pokazuje notatek, imion ani nazw, a komunikaty importu nie zawierają wartości z pliku. Tryb pokazywania przyjdzie dopiero w ISSUE-020 |
@@ -165,39 +166,36 @@ n/a — to ekran do oglądania. Dla porządku wczytanie kopii: ⋮ → „Stan d
 po folderach okna. Do ISSUE-023 autor robi to kilka razy, więc nie dotyczy tego miara H2.
 
 ## Style rules applied
-**Domyślny Material 3 Fluttera 3.41.1.** `ThemeData` jest bez własnych kolorów, jak dziś w `friendsheet_app.dart`. Własne wytyczne przyjdą z ISSUE-008, więc
-nowych tokenów nie ma. Role:
+**Styl D od [[ISSUE-008-style]] (2026-12-16)** — role, krój, ikony, kształty i progi: [[style]]. Wartości kolorów są tylko w
+`lib/app/theme.dart`. Do ISSUE-008 ekran stał na domyślnym Material 3 Fluttera. Role tego ekranu (nazwa z [[style]] → *Token roles*, w nawiasie
+rola `ColorScheme`, którą czyta kod):
 
 | Rola | Gdzie |
 |---|---|
-| `onSurface` na `surface` | liczby, tytuł |
-| `onSurfaceVariant` na `surface` | etykiety, zdania pomocnicze |
-| `primary` | nagłówki sekcji |
-| `errorContainer` / `onErrorContainer` | uwaga o kopii, panel odmowy. **Kolor nie jest jedynym nośnikiem:** ikona i słowo „Uwaga:” albo „Nie wczytano” |
-| `FilledButton` (`primary` / `onPrimary`) | „Wczytaj kopię” |
-| `OutlinedButton` (`primary` na `surface`, obrys `outline`) | „Skonfiguruj kopię”, „Zrób kopię teraz” ([[ISSUE-006-backup]]). Obrysowane, a nie wypełnione: na ekranie zostaje jedno wypełnione działanie |
-| `TextButton` (`primary`) | „Skonfiguruj kopię od nowa” |
-| `error` na `surface` | #8d i błąd odczytu stanu kopii |
-| `surfaceContainer` | panel wyniku po sukcesie |
-| krój `monospace` | odcisk |
+| tekst na tle (`onSurface` na `surface`) | liczby, wartości (także „(w tle)” przy dacie — część wartości od [[ISSUE-006-backup]]), tytuł |
+| tekst pomocniczy na tle (`onSurfaceVariant`) | etykiety, zdania pomocnicze, zdania działania w toku („Wczytuję kopię…”, „Robię kopię…”), dopisek „dziś” |
+| akcent jako tekst (`primary`) | nagłówki sekcji: „Dane w aplikacji”, „Kopia zapasowa”, „Kopia z pierwszej wersji” |
+| akcent jako element (`primary`) | wskaźnik w trakcie odczytu, kopii i wczytywania |
+| powierzchnia (`surfaceContainer`) z tekstem i tekstem pomocniczym | panel wyniku po sukcesie (#12), komunikat #1a po sukcesie |
+| uwaga (`errorContainer` / `onErrorContainer`) | uwaga o kopii (#8), panel odmowy i przerwania (#12), komunikat #1a po przerwaniu. **Kolor nie jest jedynym nośnikiem:** ikona i słowo „Uwaga:” albo „Nie wczytano” |
+| błąd na tle (`error`) | #8d i błąd odczytu stanu kopii |
+| dzielnik (`outlineVariant`) | linie między sekcjami i wiersze tabeli wyniku — dekoracja |
+| krój o stałej szerokości (`monospace`) | odcisk |
 
-**Kontrast** policzony z tokenów SDK (`theme_data.dart` → `_colorSchemeLightM3`, `_colorSchemeDarkM3`) 2026-12-15, wzór [WCAG 2.2](https://www.w3.org/TR/WCAG22/):
+**Przyciski — przycisk z wargą** (`LipButton`, [[style]] → *Spacing and shapes*): napis wersalikami, czytnik dostaje zwykłą pisownię.
+- **wypełniony** (akcent z wargą): „Wczytaj kopię” — jedyne wypełnione działanie na ekranie;
+- **obrysowany** (lico tła, napis w akcencie, krawędź i warga kafelka): „Skonfiguruj kopię”, „Zrób kopię teraz” ([[ISSUE-006-backup]]);
+- **przycisk tekstowy bez zmian** (akcent, zwykła pisownia): „Skonfiguruj kopię od nowa”.
 
-| Para | Jasny | Ciemny |
-|---|---|---|
-| `onSurface` / `surface` | 16,23:1 | 14,35:1 |
-| `onSurfaceVariant` / `surface` | 8,88:1 | 10,91:1 |
-| `onErrorContainer` / `errorContainer` (tekst i ikona uwagi) | 7,17:1 | 7,17:1 |
-| `onPrimary` / `primary` (przycisk) | 6,44:1 | 7,71:1 |
-| `primary` / `surface` (nagłówki sekcji) | 6,12:1 | 10,91:1 |
-| `onSurface` / `surfaceContainer` (panel wyniku) | 14,85:1 | 12,57:1 |
-| `onSurfaceVariant` / `surfaceContainer` | 8,13:1 | 9,56:1 |
-| `error` / `surface` (#8d) — [[ISSUE-006-backup]] | 6,21:1 | 10,89:1 |
-| `outline` / `surface` (obrys przycisków, element ≥ 3:1) — [[ISSUE-006-backup]] | 4,33:1 | 5,87:1 |
+Wyłączony przycisk („Wczytaj kopię” przy błędzie odczytu bazy, #8a–#8c w trakcie wczytywania) jest szary i bez wargi. **Ikony** pełne
+zaokrąglone ([[style]] → *Icons*): ✓ wyniku, znak odmowy, błąd, ostrzeżenie w uwadze.
 
-Wszystkie pary tekstu przekraczają 4,5:1, obrys przekracza 3:1. **Cele dotyku** ≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)) mają przycisk,
-pozycja menu i strzałka wstecz, a od [[ISSUE-006-backup]] także #8a–#8c (`minimumSize` 48 dp jak „Wczytaj kopię”). Zapewnia to domyślne `MaterialTapTargetSize.padded`. Przegląd `ui` przed stopem #2 liczy kontrast
-z `Theme.of(context).colorScheme` uruchomionej aplikacji, a nie z tej tabeli.
+**Kontrast:** każda para tego ekranu jest w [[style]] → *Measurement* (2026-12-16, oba tryby, z wartości w `theme.dart`). Para z pierwszego
+pomiaru poniżej progu — wciśnięty obrysowany przycisk przy wyłączonych animacjach w trybie jasnym — poprawiona tego samego dnia, tak samo
+ramka fokusu z klawiatury na wypełnionym przycisku. Wszystkie pary przechodzą w obu trybach. **Cele dotyku**
+≥ 48 dp ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)): przycisk z wargą ma `minimumSize` 48 dp i 4 dp miejsca
+na wargę pod spodem, przycisk tekstowy 48 dp, pozycja menu i strzałka wstecz — z motywu. Przegląd `ui` przed stopem #2 liczy kontrast
+z `theme.dart`, a nie z tej specyfikacji.
 
 ## Criteria → element
 | Warunek | Element | Jak widać spełnienie |

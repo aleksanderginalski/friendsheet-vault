@@ -37,6 +37,11 @@ updated: 2026-12-16
   Postać przewodnia (D-004) zostaje, **w tym samym stylu**: głowa-pianka jako wariant głowy bazy. Brief *Should*: „ludek w pixel arcie” →
   „awatary znajomych i ludek-pianka w stylu osadników”. Dalej: ISSUE-032 (8 kierunków, wzrost, sylwetka, fryzury, dodatki). Powód: gotowe
   bazy LPC („bulky”) i Widelands („dalej to nie to”) nie trafiły; trafiła postać narysowana według pomiaru wzoru.
+- **D-014 (2026-12-16, autor, przy ISSUE-008):** styl aplikacji — **D „Pianka”, w stronę Duolingo, z pikselowymi awatarami jako akcentem**;
+  awatary jako **popiersia** w chipie osoby (nie scena stojących postaci). Wytyczne: `05_DESIGN/brand/style.md`, wybór:
+  [[kierunki]] → *Choice*. Przy tym autor: w „Kto” i „Co robiliście” wpisuje osoby i aktywności z palca, bo ostatnio widziani i częste
+  rzadko pasują — wejście do ISSUE-009 (H2 przeliczone: 11 · 7 wobec 15 · 7 w starej). Powód: pytany przed nową rundą makiet, czy UI ma
+  iść za awatarami (piksel, B), czy zostać czysty; wybrał czysty z akcentem.
 
 ## Open questions
 - [ ] Czy w projekcie Firebase są konta innych osób — przed wyłączaniem czegokolwiek.

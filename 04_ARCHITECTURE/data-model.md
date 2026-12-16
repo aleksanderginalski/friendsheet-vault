@@ -145,6 +145,19 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
 - wszystko — nowe osoby, aktywności, spotkanie, łącza i notatka — w jednej transakcji: przerwany zapis nie zostawia nic. Ścieżka tylko dodaje
   wiersze; rekordy z importu zostają nietknięte. Rekordy z ekranu nie mają `legacy_id`, więc ponowny import odmawia, dopóki są w bazie (D4).
 
+**Poprawka i usunięcie spotkania** ([[ISSUE-010-meeting-list]], `lib/meetings/meeting_writer.dart` → `updateMeeting`,
+`lib/meetings/deletion.dart`; od 2026-12-16):
+- poprawka to jedna transakcja i pisze **tylko zmienione części**: nazwa, dzień i waga z `updated_at` jednym zapisem; łącza osób przepisane
+  tylko przy zmianie osób, łącza aktywności — tylko przy zmianie pokazanych aktywności (dziecko znów z rodzicem); `created_at`, `legacy_id`
+  i notatki nigdy; bez zmian nic się nie zapisuje. Nazwa nietknięta zostaje co do znaku (stara nie obcinała spacji), wpisana jest obcinana.
+  Osoby i aktywności są wymagane tylko, gdy spotkanie je miało; aktywność spoza „do wyboru” można zostawić, dodać nie;
+- usunięcie to jedna transakcja: notatki, łącza do osób, aktywności i zdjęć, potem spotkanie (klucze obce bez kaskady). Zwraca migawkę
+  wierszy z ich `id`, a „Cofnij” wstawia ją z powrotem — odcisk po „Cofnij” = odcisk przed usunięciem (wzór Grobinga ADR-022). Osoby,
+  aktywności i zdjęcia zostają;
+- **zapis po imporcie poza bazą:** `import.json` obok bazy (jak `backup.json`) trzyma odcisk danych tuż po imporcie. Następny import
+  porównuje go z bazą i odmawia przy każdej różnicy (D4 = a); niepusta baza bez zapisu też odmawia. Zmiana schematu zmienia odcisk — jej
+  migracja musi przeliczyć zapis, gdy przed migracją się zgadzał (wiersz ISSUE-017).
+
 ## Schema changes
 
 - **Zmiana schematu = migracja, nigdy „usuń i stwórz od nowa”.** Każda wersja ma krok migracji testowany z poprzedniej i zapis schematu

@@ -54,6 +54,7 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
 | panel „Zapisane!” / jego tekst | ISSUE-009 | zielony panel po zapisie spotkania, z „Dalej”; znika też sam | jedyne miejsce z wykrzyknikiem (*Tone*); ✓ obok słów; wsuwa się tylko przy włączonych animacjach (*Motion*) |
 | tło awatara | ISSUE-033 (awatar przy osobie); ludek ISSUE-024–026 | kółko albo kafelek pod pikselową postacią | jasny błękit, w ciemnym granat; reguły w *Pixel figures* |
 | kolory osób i aktywności | ISSUE-009 (inicjał na kółku); pełna paleta ISSUE-014 | kółko z białym inicjałem albo białą ikoną | każdy kolor ≥ 4,5:1 z bielą; obok zawsze stoi imię albo nazwa, więc kolor nie jest jedynym nośnikiem |
+| pasek komunikatu / napis na pasku / działanie na pasku (`ColorScheme`: `inverseSurface` / `onInverseSurface` / `inversePrimary`; `snackBarTheme`) — **w kodzie od ISSUE-010** | ISSUE-010 (pasek „Cofnij” po usunięciu, „Zapisano zmiany.”) | krótki komunikat od dołu, z jednym działaniem albo bez | **bez nowych wartości:** pasek = tekst trybu, napis = tło trybu (waga 600); działanie — **jasny: tekst panelu „Zapisane!” trybu ciemnego; ciemny: warga przycisku trybu jasnego** (`primaryLip`). Pływający, promień 16 dp, margines 16 dp, wnętrze jak Material 3 (14 dp w pionie, 16 dp z lewej). Działanie zwykłą pisownią, **waga 700** jak każdy przycisk tekstowy; **nakładka działania — własna `SnackBarAction`** (kolor działania 10 % przy wciśnięciu i fokusie, z rozbłyskiem ok. 20 %), nie 6 % przycisku tekstowego z motywu. Bez ustawienia tych ról Material 3 wziąłby swoje domyślne kolory spoza stylu D. Pomiar: [[spotkanie]] → *Style rules applied* (najciaśniej **4,90** — działanie pod nakładką i rozbłyskiem w jasnym; ciemny 5,28) |
 
 ## Typography
 - **Krój: Nunito** — gruby, krągły; dołączony do aplikacji w `assets/fonts/`, licencja OFL na liście licencji aplikacji, nigdy pobierany.
@@ -264,6 +265,14 @@ Wartości zmienia `dev` w `theme.dart`, zachowanie przycisku w `lip_button.dart`
 - **Wygląd na prawdziwym telefonie** autora — ISSUE-022.
 
 ## History
+- 2026-12-16 — v1.8 (`ui`, przegląd [[ISSUE-010-meeting-list]] przed stopem #2): rola *pasek komunikatu* — **działanie na pasku w ciemnym
+  trybie = warga przycisku trybu jasnego** (`primaryLip`) zamiast tekstu panelu „Zapisane!” jasnego trybu (zmiana `qa`, przyjęta). **Powód:**
+  `SnackBarAction` we Flutterze 3.41.1 ma własną nakładkę — kolor działania przy kryciu 10 %, a z rozbłyskiem dotyku ok. 20 % — a v1.7
+  liczyła kolor tła przy 6 %; pod prawdziwą nakładką tekst „Zapisane!” jasnego spadał na jasnym pasku do 4,39. Teraz 5,28 (ciemny), 4,90
+  (jasny, bez zmian wartości). Działanie w wadze 700 jak każdy przycisk tekstowy (było 800 — odstępstwo `dev`, przyjęte); wnętrze paska
+  jak Material 3. Bez nowych wartości w palecie.
+- 2026-12-16 — v1.7 (`ui`, specyfikacje [[lista-spotkan]] i [[spotkanie]], przed stopem #1 [[ISSUE-010-meeting-list]]): rola *pasek komunikatu*
+  opisana przed kodem, z istniejących wartości palety; pierwszy kandydat na działanie (akcent przeciwnego trybu) odrzucony — 4,38 w ciemnym.
 - 2026-12-16 — v1.6 (`ui`, przegląd [[ISSUE-009-quick-add]] przed stopem #2): kafelek wyboru 40 → **44 dp** z wnętrzem 8 dp i rzędami co 4 dp —
   przy 40 dp kółko 28 dp stało 6 dp od krawędzi i wchodziło pod ramkę fokusu (7 dp), a ramka na kółku ma w jasnym 1,47–2,55:1. Kółko zostaje
   28 dp (miejsce popiersia), ramka 3 dp odsunięta o 2 dp bez zmian. Rola *wybrane / na wybranym / obrys wybranego* także dla wybranego dnia

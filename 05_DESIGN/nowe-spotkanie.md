@@ -1,6 +1,6 @@
 ---
 screen: "Nowe spotkanie"
-tasks: ["[[ISSUE-009-quick-add]]"]
+tasks: ["[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (tryb poprawiania)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 (wieczorem dodaje spotkanie: kto, co, nazwa) i krok 2 (kilka słów od razu)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik)"
 updated: 2026-12-16
@@ -73,6 +73,38 @@ i aktywności **wpisuje z palca** (D-014), więc pole wpisywania jest główną 
    2026-12-16): rozróżnia ich wiersz podpowiedzi (#6b, dopisek „ostatnio …”), a drugie miejsce na kafelku nie daje pewności (dzień
    ostatniego spotkania też bywa wspólny). Stara aplikacja od pewnego czasu wymaga ksywki przy takim bliźniaku; trwałe rozwiązanie to ksywka
    nadana na ekranie osoby (ISSUE-012).
+
+## Edit mode — poprawianie spotkania ([[ISSUE-010-meeting-list]])
+Ten sam ekran, otwierany przyciskiem „Popraw” na [[spotkanie]] (jak w starej: dodawanie i poprawianie to jeden ekran). Reguły wpisywania,
+podpowiedzi i zapisu jak wyżej; różnice:
+
+| # | Element w trybie poprawiania | Zamiast | Źródło |
+|---|---|---|---|
+| E1 | **Pasek:** ✕ „Zamknij” i tytuł „Popraw spotkanie” (waga 800); bez paska postępu | #1, #2 | pasek postępu mówi „ile brakuje”, a poprawiane spotkanie jest pełne · decyzja projektowa E-a |
+| E2 | **Kiedy:** zaznaczony kafelek według dnia spotkania — „Dziś”, „Wczoraj” albo „Inny dzień…” z datą `RRRR-MM-DD` ✓ | #3 domyślnie „Dziś” | warunek 4 |
+| E3 | **Kto:** kafelki osób spotkania w kolejności z zapisu, bez dopisku „· nowa”; pole, podpowiedzi, skróty i arkusz „Nowa osoba” jak w #5–#6c, #15 | #4 pusty | warunek 4 · stara: formularz wypełniony |
+| E4 | **Co robiliście?:** kafelki aktywności spotkania **oprócz rodzica, który stoi w spotkaniu razem ze swoim dzieckiem** (ta sama reguła co [[spotkanie]] #P5). Aktywność spoza „do wyboru”, która jest w spotkaniu bez dziecka, też ma kafelek — można ją usunąć, nie można jej dodać z pola | #7 pusty | warunek 4 (nic nie ginie po cichu) · stara: pokazywała tylko „do wyboru”, resztę trzymała w zapisie |
+| E5 | **Nazwa** wypełniona; reguły #10. **Nazwa nietknięta zostaje co do znaku** — także ze spacją na brzegu z importu (stara aplikacja ich nie obcinała); obcina się tylko nazwę zmienioną przez autora, więc sama spacja na brzegu nie jest zmianą („Bez zmian.”) | #10 puste | warunek 4 · E-d · odstępstwo `dev` 7 (narzędzie na wymyślonej kopii: „poprawka bez zmian” zapisywała 5 z 46 spotkań), przyjęte w przeglądzie `ui` 2026-12-16 |
+| E6 | **Bez pola notatki** — notatki poprawia się i dopisuje na [[spotkanie]] w ISSUE-011 | #11 | *Out of Scope* [[ISSUE-010-meeting-list]] |
+| E7 | **Więcej: waga N** — waga spotkania | #12 waga 3 | warunek 4 |
+| E8 | **Bez zmian / Brakuje:** dopóki nic się nie zmieniło — „Bez zmian.” i wyłączony przycisk; po zmianie — „Brakuje: …” jak #12a, z wyjątkiem E-b | #12a | decyzja projektowa E-c |
+| E9 | **„Zapisz zmiany”** — przycisk z wargą jak #12b (chowa się przy polach osób i aktywności, N7); czytnik: „Zapisz zmiany, wyłączony. Bez zmian” | #12b | warunek 4 |
+| E10 | **Po zapisie:** powrót na [[spotkanie]] z nowymi danymi i paskiem „Zapisano zmiany.” ([[spotkanie]] #P9) — bez panelu „Zapisane!” | #13 | decyzja P-c w [[spotkanie]] |
+| E11 | **Okno „Odrzucić zmiany?”** — „Zmiany nie zostaną zapisane.” Przyciski: „Poprawiaj dalej” · „Odrzuć”. Bez zmian ✕ zamyka od razu | #14 | N1 |
+
+**Zapis zmienia tylko to, co autor zmienił** (decyzja E-d): nietknięte osoby i aktywności zostają w kolejności z importu, nazwa i dzień bez
+zmian nie są przepisywane; zmienia się `updated_at`. Nowa osoba albo aktywność z pola powstaje razem z poprawką, w tej samej transakcji.
+
+**Dotknięcia** (poprawka, nie wpis): zmiana nazwy — „Popraw” 1 · nazwa 1 · zmiana · „Zapisz zmiany” 1 = **3 · 1**; dopisanie zapomnianej
+osoby — „Popraw” 1 · pole „Kto” 1 · litery · podpowiedź 1 · schowanie klawiatury 1 · „Zapisz zmiany” 1 = **5 · 1**. Stara: „Edytuj” na dole
+szczegółów (po przewinięciu), potem jak tutaj.
+
+| # | Decyzja projektowa (tryb poprawiania) | Dlaczego | Co ją obali |
+|---|---|---|---|
+| E-a | Tytuł „Popraw spotkanie” zamiast pytania „Kto dziś był?” | Pytanie prowadzi przez pusty wpis; przy poprawce autor wie, co poprawia | — |
+| E-b | **Spotkanie, które przyszło bez osób (albo bez aktywności), można zapisać bez nich**; jeśli je miało — nie można usunąć wszystkich („Brakuje: kto”) | 17 spotkań z importu nie ma osób ([[RECON]]) — stara zmuszałaby do dopisania osoby, żeby poprawić samą nazwę. Spotkanie, które osoby miało, bez nich byłoby pomyłką | autor chce zdjąć wszystkie osoby ze spotkania |
+| E-c | „Zapisz zmiany” wyłączony, dopóki nic się nie zmieniło | Zapis bez zmian i tak zmieniłby `updated_at` — a każdy zapis w nowej aplikacji liczy się dla ponownego importu ([[ISSUE-010-meeting-list]]) | — |
+| E-d | Zapis tylko zmienionych części | Rekord z importu ma zostać taki, jaki był, wszędzie tam, gdzie autor go nie ruszał — także kolejność osób i aktywności | — |
 
 ## States
 | Stan | Co widać |

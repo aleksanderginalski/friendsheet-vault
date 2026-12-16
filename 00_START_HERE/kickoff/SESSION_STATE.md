@@ -5,7 +5,7 @@ status: active
 track: 2
 lifecycle: done
 created: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Session State
@@ -31,6 +31,12 @@ updated: 2026-12-15
   statystyce), potem decyzja o zakresie briefu (*Should*: „ludek w pixel arcie”) i o stylu aplikacji (ISSUE-008). Powód: osiem rund szkiców
   maskotki nie trafiło, bo pytanie dotyczyło systemu awatarów, nie jednej postaci ([[kierunki]] → *End goal of the figure*). D-004 bez zmian
   do wyniku prototypu.
+- **D-013 (2026-12-16, autor, przy ISSUE-031):** awatary znajomych w statystykach — **tak** (*„no i to jest super”* po rundzie 3). Baza —
+  **własna postać** ok. 11 × 19 px, rysowana przez agenta według specyfikacji zmierzonej na osadnikach z Settlers II (rozmiar, kilkanaście
+  kolorów, bez konturu, strój jako plama koloru, ciało wspólne + warstwy); grafika w całości własna, z gry ani piksela ([[awatary]]).
+  Postać przewodnia (D-004) zostaje, **w tym samym stylu**: głowa-pianka jako wariant głowy bazy. Brief *Should*: „ludek w pixel arcie” →
+  „awatary znajomych i ludek-pianka w stylu osadników”. Dalej: ISSUE-032 (8 kierunków, wzrost, sylwetka, fryzury, dodatki). Powód: gotowe
+  bazy LPC („bulky”) i Widelands („dalej to nie to”) nie trafiły; trafiła postać narysowana według pomiaru wzoru.
 
 ## Open questions
 - [ ] Czy w projekcie Firebase są konta innych osób — przed wyłączaniem czegokolwiek.

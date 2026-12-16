@@ -3,7 +3,7 @@ title: "Friendsheet — Current State"
 type: meta
 status: active
 created: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Current State
@@ -14,13 +14,15 @@ updated: 2026-12-15
 MVP.
 
 ## In progress
-Nic. [[ISSUE-008-style]] (styl) wstrzymane na `draft`: czeka na prototyp awatarów — kierunki i szkice ludka w [[kierunki]].
+Nic.
 
 ## Next
-ISSUE-031 — prototyp awatarów znajomych (baza w stylu osadnika z Settlers II, warstwy i podmiana kolorów, wymyśleni znajomi w jednej
-statystyce; decyzja autora D-012 w `kickoff/SESSION_STATE.md`). Potem ISSUE-008.
+[[ISSUE-008-style]] — styl aplikacji; nowe wejście: awatary i ludek to pixel art w stylu osadników (D-013, [[awatary]]). Awatary dalej
+w etapie 4 (ISSUE-032, 033), po przejściu.
 
 ## Recently done
+- [[ISSUE-031-avatar-prototype]] (2026-12-16) — prototyp awatarów znajomych w trzech rundach (LPC, Widelands, własna postać według pomiaru
+  osadników z Settlers II); autor: „tak” dla własnej postaci 11 × 19 px z warstwami (D-013). Brief *Should* zmieniony.
 - [[ISSUE-030-review-fixes]] (2026-12-15) — drobiazgi z przeglądów ekranów ISSUE-005–007, wydzielone z ISSUE-008: polskie etykiety
   dostępności, bez „Wszystkich tabel”, „dziś” pod datą, twarde spacje, „najnowszy”, łącznik w nazwie pliku.
 - [[ISSUE-007-restore]] (2026-12-15) — odtworzenie z kopii w dwóch krokach (otwórz i sprawdź → wybierz stan, także z dnia), ⋮ → „Odtwórz
@@ -32,7 +34,7 @@ statystyce; decyzja autora D-012 w `kickoff/SESSION_STATE.md`). Potem ISSUE-008.
 Nic blokującego. Kopia klucza przesyłania — w BACKLOG → *Non-code — author*, przed ISSUE-022.
 
 ## Retro
-8 z 10 zamkniętych zadań.
+9 z 10 zamkniętych zadań.
 
 ## Until the switch (ISSUE-023)
 Spotkania wpisuje się **tylko w starej aplikacji**. Nowa dostaje je importem, który można powtarzać. Starej aplikacji nie odinstalowywać.

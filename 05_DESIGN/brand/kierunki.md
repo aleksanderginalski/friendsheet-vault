@@ -5,7 +5,7 @@ status: active
 owner: ui
 source: "PROJECT_BRIEF §1, §3, §4 (H2) · SESSION_STATE D-004 (postać przewodnia) · dawny design brief pierwszej wersji ({old_app}/docs/friendsheet_design_brief.md: „Inspiration: Duolingo”) · uwaga autora na stopie #1 (2026-12-15) · Grobing 05_DESIGN/brand/ (wzór procesu) · WCAG 2.2 · Android 48 dp"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Kierunki stylu
@@ -278,7 +278,8 @@ znajomych … taki „Steve” z Minecrafta, od którego ludzie tworzą własne 
 bardziej efektywnej wizualizacji statystyk”*; wzór wyglądu: osadnicy z gry Settlers II (mała postać, wiele animacji: chód, bieg, praca,
 niesienie, interakcje; warianty kolorem koszulki). **To zmienia pytanie:** nie „jak wygląda maskotka”, tylko system awatarów — baza
 i warianty dla osób — z wpływem na model danych (awatar przy osobie), etap 4 briefu i wizualizacje statystyk. Szukanie wyglądu ludka
-w ISSUE-008 wstrzymane do decyzji autora.
+w ISSUE-008 wstrzymane do decyzji autora. **Wynik (2026-12-16, D-013):** prototyp w trzech rundach → [[awatary]]; ludek-pianka
+w tym samym stylu co awatary.
 
 ## Choice
 - ⚠️ **OPEN — kierunek UI.** 2026-12-15 `ui` zapisał D jako wybrany po zdaniu *„Pianka z ludkiem w palecie SNES”*; autor sprostował tego

@@ -3,7 +3,7 @@ title: "Friendsheet — Backlog"
 type: backlog
 status: active
 created: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Backlog
@@ -33,8 +33,8 @@ updated: 2026-12-15
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
 | [[ISSUE-030-review-fixes]] | Drobiazgi z przeglądów ekranów ISSUE-005–007 (wydzielone z ISSUE-008) | polskie etykiety dostępności, bez „Wszystkich tabel”, „dziś” pod datą, twarde spacje, „najnowszy” szarszy, łącznik w nazwie pliku | **done 2026-12-15** |
-| ISSUE-031 | Prototyp awatarów znajomych: baza w stylu osadnika z Settlers II (warstwy: ciało, włosy, koszulka; podmiana kolorów), czterech wymyślonych znajomych w jednej statystyce — decyzja autora D-012 | autor widzi wymyślonych znajomych jako awatary w statystyce i mówi „tak” albo „nie” pomysłowi; zapisane: kto rysuje bazę (autor, grafik, gotowa baza z licencją), czy głowa z pianki zostaje, zmiana zakresu w briefie; prototyp poza repo, bez danych | draft |
-| [[ISSUE-008-style]] | Styl: kierunki z ludkiem, jasny i ciemny, makieta dodawania | autor wybrał kierunek; zmierzone dotknięcia w starej aplikacji i na makiecie (H2) — zrobione · **czeka na ISSUE-031** (styl awatarów wyznaczy styl aplikacji) | draft |
+| [[ISSUE-031-avatar-prototype]] | Prototyp awatarów znajomych: baza w stylu osadnika z Settlers II (warstwy: ciało, włosy, koszulka; podmiana kolorów), czterech wymyślonych znajomych w jednej statystyce — decyzja autora D-012 | autor widzi wymyślonych znajomych jako awatary w statystyce i mówi „tak” albo „nie” pomysłowi; zapisane: kto rysuje bazę (autor, grafik, gotowa baza z licencją), czy głowa z pianki zostaje, zmiana zakresu w briefie; prototyp poza repo, bez danych | **done 2026-12-16** |
+| [[ISSUE-008-style]] | Styl: kierunki z ludkiem, jasny i ciemny, makieta dodawania | autor wybrał kierunek; zmierzone dotknięcia w starej aplikacji i na makiecie (H2) — zrobione · z [[ISSUE-031-avatar-prototype]]: awatary i ludek to pixel art w stylu osadników (D-013, [[awatary]]) — wejście do wyboru stylu aplikacji | draft |
 | ISSUE-009 | Szybkie dodawanie spotkania: ostatnio widziani, para i grupa jednym dotknięciem | typowe spotkanie (3 osoby) szybciej niż w starej · z [[ISSUE-004-import]]: rozstrzygnąć, co ponowny import robi z wpisami z nowej aplikacji — dziś odmawia przy rekordzie bez `legacy_id`, ale nie widzi notatek ani łączy dopisanych do rekordów z importu · z [[ISSUE-006-backup]] (D16): czy nieudana albo stara kopia ma być widoczna też na ekranie startowym | draft |
 | ISSUE-010 | Lista spotkań: szukanie, poprawianie, usuwanie z „Cofnij" | spotkanie sprzed lat znalezione po nazwie i osobie | draft |
 | ISSUE-011 | Notatki dopisywane od razu i później | spotkania bez notatki z ostatnich dni są pod ręką | draft |
@@ -56,12 +56,14 @@ updated: 2026-12-15
 | ISSUE-022 | Instalacja ze sklepu i próba aktualizacji | aktualizacja na telefonie zachowuje dane · z ISSUE-002: nazwa pod ikoną nie ucina się na telefonie autora; `aapt` na wydaniu bez INTERNET · z [[ISSUE-003-data-model]]: baza otwiera się na telefonie (dołączony SQLite `arm64-v8a`; emulator to `x86_64`) · z [[ISSUE-004-import]]: import przerwany zabiciem aplikacji na telefonie zostawia poprzednie dane (na komputerze sprawdzone na plikach z chwili przerwania) · z [[ISSUE-005-data-state-screen]]: wczytanie prawdziwej kopii przyciskiem na telefonie — czas na ekranie (emulator 3,5 s) i odczucie autora („Stan danych”, stop #2: „pomiń”) · z [[ISSUE-006-backup]]: kopia do prawdziwego Dysku Google (na emulatorze były Pobrane) · kopia w tle na telefonie przy oszczędzaniu baterii · czas zabezpieczenia klucza na telefonie (emulator 30,9 s; tekst „do minuty” można wtedy zawęzić) · plik klucza otwarty oficjalnym `age` z hasłem wpisanym w terminalu · `aapt` na wydaniu: bez `INTERNET`, cztery uprawnienia WorkManagera · z [[ISSUE-007-restore]]: odtworzenie z prawdziwego Dysku na telefonie (pusty folder → wyszukiwarka okna) · czas otwierania kopii na telefonie i tekst „to potrwa do minuty” (na zimnych emulatorach przy małej pamięci hosta: 82,5 s wydanie, ponad 2 min debug) · stop #2 odtworzenia „pomiń” — odczucie autora przy odtworzeniu na telefonie · z [[ISSUE-030-review-fixes]]: wygląd poprawek na telefonie (stop #2 „pomiń”) · TalkBack czyta „Wstecz” na głos (sprawdzone drzewo dostępności, nie mowa) | draft |
 | **ISSUE-023** | **PRZEJŚCIE:** świeża kopia z Firebase i ostatni import | nowe liczby zgodne, kopia odtworzona na drugim urządzeniu, zgoda autora · z [[ISSUE-005-data-state-screen]]: po przejściu przycisk „Wczytaj kopię” znika (D9) · z [[ISSUE-007-restore]]: razem z nim komunikat O8 odtworzenia („To wygląda na kopię pierwszej wersji…”) | draft |
 
-## Stage 4 — The marshmallow figure
+## Stage 4 — Friend avatars and the marshmallow figure
 
 | # | Zadanie | Gotowe, gdy | Status |
 |---|---|---|---|
-| ISSUE-024 | Arkusz póz ludka na siatce pikseli | autor zatwierdził postać **przed** kodem animacji · po ISSUE-031: ludek może stać się bazą awatarów (D-012); szkice wersji 1–8 w [[kierunki]] | draft |
-| ISSUE-025 | Scena na ekranie głównym z ostatnio widzianymi | płynna na telefonie autora, zatrzymana przy wyłączonych animacjach | draft |
+| ISSUE-032 | Baza awatara: 8 kierunków (5 rysowanych + 3 lustrzane), wzrost, sylwetka, więcej fryzur i dodatki (okulary, broda, czapka) — prototyp poza repo, wymyślone osoby | autor widzi bazę w 8 kierunkach z wyborem wzrostu, sylwetki, fryzur i dodatków i mówi „tak”; specyfikacja i koszt warstwy w [[awatary]] · z [[ISSUE-031-avatar-prototype]]: głowa krótsza o rząd (0,37 → ok. 0,32 wysokości) | draft |
+| ISSUE-033 | Awatar w aplikacji: awatar przy osobie (zmiana schematu — bramka „Dotyka danych”), kreator, awatary w statystyce | autor robi awatar znajomego w aplikacji; awatar wraca po odtworzeniu z kopii · postać zapisana jako siatka znaków (tekst), więc bez wyjątku dla obrazów w strażniku danych · z [[ISSUE-031-avatar-prototype]]: wygląd i rozpoznawalność na telefonie (prototypy tylko w przeglądarce), płynność chodu na żywo | draft |
+| ISSUE-024 | Arkusz póz ludka na siatce pikseli | autor zatwierdził postać **przed** kodem animacji · D-013: ludek = głowa-pianka na bazie awatara z ISSUE-032, ten sam styl ([[awatary]]); szkice wersji 1–8 w [[kierunki]] | draft |
+| ISSUE-025 | Scena na ekranie głównym z ostatnio widzianymi | płynna na telefonie autora, zatrzymana przy wyłączonych animacjach · D-013: ostatnio widziani jako awatary | draft |
 | ISSUE-026 | Puste ekrany, start, ikona aplikacji | żadnego obrazu z Midjourney w aplikacji | draft |
 
 ## Stage 5 — MCP

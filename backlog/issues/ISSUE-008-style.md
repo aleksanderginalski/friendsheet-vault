@@ -4,7 +4,7 @@ type: issue
 stage: 2
 priority: MUST
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # ISSUE-008 — Styl: kierunki z ludkiem, jasny i ciemny, makieta dodawania
@@ -18,6 +18,10 @@ Autor wybiera jeden. Na tej samej makiecie liczymy dotknięcia typowego spotkani
 **2026-12-15 — podział (decyzja autora):** drobiazgi z przeglądów ekranów (dawne warunki 5–10) przeszły do [[ISSUE-030-review-fixes]].
 Styl czeka na prototyp awatarów znajomych (ISSUE-031), bo styl awatarów najpewniej wyznaczy styl aplikacji ([[kierunki]] → *End goal of
 the figure*). Status: `draft`.
+
+**2026-12-16 — ISSUE-031 zamknięte (D-013):** awatary znajomych i ludek-pianka to pixel art w stylu osadników z Settlers II — mała postać
+ok. 11 × 19 px, płaskie kolory bez konturu ([[awatary]]). To wejście do wyboru kierunku stylu (D1); ludek na makietach tego zadania
+powinien być już w tym stylu.
 
 ## Acceptance Criteria
 - [ ] **Kierunek wybrany:** 2–3 kierunki (po uwadze autora na stopie #1 — cztery), każdy jasny i ciemny, z ludkiem, na makiecie dodawania

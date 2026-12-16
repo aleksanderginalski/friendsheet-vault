@@ -17,8 +17,8 @@ MVP.
 Nic.
 
 ## Next
-**Retro** — 10 z 10 zamkniętych zadań, przed następnym zadaniem (`07_RETRO/`). Potem ISSUE-009 — szybkie dodawanie spotkania; wejście
-z ISSUE-008 w jego wierszu w BACKLOG (D-014: wpisywanie z palca, popiersia, H2 11 · 7).
+ISSUE-009 — szybkie dodawanie spotkania; wejście z ISSUE-008 w jego wierszu w BACKLOG (D-014: wpisywanie z palca, popiersia,
+H2 11 · 7), makieta wersji 9 w [[kierunki]].
 
 ## Recently done
 - [[ISSUE-008-style]] (2026-12-16) — styl D „Pianka” (w stronę Duolingo) z pikselowymi awatarami jako akcentem (D-014): motyw jasny
@@ -36,7 +36,7 @@ Nic blokującego. Kopia klucza przesyłania — w BACKLOG → *Non-code — auth
 ISSUE-008 (twarde spacje w komunikatach kopii, etykieta nieaktywnej strzałki) — do decyzji, czy wchodzą do zadania.
 
 ## Retro
-**10 z 10 — retro przed następnym zadaniem.**
+**0 z 10.** Ostatnie: [[2026-12-16-retro-01]] (po ISSUE-001–008, 030, 031).
 
 ## Until the switch (ISSUE-023)
 Spotkania wpisuje się **tylko w starej aplikacji**. Nowa dostaje je importem, który można powtarzać. Starej aplikacji nie odinstalowywać.

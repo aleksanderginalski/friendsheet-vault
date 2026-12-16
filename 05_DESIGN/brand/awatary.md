@@ -122,8 +122,8 @@ i miękkie (render). **Żadna gotowa otwarta baza tego nie daje** — bazę trze
 (bez odrysowywania postaci z gry).
 
 ## Round 3 — own figure drawn to the measured spec (2026-12-16)
-Autor: *„tak, narysuj próbną postać”*. Prototyp (nietrwały):
-`file:///C:/Users/user/AppData/Local/Temp/claude/s/571851057530/scratchpad/avatar-proto/runda3.html`.
+Autor: *„tak, narysuj próbną postać”*. Prototyp (trwała kopia poza repo, sama nasza grafika — punkt startu ISSUE-032):
+`file:///C:/Programowanie/Friendsheet/_prototypy/awatary-runda3/runda3.html`; siatki postaci w `draw_avatar.py`, klatki w `r3/avatar.json`.
 
 - **Postać narysowana od zera**, piksel po pikselu (siatka zapisana znakami, jeden znak = rola koloru), bez kopiowania kształtów z gry:
   przód i 8 klatek chodu w prawo, trzy fryzury (krótkie, długie, kok). Ciało: głowa, koszulka z krótkim rękawem, spodnie, buty.

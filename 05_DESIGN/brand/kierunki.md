@@ -14,8 +14,9 @@ updated: 2026-12-16
 > (wytyczne: role, krój, ikony, progi, pomiar), a **wartości kolorów mają jeden dom — plik motywu w kodzie**. Tabele wartości niżej
 > są zapisem tego, co pokazano, nie źródłem do utrzymywania.
 >
-> **Makieta aktualna — wersja 9** (nietrwała, poza repo): `file:///C:/Users/user/AppData/Local/Temp/claude/s/491988545661/scratchpad/styl9/makieta-styl9.html`
-> — D z pikselowymi awatarami (*Version 9* niżej); `#demo` pokazuje wypełnione i po zapisie, `#demo0` to samo z inicjałami.
+> **Makieta aktualna — wersja 9** (trwała kopia poza repo od retro 1, 2026-12-16): `file:///C:/Programowanie/Friendsheet/_prototypy/styl9/makieta-styl9.html`
+> — D z pikselowymi awatarami (*Version 9* niżej); `#demo` pokazuje wypełnione i po zapisie, `#demo0` to samo z inicjałami. Źródło obok:
+> `template9.html` i `build9.py` (awatary z `_prototypy/awatary-runda3/r3/avatar.json`).
 > Wersje 1–8 (cztery kierunki i ludek): `file:///C:/Users/user/AppData/Local/Temp/claude/s/737640841073/scratchpad/makieta-styl.html`.
 > Wyłącznie wymyślone osoby.
 

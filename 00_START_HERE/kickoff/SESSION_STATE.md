@@ -46,7 +46,8 @@ updated: 2026-12-16
 ## Open questions
 - [ ] Czy w projekcie Firebase są konta innych osób — przed wyłączaniem czegokolwiek.
 - [ ] Z których statystyk autor naprawdę korzysta — najpóźniej przy ISSUE-016.
-- [ ] Identyfikator i nazwa aplikacji — przy ISSUE-002.
+- [x] Identyfikator i nazwa aplikacji — przy ISSUE-002. **Odpowiedź (autor, 2026-12-15, ISSUE-002 D1 i D2):** identyfikator
+  `com.friendsheet.journal`, nazwa pod ikoną „Friendsheet 2” ([[ISSUE-002-code-repo]]). Odhaczone przy retro 1 (2026-12-16) — pytanie wisiało otwarte po decyzji.
 
 ## How to resume
 `CURRENT_STATE.md` → `backlog/BACKLOG.md`. Po ISSUE-001: otwórz `Friendsheet.code-workspace` i uruchom `/pm`.

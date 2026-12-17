@@ -187,6 +187,25 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   powiązań); odcisk w `import.json` liczy wszystkie tabele, więc każda zmiana osoby zatrzymuje następne wczytanie kopii (D4 = a), a osoba
   dodana tutaj — jako wpis spoza kopii.
 
+**Pary i grupy** ([[ISSUE-013-pairs-groups]], `lib/persons/pair_writer.dart`, `lib/groups/group_writer.dart`; od 2026-12-17):
+- każda operacja i każde „Cofnij” to jedna transakcja; `updated_at` spotkań się nie zmienia (stara też go nie ruszała);
+- **para:** połączenie dopisuje jeden wiersz `pairs` — mniejsze `id` jako `person_a_id`, `linked_at` = teraz; odmowa bez zapisu, gdy
+  któraś z dwóch osób jest już w parze **w dowolnej kolumnie** (reguła wyżej), gdy to ta sama osoba albo osoby nie ma. Rozłączenie usuwa
+  tylko wiersz pary; **tematy pary zostają bez zmian** (scalanie i podział — ISSUE-015). „Cofnij” rozłączenia wstawia wiersz z tym samym
+  `id` i `linked_at` (odmowa, gdy osoba weszła w międzyczasie w inną parę); „Cofnij” połączenia usuwa wiersz, tylko gdy to wciąż ten sam;
+- **grupa:** nazwa obcięta, niepusta, najwyżej 50 jednostek UTF-16 (jak nazwa spotkania), **różna od nazwy innej grupy** bez wielkości
+  liter, ogonków i spacji na brzegach (D5 — dotyczy zakładania i poprawki; grupy z importu o jednej nazwie zostają, nietknięte pole nie
+  jest powtórzeniem). Założona: `created_at` = teraz, bez `legacy_id` i ikony. Poprawka: pole nietknięte co do znaku nic nie zapisuje;
+  `created_at`, `legacy_id`, ikona i członkowie nigdy;
+- **członkowie:** jedna ścieżka dla składu grupy i grup osoby — zabrani znikają, zostający zachowują kolejność między sobą, nowi dochodzą
+  na koniec, `position` 0, 1, 2… bez dziur; grupa bez zmiany nie jest pisana. Klucz `group_members` to grupa + osoba, bez `UNIQUE` na
+  miejscu, więc przenumerowanie nie zderza się po drodze. „Cofnij” przywraca wiersze dotkniętych grup dokładnie;
+- **usunięcie grupy:** najpierw członkostwa, potem grupa (klucze obce bez kaskady); osoby i spotkania zostają. „Cofnij” wstawia grupę
+  z tym samym `id`, `legacy_id`, ikoną, `created_at` i członkami w ich kolejności;
+- **odcisk po każdym „Cofnij” = odcisk przed zmianą** (sprawdzone na prawdziwej kopii: 18 z 18 par, 117 ze 117 członkostw — z grupy
+  i z osoby, 10 z 10 grup); każda zmiana pary i grupy zatrzymuje następne wczytanie kopii (D4 = a), a grupa założona tutaj — jako wpis
+  spoza kopii.
+
 ## Schema changes
 
 - **Zmiana schematu = migracja, nigdy „usuń i stwórz od nowa”.** Każda wersja ma krok migracji testowany z poprzedniej i zapis schematu

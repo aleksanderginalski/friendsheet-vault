@@ -6,7 +6,7 @@ supersedes: []
 decided-by: "[[ISSUE-003-data-model]]"
 source: "RECON (18 par) · ISSUE-013 (pary i grupy, rozłączenie) · reguły par starej aplikacji (`person_repository`, `catch_up_topic_repository`)"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # ADR-003 — Para jako jeden rekord
@@ -43,3 +43,10 @@ sprawdza ją na kopii.
 - **Negative:** jedna reguła żyje w kodzie, nie w SQL — jak reguły rodzin w Grobingu.
 - **Co to obali:** ISSUE-013 — reguła rozłączenia albo „para w grupie” potrzebuje czegoś, czego jeden wiersz nie uniesie (np. historii
   dawnych par).
+
+## Follow-up — 2026-12-17, [[ISSUE-013-pairs-groups]]
+**Falsyfikator sprawdzony, nie spełnił się.** Stara aplikacja przy rozłączeniu usuwa `partnerId` i `partnerLinkedAt` u obu osób — nie
+trzyma historii dawnych par — a grupy zawierają same osoby, nie pary. Jeden wiersz na parę wystarcza: rozłączenie usuwa wiersz, „Cofnij”
+wstawia go z tym samym `id` i `linked_at`. Reguła „najwyżej jedna para na osobę, w dowolnej kolumnie” żyje w `lib/persons/pair_writer.dart`
+i jego testach, a na prawdziwej kopii odmowa drugiej pary przeszła 36 z 36 (obie kolumny każdej z 18 par). Schemat bez zmian.
+Scalanie i podział tematów pary przy łączeniu i rozłączeniu przeszły do ISSUE-015 (D1 = a).

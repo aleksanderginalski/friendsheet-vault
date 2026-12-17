@@ -1,6 +1,6 @@
 ---
 screen: "Lista osób"
-tasks: ["[[ISSUE-012-persons]]"]
+tasks: ["[[ISSUE-012-persons]]", "[[ISSUE-013-pairs-groups]]"]
 journey-step: "PROJECT_BRIEF §3a, krok 4 i 5 — osoba, do której wracasz (widget urodzin otworzy jej szczegóły: [[osoba]]); §3 Must „osoby, ksywki”"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/osoby/makieta-osoby.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z wariantami O1–O6; prawdą jest ten plik)"
 updated: 2026-12-17
@@ -20,6 +20,7 @@ osobę bez spotkania (np. żeby wpisać jej urodziny) i widzi osoby, których �
 - **Wejście:** przycisk „Osoby” w górnym pasku startu ([[ekran-startowy]] S1, z lewej od ⋮) — O2 = E-b (stop #1 [[ISSUE-012-persons]],
   2026-12-17); wariant E-a (menu ⋮) zostaje jako zapis w *Open*.
 - **Wiersz osoby (#LO6)** → [[osoba]]. Powrót → lista na tym samym miejscu, czytana od nowa (zmiana imienia przesuwa wiersz).
+- **Wiersz „Grupy” (#LO2a, ISSUE-013)** → [[lista-grup]]; powrót → lista osób na tym samym miejscu, czytana od nowa.
 - **„Dodaj” (#LO1)** i **„Dodaj „…” jako nową osobę” (#LO8)** → arkusz „Nowa osoba” (#LO9); po „Dodaj” → [[osoba]] nowej osoby z paskiem
   „Dodano osobę.”; wstecz z niej → lista z nową osobą na jej miejscu.
 - **Systemowe „wstecz”** najpierw czyści szukanie (pole), potem zdejmuje filtr #LO4a, potem wraca na start — jak [[lista-spotkan]] →
@@ -32,6 +33,7 @@ osobę bez spotkania (np. żeby wpisać jej urodziny) i widzi osoby, których �
 |---|---|---|---|---|---|---|
 | LO1 | **Pasek:** ← „Wróć” · tytuł „Osoby” (waga 800) · z prawej przycisk tekstowy **„Dodaj”** z ikoną `person_add_rounded` | pasek · przycisk | „Dodaj” → #LO9 z pustymi polami | — | — | warunek 3 · stara: „+” w pasku listy osób · decyzja LO-a |
 | LO2 | **Liczba:** „157 osób w dzienniku” (1 osoba, 2–4 osoby, 5+ osób; twarda spacja w parze liczba–słowo) — tekst pomocniczy; odjeżdża przy przewijaniu | tekst | — | z bazy | — | jak [[ekran-startowy]] S3 |
+| LO2a | **Wiersz „Grupy”** (ISSUE-013, O2 = GR-a — rekomendacja) — min. 56 dp: ikona `groups_rounded` (tekst pomocniczy) wyśrodkowana w kolumnie 40 dp jak kółka wierszy osób, **„Grupy”** (waga 700), obok tekstem pomocniczym „10 grup” (bez grup: „jeszcze nie ma”), z prawej ›. Pod #LO2, nad #LO3; odjeżdża przy przewijaniu. **Przy szukaniu i filtrze #LO4a go nie ma** (jak nagłówek). Cały wiersz to jeden cel; czytnik: „Grupy, 10 grup, przycisk” | wiersz | dotknięcie → [[lista-grup]] | widoczny | — | [[ISSUE-013-pairs-groups]] warunek 6 · stara: grupy jako sekcje tej listy · decyzja LO-f |
 | LO3 | **Panel „bez ksywki”** — tylko gdy co najmniej dwie osoby o tym samym imieniu i nazwisku (bez wielkości liter i polskich znaków) nie mają ksywki. Powierzchnia, promień 16 dp, wnętrze 14 dp, ikona `info_rounded` w kolorze tekstu. **Jedno takie imię:** „Testyna Wymyślińska jest w dzienniku dwa razy, bez ksywki. Na kafelkach „Nowego spotkania” obie wyglądają tak samo.” (trzy razy — „trzy razy”, „wszystkie”). **Kilka:** „3 imiona i nazwiska powtarzają się bez ksywki (7 osób). Na kafelkach „Nowego spotkania” te osoby wyglądają tak samo.” Pod tekstem przycisk tekstowy **„Pokaż”** na licu tła (promień 14 dp; *Style rules applied*). Odjeżdża przy przewijaniu. **Znika, gdy filtr #LO4a jest włączony** — odstępstwo `dev` 4, przyjęte w przeglądzie `ui` 2026-12-17: kafelek filtra i liczba pod polem mówią to samo, a panel nad polem tylko spychałby wyniki w dół | panel · przycisk | „Pokaż” → filtr #LO4a, lista tylko tych osób | widoczny, gdy są takie osoby i filtr jest zdjęty | — | warunek 7 · z [[ISSUE-009-quick-add]] (przegląd `ui`) · działa przy każdej liczbie (O3) · decyzja LO-b |
 | LO4 | **Pole szukania:** „Szukaj: imię, nazwisko albo ksywka”, ikona lupy; z tekstem ✕ „Wyczyść”. Przyklejone pod paskiem przy przewijaniu; **po dotknięciu jedzie na górę**, nagłówek (#LO2, #LO3) odjeżdża — jak [[lista-spotkan]] #1. Pod polem przy szukaniu liczba: „3 osoby” (tekst pomocniczy; czytnik ogłasza po zmianie) | pole | klawiatura tekstowa, bez wielkich liter; „Szukaj” chowa klawiaturę. Wyniki od pierwszej litery | puste, bez fokusu | — | warunek 1 · reguły [[nowe-spotkanie]] → *Search rules* 1–3 (imię, nazwisko, „imię nazwisko”, każda ksywka; fragment; bez wielkości liter i polskich znaków; każde słowo początkiem słowa osoby) · stara: lupa w pasku |
 | LO4a | *po „Pokaż” z #LO3:* **filtr „Bez ksywki · 7”** — kafelek w roli *wybrane* z ✕ po prawej, jak filtr osoby [[lista-spotkan]] #2; pod polem. ✕ zdejmuje. Po dopisaniu ksywki osoba znika z filtra przy powrocie; pusty filtr zdejmuje się sam | kafelek | ✕ = zdejmij | brak | — | warunek 7 · wzór: [[lista-spotkan]] #2 |
@@ -46,7 +48,7 @@ osobę bez spotkania (np. żeby wpisać jej urodziny) i widzi osoby, których �
 | Stan | Co widać |
 |---|---|
 | pusty | #LO1, „Jeszcze nie ma osób.” (#LO2), zamiast pola i listy: „Dodasz je przy spotkaniu albo przyciskiem „Dodaj”.” (tekst pomocniczy); bez #LO3 i suwaka |
-| typowy | „157 osób w dzienniku”, pole szukania, nagłówki liter, wiersze alfabetycznie; panel #LO3 tylko przy bliźniakach bez ksywki |
+| typowy | „157 osób w dzienniku”, od ISSUE-013 wiersz „Grupy · 10 grup” (#LO2a), pole szukania, nagłówki liter, wiersze alfabetycznie; panel #LO3 tylko przy bliźniakach bez ksywki |
 | szukanie | pole na górze, klawiatura, „3 osoby”, wyniki **alfabetycznie** bez nagłówków liter (LO-c), ostatni wiersz #LO8. Bez wyników: „Nikt nie pasuje do „xyz”.” (tekst pomocniczy) i pod nim #LO8 |
 | filtr „bez ksywki” | kafelek #LO4a, pod nim „7 osób”, bliźniacy alfabetycznie — obok siebie, bo mają to samo imię i nazwisko; panel #LO3 schowany |
 | skrajny | **1000 osób:** płynne przewijanie (budowanie wierszy w miarę przewijania, jak lista spotkań), suwak z literą · **długie imię i nazwisko:** dwie linie, potem wielokropek · **bez nazwiska:** samo imię · **imię od cyfry albo znaku:** grupa „#” na końcu · **osoba z 80 ksywkami:** w dopisku tylko pierwsza pasująca · **tekst 200 %:** wiersze rosną, dopisek do dwóch linii, podpowiedź pola w dwóch liniach z wielokropkiem (jak na starcie), panel #LO3 łamie się; „Dodaj” w pasku z ikoną, dopóki się mieści — słowo zostaje zawsze (przegląd `ui` 2026-12-17: przy 360 dp i 200 % mieści się z ikoną) |
@@ -80,6 +82,7 @@ osobę bez spotkania (np. żeby wpisać jej urodziny) i widzi osoby, których �
 │     ⓘ bez ksywki — jest druga t… │
 └──────────────────────────────────┘
 ```
+Od ISSUE-013 między „157 osób w dzienniku” a panelem stoi wiersz `👥 Grupy  10 grup  ›` (#LO2a); przy szukaniu go nie ma.
 
 ## Taps
 Ekran do oglądania; wpisywanie tylko w szukaniu i w arkuszu nowej osoby.
@@ -89,6 +92,7 @@ Ekran do oglądania; wpisywanie tylko w szukaniu i w arkuszu nowej osoby.
 | start → szczegóły osoby przez szukanie | 3 · 1: zakładka „Osoby” · lupa · tekst · wiersz | **E-b: 3 · 1** — „Osoby” · pole · tekst · wiersz · E-a: 4 · 1 (⋮ · „Osoby” · pole · wiersz) |
 | start → osoba bez szukania | 2 + przewijanie | E-b: 2 + przewijanie albo suwak |
 | nowa osoba bez spotkania | 5 · 0: „+” · „Dodaj osobę” · imię · nazwisko · „Zapisz” (imię i nazwisko wpisane) | **2 · 1:** „Dodaj” · imię (pole aktywne) · nazwisko 1 · „Dodaj” 1 → 3 · 1 z nazwiskiem; po „Dodaj” od razu szczegóły (urodziny +4, [[osoba]] → *Taps*) |
+| start → grupa (ISSUE-013) | 2: zakładka „Osoby” · sekcja grupy | **3:** „Osoby” · „Grupy” (#LO2a) · grupa ([[grupa]] → *Taps*) |
 | bliźniak bez ksywki → ksywka dopisana | — (stara nie pokazywała, kto jest bez ksywki) | 5 · 1: „Pokaż” · wiersz · „Dopisz ksywkę” ([[osoba]] #R3) · tekst · „Zapisz ksywkę” |
 
 ## Style rules applied
@@ -142,9 +146,13 @@ Przelicz przy każdej zmianie palety. Pasek #LO10 — pomiar w [[spotkanie]] →
 | LO-b | Panel „bez ksywki” nad listą, z liczbą i „Pokaż”, w roli powierzchni | Problem widać tylko na kafelkach „Nowego spotkania” — bez panelu autor nie wie, że ma bliźniaków. Działa przy każdej liczbie (O3), a przy zerze znika | autor uzna panel za natrętny — wtedy zostaje sama linia w wierszu (#LO6) |
 | LO-c | Alfabetycznie, nagłówki liter bez przypinania, suwak z literą; wyniki szukania też alfabetycznie | Lista osób to spis, nie historia (tam liczy się świeżość — [[nowe-spotkanie]] *Search rules* 4). ~160 wierszy to kilkanaście ekranów — suwak z literą skraca drogę; przypięta litera nie mówi nic, czego nie mówi wiersz pod nią | autor szuka częściej najświeżej widzianych niż po alfabecie |
 | LO-d | Dopisek „34 spotkania · ostatnio …” w każdym wierszu | Odróżnia bliźniaków bez ksywki (jak `personHint`) i mówi, czy znajomość żyje; stara pokazywała samo imię | wiersz za gęsty przy 200 % |
+| LO-f | Grupy jako jeden wiersz nad listą (ISSUE-013), nie sekcje jak w starej (O6) | Lista osób to spis osób: sekcje grup powtarzały osobę w każdej jej grupie i spychały alfabet w dół. Grupy to ok. 10 wierszy na osobnym ekranie, o jedno dotknięcie stąd | autor szuka osoby przez jej grupę częściej niż po imieniu |
 | LO-e | „Otwórz ją” zamiast „Wybierz ją” w arkuszu nowej osoby | Na liście nie ma czego wybierać; najczęściej autor wpisał kogoś, kto już jest (np. bez ogonków), więc chce do niego przejść | — |
 
 ## Open
+**Rozstrzygnięte na stopie #1 [[ISSUE-013-pairs-groups]] (2026-12-17) — było `⚠️ OPEN`:** GR-a i płaska lista przyjęte. O2 (gdzie żyją grupy — #LO2a przy GR-a) i O6 (lista po grupach — rekomendacja: zostaje
+płaska, LO-f). Pełna lista O1–O6: [[osoba]] → *Open*.
+
 **Przegląd `ui` 2026-12-17 (przed stopem #2 [[ISSUE-012-persons]]):** odstępstwo `dev` 4 przyjęte i wpisane (#LO3, *States*); kolejność
 „wstecz” i „Dodaj” przy 200 % przepisane według zbudowanego ekranu (*Navigation*, *States*). Pozostałe odstępstwa dotyczą [[osoba]].
 Po poprawkach `dev` z przeglądu (ten sam dzień, zrzuty 40, 43): „Pokaż” na licu tła (#LO3), nakładka akcentu w #LO8, przecinki w etykiecie

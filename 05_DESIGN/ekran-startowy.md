@@ -1,9 +1,9 @@
 ---
 screen: "Ekran startowy"
-tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)"]
+tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 — stąd autor zaczyna dodawanie spotkania"
-mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html (sekcja „Ekran startowy”), 2026-12-16 — trwała kopia poza repo, w _prototypy/"
-updated: 2026-12-16
+mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html (sekcja „Ekran startowy”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ · ISSUE-011 (O4: B2 / B1): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
+updated: 2026-12-17
 ---
 
 # Ekran startowy — specyfikacja
@@ -34,6 +34,7 @@ w dolnym pasku ekranu.
 | S3 | **Liczba spotkań:** „1029 spotkań w dzienniku” (polska odmiana: 1 spotkanie, 2–4 spotkania, 5+ spotkań; twarda spacja między tysiącami od pięciu cyfr — S-c). Pusta baza: „Jeszcze nie ma spotkań.” Tekst pomocniczy; odjeżdża | tekst | — | z bazy | — | warunek 5 [[ISSUE-009-quick-add]] (po zapisie o jeden więcej) |
 | S4 | **Uwaga o kopii** (D16 = tak): ten sam kontener i te same zdania co #8 [[stan-danych]] (nieudana próba; brak kopii; kopia starsza niż 7 dni), pod nim przycisk tekstowy „Stan danych”; odjeżdża | uwaga · przycisk | „Stan danych” → [[stan-danych]] | widoczna, gdy jest zdanie | — | D16 [[stan-danych]] → *Open* niżej |
 | S5 | **Przypomnienie do przejścia:** ikona informacji i „Do przejścia wpisuj i poprawiaj spotkania w starej aplikacji. Zmiana zrobiona tutaj zatrzyma następne wczytanie kopii.” Tekst pomocniczy; odjeżdża. Widoczne, dopóki istnieje „Wczytaj kopię” (D9 [[stan-danych]] — do ISSUE-023) | tekst | — | widoczne | — | D4 = (a) [[ISSUE-010-meeting-list]] (odmowa importu także po poprawce i usunięciu) · CURRENT_STATE → *Until the switch* |
+| S5a | *wariant B1 — odrzucony na stopie #1 [[ISSUE-011-notes]] (O4 = B2), zostaje jako zapis:* **„Bez notatki · 3”** — nagłówek sekcji (akcent, waga 800) i pod nim „Spotkania z ostatnich 7 dni.” (tekst pomocniczy); do **3** wierszy 56 dp od najnowszego dnia: kółko pierwszej osoby, nazwa (waga 700), „wczoraj · Testyna W., Przykładek, Zmyślek” (tekst pomocniczy), z prawej „Dopisz” (przycisk tekstowy z `edit_note_rounded`). Cały wiersz to jeden cel. Okno czasu i spotkania jak w [[lista-spotkan]] #6a (7 dni licząc dziś, bez zaplanowanych). Odjeżdża z nagłówkiem startu; **nie ma jej, gdy takich spotkań nie ma** | nagłówek · lista | wiersz → arkusz „Dopisz notatkę” nad startem (W1) albo [[spotkanie]] z aktywnym polem (W2) | — | — | warunek 1 [[ISSUE-011-notes]] · stara: Buddy „Zapisz wspomnienia” — do 3 spotkań bez notatki · L-g |
 | L | **Lista spotkań** — [[lista-spotkan]] #1–#7 i #9: pole szukania przypięte pod S1 (przy dotknięciu jedzie na górę, nagłówek startu odjeżdża), filtr osoby, podpowiedzi, liczba wyników, przypięty miesiąc, wiersze od najnowszego, suwak z rokiem, pasek komunikatu. Pusta baza: zamiast pola i listy „Pierwsze spotkanie dodasz przyciskiem na dole.” | lista | [[lista-spotkan]] | — | — | O1 = E2 (stop #1 [[ISSUE-010-meeting-list]]) |
 | S6 | **„Nowe spotkanie”** — wypełniony przycisk z wargą na całą szerokość, **w dolnym pasku ekranu** pod listą (strefa kciuka), z ikoną dodawania. **Schowany, gdy pole szukania ma fokus**; pasek komunikatu ([[lista-spotkan]] #9) stoi nad nim, nie na nim | przycisk | → [[nowe-spotkanie]] | — | — | warunek 1 [[ISSUE-009-quick-add]] (H2: wejście = 1 dotknięcie) · decyzja S-d |
 
@@ -46,7 +47,8 @@ w dolnym pasku ekranu.
 | skrajny | 9999 spotkań — liczba w całości („9999”), od 10 000 z twardą spacją („10 000”, S-c); tekst 200 % — tytuł, uwaga i przypomnienie łamią się, podpowiedź w polu w dwóch liniach, wiersze listy rosną, S6 zostaje w dolnym pasku |
 | błąd | Błąd odczytu bazy: zamiast S3 „Nie udało się odczytać dziennika. Szczegóły: ⋮ → Stan danych.” w kolorze błędu, bez pola szukania i bez listy (jeden odczyt, jedno zdanie); S6 działa dalej (zapis pokaże własny błąd) |
 | tryb ciemny | Role z [[style]] w wartościach ciemnych |
-| tryb pokazywania (ISSUE-020) | nagłówek bez zmian; lista bez liczby notatek w wierszach — [[lista-spotkan]] → *States* |
+| tryb pokazywania (ISSUE-020) | nagłówek bez zmian, **bez S5a**; lista bez liczby notatek i bez „Dopisz” w wierszach — [[lista-spotkan]] → *States* |
+| bez notatki ([[ISSUE-011-notes]]) | **zbudowane B2:** „Dopisz” w wierszach listy ([[lista-spotkan]] #6a) · B1: sekcja S5a nad polem szukania, lista o tyle niżej (przy 3 wierszach ok. 200 dp — na telefonie 360 × 800 widać wtedy 1–2 wiersze listy zamiast 4). Po zapisie notatki pasek „Zapisano notatkę.” nad S6, spotkanie traci „Dopisz” |
 
 ## Sketch
 Stan zbudowany (E2, przegląd `ui` 2026-12-16); wnętrze listy — [[lista-spotkan]] → *Sketch*.
@@ -75,7 +77,8 @@ Stan zbudowany (E2, przegląd `ui` 2026-12-16); wnętrze listy — [[lista-spotk
 
 ## Taps
 Wejście do dodawania: 1 dotknięcie (S6). Szukanie: 1 dotknięcie do pola; spotkanie sprzed lat po osobie i słowie — **3 · 2**
-([[lista-spotkan]] → *Taps*).
+([[lista-spotkan]] → *Taps*). Notatka do wczorajszego spotkania ([[ISSUE-011-notes]]): **2 · 1** w B2 i B1 (stara 4 · 1 + przewijanie) —
+[[spotkanie]] → *Taps*.
 
 ## Style rules applied
 Tło, tekst, tekst pomocniczy (S3, S5), uwaga (S4 — `WarningBox` jak na [[stan-danych]]), błąd (stan błędu), przycisk z wargą (S6),
@@ -94,6 +97,11 @@ przycisk tekstowy („Stan danych” pod uwagą), menu ⋮ jako wyjątek od pła
 |---|---|---|
 | 1 lista — wejście z ekranu startowego | L | lista jest na starcie (E2), bez dotknięcia |
 | 6 ponowny import (D4 = a) | S5 | „Do przejścia wpisuj i poprawiaj…” |
+
+| Warunek [[ISSUE-011-notes]] | Element | Jak widać spełnienie |
+|---|---|---|
+| 1 pod ręką | L ([[lista-spotkan]] #6a, O4 = B2) | spotkania bez notatki z 7 dni widać po otwarciu aplikacji, bez szukania; 2 · 1 do zapisanej notatki |
+| 6 ponowny import | S5 bez zmian | zdanie „Zmiana zrobiona tutaj zatrzyma następne wczytanie kopii” obejmuje też notatki — bez nowego tekstu |
 
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
@@ -120,7 +128,14 @@ przycisk tekstowy („Stan danych” pod uwagą), menu ⋮ jako wyjątek od pła
 zatrzyma następne wczytanie kopii.”).
 
 ## Open
-Brak. **O1 (ISSUE-010) = E2** — wyżej i w [[lista-spotkan]] → *Open*.
+**Stop #1 [[ISSUE-011-notes]], 2026-12-17 („Róbmy jak rekomendujesz”): O4 = B2.** Zbudowane i sprawdzone na stopie #2 („ok”). Rozważane:
+- **O4 — gdzie na starcie są spotkania bez notatki.** **B2 (rekomendacja): „Dopisz” w wierszu
+  listy** ([[lista-spotkan]] #6a) — ostatnie spotkania i tak są na górze listy, więc nic nie dochodzi do ekranu, każde spotkanie jest
+  w jednym miejscu, a przycisk znika razem z brakiem notatki. **B1: osobna sekcja „Bez notatki · 3” nad szukaniem** (S5a) — bardziej
+  na widoku i działa też wtedy, gdy spotkań z tygodnia jest tyle, że starsze zjechały w dół listy; kosztuje ok. 200 dp, więc lista zaczyna
+  się niżej. W obu: 7 dni licząc dziś, bez zaplanowanych, bez przypomnień (L-g). Oba na makiecie.
+
+**O1 (ISSUE-010) = E2** — wyżej i w [[lista-spotkan]] → *Open*.
 
 Z [[ISSUE-009-quick-add]]: **D16 = tak** (stop #1 [[ISSUE-009-quick-add]], 2026-12-16); S4 jest na ekranie. Rozważane:
 - **D16 (z [[stan-danych]]): uwaga o kopii także na starcie?** **Tak (rekomendacja):** start staje się ekranem codziennym

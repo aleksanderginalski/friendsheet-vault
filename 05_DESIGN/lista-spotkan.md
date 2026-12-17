@@ -1,9 +1,9 @@
 ---
 screen: "Lista spotkań"
-tasks: ["[[ISSUE-010-meeting-list]]"]
+tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]] (#6a)"]
 journey-step: "PROJECT_BRIEF §1 („po latach szybko wracasz do tego, kto był, co się działo”) i §3a, krok 5 (przed świętami autor wybiera osobę i widzi wspólny rok — tu po jednej osobie, wspólna historia to ISSUE-019)"
-mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z przełącznikami O1–O3; prawdą jest ten plik)"
-updated: 2026-12-16
+mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z przełącznikami O1–O3; prawdą jest ten plik) · ISSUE-011 (#6a): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
+updated: 2026-12-17
 ---
 
 # Lista spotkań — specyfikacja
@@ -37,6 +37,7 @@ od 2006 roku ([[RECON]]), więc szukanie jest główną drogą w przeszłość, 
 | 5 | **Nagłówek miesiąca:** „Grudzień 2026 · 7” — tekst pomocniczy, waga 700. Wariant **L1**: przyklejony u góry listy, pod polem #1 · **L2**: wewnątrz roku, nieprzyklejony. **Zbudowane L1:** jedna płaska lista z nagłówkami w środku; przypięty jest **jeden nagłówek, należący do pola** — pokazuje miesiąc pierwszego wiersza pod polem i zmienia napis, kiedy nagłówek następnego miesiąca z listy chowa się pod polem; **bez „wypychania”** w górę. Pierwszy miesiąc listy nie ma nagłówka w środku (pokazuje go pole). Przy podpowiedziach osób (#3) nic nie jest przypięte — każdy miesiąc ma nagłówek w liście | nagłówek | — | — | — | stara: grupy po miesiącach · wariant O2 (*Open*) · bez wypychania: odstępstwo `dev` 1, przyjęte w przeglądzie `ui` 2026-12-16 — krok 0: grupa na każdy miesiąc (ok. 240 przypiętych nagłówków) kosztowała wątek UI ok. 3× płaskiej listy; zbudowana technika ma go na poziomie listy bez przypinania |
 | 5a | *tylko L2:* **wiersz roku:** „2019 · 64 spotkania” i ⌄ / ⌃; zwinięty pokazuje tylko siebie. Na starcie rozwinięte: bieżący rok i poprzedni rok ze spotkaniami. Przy szukaniu i filtrze lat nie ma — wyniki z samymi nagłówkami miesięcy | wiersz rozwijany | dotknięcie = rozwiń / zwiń | jak obok | — | stara: lata zwijane (bez zwijania miesięcy — L-b) |
 | 6 | **Wiersz spotkania**, 80 dp (rośnie z tekstem): z lewej do trzech nakładających się kółek osób (inicjały; spotkanie bez osób — szare kółko z ikoną osoby); **nazwa** (waga 700, do dwóch linii); pod nią tekstem pomocniczym dwie linie: „2015-06-12 · 2 notatki” (liczba notatek tylko, gdy są) i „Testyna W., Przykładek, Zmyślek +2” (etykiety osób jak [[nowe-spotkanie]] → *Search rules* 7; bez osób — „bez osób”), każda ucięta wielokropkiem do jednej linii | wiersz | dotknięcie → [[spotkanie]] | — | — | warunek 1 · stara: karta z datą, liczbą osób i notatek — tu imiona zamiast liczby (L-d) · makieta 2026-12-16: imiona w linii z datą i liczbą notatek z prawej ucinały się już przy trzech osobach |
+| 6a | *O4 = B2 (stop #1 [[ISSUE-011-notes]], 2026-12-17; warianty w [[ekran-startowy]] → *Open*):* **„Dopisz”** — przycisk tekstowy z ikoną `edit_note_rounded` po prawej stronie wiersza, **tylko przy spotkaniu bez notatki z ostatnich 7 dni, licząc dziś** (dzień od dziś − 6 do dziś; zaplanowane go nie mają). Wiersz zostaje 80 dp, nazwa i linie robią mu miejsce; przy tekście 200 % przycisk schodzi pod linie wiersza. Ten sam w wynikach szukania i przy filtrze osoby — reguła należy do spotkania, nie do widoku. Znika po zapisie notatki, a w wierszu pojawia się „· 1 notatka”. Czytnik: „Dopisz notatkę do „Planszówki u Testyny”, przycisk” — osobno od wiersza | przycisk | W1 → arkusz „Dopisz notatkę” nad listą ([[spotkanie]] #P10); W2 → [[spotkanie]] z aktywnym polem #P6b | — | — | warunek 1 [[ISSUE-011-notes]] · stara: Buddy podsuwał do 3 spotkań bez notatki z 60 dni · decyzja projektowa L-g |
 | 7 | *tylko L1:* **szybki suwak:** pas przy prawej krawędzi pokazuje się przy przewijaniu; uchwyt 48 dp; przeciąganie pokazuje dymek z rokiem pierwszego widocznego spotkania („2014”, akcent / na akcencie) | suwak | przeciągnięcie = przewiń | ukryty, widoczny przy przewijaniu | — | warunek 1 (przeglądanie lat) · decyzja projektowa L-a |
 | 8 | *tylko E2:* **„Nowe spotkanie”** w dolnym pasku ekranu, pod listą (nie nad nią) — [[ekran-startowy]] #S6. **Schowany, gdy pole #1 ma fokus** — klawiatura i wyniki dostają jego miejsce | przycisk | → [[nowe-spotkanie]] | — | — | [[ISSUE-009-quick-add]] · w dolnym pasku i schowany przy fokusie: odstępstwo `dev` 5 (krok 0: pasek „Cofnij” zasłaniał przycisk leżący nad listą; makieta chowała go przy wpisywaniu), przyjęte w przeglądzie `ui` 2026-12-16 |
 | 9 | **Pasek komunikatu** od dołu (nad #8): po usunięciu „Usunięto „Planszówki u Testyny”.” + „Cofnij”; po „Cofnij” — „Przywrócono spotkanie.” bez działania. Reguły, czas i czytnik: [[spotkanie]] #P8 | pasek | „Cofnij” → spotkanie wraca na swoje miejsce | — | — | warunek 5 · ADR-022 Grobinga |
@@ -64,7 +65,8 @@ od 2006 roku ([[RECON]]), więc szukanie jest główną drogą w przeszłość, 
 | skrajny | **nazwa 50 znaków:** dwie linie, potem wielokropek · **80 osób:** trzy kółka i „Testyna, Przykładek W. +78” · **bez osób:** szare kółko, „bez osób” · **zaplanowane (2027):** na górze, w swoim miesiącu · **1029 i więcej:** lista leniwa, płynna (warunek 1, build profile) · **tekst 200 %:** wiersz rośnie w pionie, nazwa do trzech linii |
 | błąd | E2: liczba spotkań i lista pochodzą z jednego odczytu, więc jest **jedno** zdanie — [[ekran-startowy]] *States* → błąd („Nie udało się odczytać dziennika. Szczegóły: ⋮ → Stan danych.” w kolorze błędu w miejscu S3), bez pola szukania i bez listy; „Nowe spotkanie” działa dalej (przegląd `ui` 2026-12-16: osobne zdanie o spotkaniach pod zdaniem o dzienniku mówiłoby to samo dwa razy) · E1: „Nie udało się odczytać spotkań. Szczegóły: ⋮ → Stan danych.” zamiast listy |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; kółka w tych samych kolorach co w jasnym |
-| tryb pokazywania (ISSUE-020) | **bez „2 notatki”** w wierszach — liczba notatek też zdradza, gdzie jest prywatny tekst; reszta bez zmian |
+| tryb pokazywania (ISSUE-020) | **bez „2 notatki”** w wierszach — liczba notatek też zdradza, gdzie jest prywatny tekst; **bez „Dopisz” (#6a)** z tego samego powodu; reszta bez zmian |
+| „Dopisz” w wierszu (B2) | spotkania bez notatki z ostatnich 7 dni mają po prawej „Dopisz”; po zapisie notatki przycisk znika, pasek „Zapisano notatkę.” stoi nad „Nowe spotkanie” (jak #9). Wiersz pod paskiem suwaka (#7) w chwili przewijania: suwak leży nad przyciskiem, dopóki pasek jest widoczny — przycisk działa znowu, gdy suwak zniknie |
 
 ## Sketch
 Stan zbudowany (E2 + L1, przegląd `ui` 2026-12-16):
@@ -124,6 +126,7 @@ z Testyną w 2009).
 | 4 poprawianie | → [[spotkanie]] → [[nowe-spotkanie]] *Edit mode* | — |
 | 5 usuwanie z „Cofnij” | #9, [[spotkanie]] #P7–#P8 | pasek z „Cofnij” po powrocie na listę |
 | 8 wygląd i dostępność | *Style rules applied*, *States* | pomiar, 200 %, ciemny, czytnik (#4 ogłaszany) |
+| [[ISSUE-011-notes]] 1 pod ręką (wariant B2) | #6a | „Dopisz” przy spotkaniach bez notatki z 7 dni; 2 · 1 do zapisanej notatki ([[spotkanie]] → *Taps*). „Dopisz” w akcencie na tle: 4,94 · 7,80, pod nakładką 4,57 · 7,08 ✅ ([[spotkanie]] → pomiar 2026-12-17) |
 
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
@@ -134,9 +137,13 @@ z Testyną w 2009).
 | L-d | W wierszu imiona, nie liczba osób | „Kto był” to połowa wspomnienia; liczba osób nic nie przypomina. Imiona krótkie według reguły etykiet z „Nowego spotkania” | wiersze stają się nieczytelne przy typowych 3 osobach |
 | L-e | Wyniki od pierwszej litery, bez progu 3 znaków | Stara czekała na 3 znaki przez chmurę; tu szukanie idzie w pamięci po ok. 1000 nazwach | lista miga przy pisaniu na telefonie |
 | L-f | Bez szukania w notatkach | Zakres zadania: „po nazwie i osobie”. Notatki to też prywatne żarty, które wypłynęłyby w wynikach | autor szuka po treści notatki, a nie po nazwie |
+| L-g | „Dopisz” tylko przez **7 dni, licząc dziś**, bez zaplanowanych i bez listy zaległości ([[ISSUE-011-notes]]) | Droga z briefu: notatka „od razu albo następnego dnia”; tydzień zostawia zapas na weekend. Stara (Buddy) brała 60 dni — przy notatce w ok. 1/3 spotkań (brief §1: 61 ze 172) to stała lista wyrzutów, a kierunek D jest bez serii i punktów. Zaplanowane jeszcze się nie odbyły | autor chce dopisać do spotkania sprzed 8–14 dni i go nie widzi — wtedy dłuższe okno; albo „Dopisz” przy spotkaniu, do którego notatki nie chce, przeszkadza — wtedy „Pomiń” (dziś bez niego: znika sam po tygodniu) |
 
 ## Open
-Brak. **Przegląd `ui` 2026-12-16 (przed stopem #2 [[ISSUE-010-meeting-list]]):** odstępstwa `dev` 1–5 i 9 przyjęte i wpisane wyżej
+**Stop #1 [[ISSUE-011-notes]], 2026-12-17: O4 = B2** — „Dopisz” w wierszu (#6a), zbudowane i sprawdzone na stopie #2 („ok”); wariant B1
+(osobna sekcja na starcie) jako zapis w [[ekran-startowy]] → *Open*.
+
+**Przegląd `ui` 2026-12-16 (przed stopem #2 [[ISSUE-010-meeting-list]]):** odstępstwa `dev` 1–5 i 9 przyjęte i wpisane wyżej
 (#1, #3, #4, #5, #8, *Navigation*, *States*, *Sketch*, *Taps*); stany „filtr osoby bez spotkań” i „błąd” (E2) — według kodu.
 **Stop #1 [[ISSUE-010-meeting-list]], 2026-12-16 („tak, plan z rekomendacjami”): O1 = E2, O2 = L1.** Rozważane warianty:
 - **O1 — gdzie jest lista.** **E2 (rekomendacja): lista na ekranie startowym** — pod nazwą, liczbą spotkań i przypomnieniem, nad

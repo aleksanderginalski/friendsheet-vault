@@ -5,7 +5,7 @@ status: active
 source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
 ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]"]
 created: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Friendsheet — Data model
@@ -157,6 +157,16 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
 - **zapis po imporcie poza bazą:** `import.json` obok bazy (jak `backup.json`) trzyma odcisk danych tuż po imporcie. Następny import
   porównuje go z bazą i odmawia przy każdej różnicy (D4 = a); niepusta baza bez zapisu też odmawia. Zmiana schematu zmienia odcisk — jej
   migracja musi przeliczyć zapis, gdy przed migracją się zgadzał (wiersz ISSUE-017).
+
+**Notatki dopisywane później** ([[ISSUE-011-notes]], `lib/meetings/notes.dart`; od 2026-12-17):
+- dopisanie, poprawka, usunięcie i „Cofnij” to każde jedna transakcja: notatka, kolejność notatek spotkania i `meetings.updated_at`
+  (= teraz; reguła starej aplikacji — zapis notatek był zmianą spotkania). Rusza tylko notatki jednego spotkania;
+- dopisanie: tekst obcięty ze spacji na brzegach, pusty odrzucony, miejsce = najwyższe + 1. Poprawka: tekst jak zapisany → nic się nie
+  zapisuje; pusty odrzucony (usuwa się osobno). Notatka zachowuje `id` i miejsce;
+- usunięcie przenumerowuje dalsze notatki **wiersz po wierszu, rosnąco** (`UNIQUE (meeting_id, position)` nie zderza się po drodze);
+  „Cofnij” przesuwa je z powrotem malejąco i wstawia notatkę z tym samym `id` i miejscem, a `updated_at` spotkania wraca, jeśli od usunięcia
+  nikt go nie zmienił — **odcisk po „Cofnij” = odcisk przed usunięciem** (sprawdzone na prawdziwej kopii: 286 z 286);
+- odcisk w `import.json` obejmuje `notes`, więc każda zmiana notatki zatrzymuje następne wczytanie kopii (D4 = a) bez zmian w imporcie.
 
 ## Schema changes
 

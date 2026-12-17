@@ -3,7 +3,7 @@ title: "Friendsheet — Document Map"
 type: meta
 status: active
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Document Map
@@ -24,4 +24,4 @@ updated: 2026-12-16
 
 **Poza vaultem, poza gitem:** `_prototypy/` obok repozytoriów — makiety i prototypy, które są wejściem do późniejszego zadania
 (katalog sesji Claude'a znika przy sprzątaniu). Tylko wymyślone osoby i własna grafika. Od [[2026-12-16-retro-01]] (R2). Dziś:
-`styl9/`, `awatary-runda3/`, `nowe-spotkanie/`, `lista-spotkan/` ([[ISSUE-010-meeting-list]]).
+`styl9/`, `awatary-runda3/`, `nowe-spotkanie/`, `lista-spotkan/` ([[ISSUE-010-meeting-list]]), `notatki/` ([[ISSUE-011-notes]]).

@@ -1,9 +1,9 @@
 ---
 screen: "Nowe spotkanie"
-tasks: ["[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (tryb poprawiania)"]
+tasks: ["[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (tryb poprawiania)", "[[ISSUE-012-persons]] (arkusz #15 wspólny z listą osób: ✕)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 (wieczorem dodaje spotkanie: kto, co, nazwa) i krok 2 (kilka słów od razu)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik)"
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # Nowe spotkanie — specyfikacja
@@ -50,7 +50,7 @@ i aktywności **wpisuje z palca** (D-014), więc pole wpisywania jest główną 
 | 12b | **„Zapisz spotkanie”** — przycisk z wargą na całą szerokość, przyklejony do dołu (nad klawiaturą, gdy jest). **Razem z #12a chowa się, gdy aktywne jest pole #5 albo #8** — podpowiedzi dostają ok. 75 dp, czyli wiersz więcej nad klawiaturą; wraca przy nazwie i notatce, więc zapis po notatce nie kosztuje dotknięcia. Wyłączony (szary, bez wargi), dopóki czegoś brakuje; czytnik: „Zapisz spotkanie, wyłączony. Brakuje: nazwa” | przycisk | zapis → #13 | wyłączony | jak #12a | [[kierunki]] → *D* (nieaktywne „Zapisz”) · H2: zawsze widoczny |
 | 13 | **Panel „Zapisane!”** od dołu: ✓, „Zapisane!”, „3 osoby · 2 aktywności · dziś” (z nową osobą: „· 1 nowa osoba”), przycisk „Dalej”. Znika sam po 4 s; czytnik ogłasza „Zapisane. 3 osoby, 2 aktywności” | panel | „Dalej” albo 4 s → ekran startowy | — | — | warunek 5 · [[style]] → panel „Zapisane!” (jedyny wykrzyknik) |
 | 14 | **Okno „Odrzucić spotkanie?”** — „To, co wpisane, nie zostanie zapisane.” Przyciski tekstowe: „Wpisuj dalej” · „Odrzuć” | okno | „Odrzuć” → ekran startowy, nic nie zapisane | — | — | decyzja projektowa N1 |
-| 15 | **Arkusz „Nowa osoba”** od dołu: „Imię” (wypełnione pierwszym słowem z pola), „Nazwisko · można zostawić puste” (reszta), oba z wielką pierwszą literą, przycisk „Dodaj”. Gdy imię i nazwisko powtarzają kogoś (bez wielkości liter i polskich znaków): zdanie zwykłym tekstem (waga 700, bez kontenera w roli *wybrane*) z tym samym dopiskiem co w #6b: „Taka osoba już jest: Testyna Wymyślińska (ostatnio 2026-11-03).”, przycisk tekstowy „Wybierz ją” i pole „Ksywka — żeby ich odróżnić”; „Dodaj” wyłączone do wpisania ksywki | arkusz | „Dodaj” → kafelek osoby w #4, arkusz znika, pole #5 aktywne; „Wybierz ją” → dodaje istniejącą | — | imię niepuste po obcięciu spacji; duplikat wymaga ksywki | stara: okno, imię wymagane, podział po spacji, duplikat tylko z ksywką · „Wybierz ją”: decyzja projektowa N4 |
+| 15 | **Arkusz „Nowa osoba”** od dołu; w jednym rzędzie tytuł „Nowa osoba” i ✕ „Zamknij” (`close_rounded`, 48 dp; zamyka bez okna, jak przeciągnięcie i „wstecz”) — dopisane w przeglądzie `ui` 2026-12-17 ([[ISSUE-012-persons]]): arkusz jest wspólny z [[lista-osob]] #LO9, a każdy inny arkusz aplikacji ma ✕ w wierszu tytułu ([[spotkanie]] #P10, [[osoba]] #R10–#R12); bez niego zamykało tylko przeciągnięcie i systemowe „wstecz”. „Imię” (wypełnione pierwszym słowem z pola), „Nazwisko · można zostawić puste” (reszta), oba z wielką pierwszą literą, przycisk „Dodaj”. Gdy imię i nazwisko powtarzają kogoś (bez wielkości liter i polskich znaków): zdanie zwykłym tekstem (waga 700, bez kontenera w roli *wybrane*) z tym samym dopiskiem co w #6b: „Taka osoba już jest: Testyna Wymyślińska (ostatnio 2026-11-03).”, przycisk tekstowy „Wybierz ją” i pole „Ksywka — żeby ich odróżnić”; „Dodaj” wyłączone do wpisania ksywki | arkusz | „Dodaj” → kafelek osoby w #4, arkusz znika, pole #5 aktywne; „Wybierz ją” → dodaje istniejącą | — | imię niepuste po obcięciu spacji; duplikat wymaga ksywki | stara: okno, imię wymagane, podział po spacji, duplikat tylko z ksywką · „Wybierz ją”: decyzja projektowa N4 |
 
 ### Search rules — podpowiedzi osób (#6b) i aktywności (#9)
 1. **Co pasuje:** imię, nazwisko, „imię nazwisko” i każda ksywka (osoba); sama nazwa (aktywność, bez nazwy rodzica). Fragment w dowolnym

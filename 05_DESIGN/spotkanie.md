@@ -1,6 +1,6 @@
 ---
 screen: "Spotkanie (szczegóły)"
-tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]]"]
+tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]]", "[[ISSUE-012-persons]] (#P4 → ekran osoby)"]
 journey-step: "PROJECT_BRIEF §1 („kto był, co się działo”) — szczegóły jednego wspomnienia; §3a, krok 2 (notatki dopisywane później, poprawiane i usuwane — ISSUE-011)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html (telefony „Spotkanie”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik) · ISSUE-011: file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (warianty O4 i O5)"
 updated: 2026-12-17
@@ -31,7 +31,9 @@ usuwa notatkę albo całe spotkanie, z możliwością cofnięcia.
   (`modal_barrier.dart`) i pyta tak samo.
 - **„Popraw”** → [[nowe-spotkanie]] w trybie poprawiania (*Edit mode*); po zapisie powrót tutaj z nowymi danymi i paskiem „Zapisano zmiany.”;
   po odrzuceniu — tutaj bez zmian.
-- **Osoba (#P4)** → [[lista-spotkan]] z filtrem tej osoby (decyzja P-d).
+- **Osoba (#P4)** → [[osoba]] (ekran tej osoby; jej spotkania stamtąd jednym dotknięciem — [[osoba]] #R4). Wstecz → tutaj, spotkanie
+  czytane od nowa (imię mogło się zmienić). O2 = ekran osoby (stop #1 [[ISSUE-012-persons]], 2026-12-17); do ISSUE-012 osoba prowadziła
+  do [[lista-spotkan]] z filtrem (P-d). Przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu.
 - **⋮ → „Usuń spotkanie”** → wariant O3 (*Open*): U1 — okno #P7, potem lista z paskiem #P8 · U2 — od razu lista z paskiem #P8.
 
 ## Elements in order
@@ -40,9 +42,9 @@ usuwa notatkę albo całe spotkanie, z możliwością cofnięcia.
 | P1 | **Pasek:** ← „Wróć” · z prawej przycisk tekstowy „Popraw” z ikoną ołówka · menu ⋮ z jedną pozycją „Usuń spotkanie” (ikona kosza) | pasek · przycisk · menu | jak w *Navigation* | — | — | warunek 4, 5 · stara: kosz w pasku, „Edytuj” na dole · decyzja projektowa P-a |
 | P2 | **Nazwa** — tytuł (waga 800), do dwóch linii, potem łamie się dalej | nagłówek | — | — | — | warunek 3 |
 | P3 | **Dzień:** „2015-06-12 · piątek · 11 lat temu · waga 5” — tekst pomocniczy. Odległość: „dziś”, „wczoraj”, „N dni temu” (do 30), „N miesięcy temu” (do 11), „rok temu”, „N lat temu”; przyszłość: „jutro”, „za N dni / miesięcy / lat”; polska odmiana | tekst | — | — | — | warunek 3 · decyzja projektowa P-b |
-| P4 | **Kto** (nagłówek sekcji) — wiersze 56 dp w kolejności z zapisu: kółko z inicjałem, „Imię Nazwisko”, strzałka › (`chevron_right_rounded`) w tekście pomocniczym. Bez osób: „Nikt nie jest wpisany.” (tekst pomocniczy) | lista | dotknięcie → [[lista-spotkan]] z filtrem osoby | — | — | warunek 3 · stara: lista uczestników, ostrzeżenie przy braku · P-d |
+| P4 | **Kto** (nagłówek sekcji) — wiersze 56 dp w kolejności z zapisu: kółko z inicjałem, „Imię Nazwisko”, strzałka › (`chevron_right_rounded`) w tekście pomocniczym. Czytnik: „Imię Nazwisko, przycisk” z podpowiedzią „pokazać osobę”. Bez osób: „Nikt nie jest wpisany.” (tekst pomocniczy) | lista | dotknięcie → [[osoba]] (O2 [[ISSUE-012-persons]]; do ISSUE-012 — [[lista-spotkan]] z filtrem osoby, P-d) | — | — | warunek 3 · stara: lista uczestników, ostrzeżenie przy braku · P-d zastąpiona w ISSUE-012 |
 | P5 | **Co robiliście?** — wiersze 40 dp (nie do dotykania): kółko z pierwszą literą (kolor aktywności), nazwa, dopisek z nazwą rodzica („· Wyjścia”). **Rodzic, który stoi w tym spotkaniu razem ze swoim dzieckiem, jest ukryty** (stara pokazywała tylko liście). Bez aktywności: „Bez aktywności.” | lista | — | — | — | warunek 3 · stara: tylko liście drzewa · [[nowe-spotkanie]] *Search rules* 6 |
-| P6 | **Notatki** — każda notatka jako panel (powierzchnia, promień 16 dp, wnętrze 14 dp, z prawej 40 dp na ✎), tekst 400, w kolejności. **Od [[ISSUE-011-notes]] cały panel jest przyciskiem:** dotknięcie otwiera poprawianie (W1 — arkusz #P10, W2 — pole #P6b w miejscu panelu); w prawym górnym rogu ikona ✎ (`edit_rounded`, 18 dp, tekst pomocniczy) jako znak, że się da. Zaznaczanie i kopiowanie tekstu przenosi się do pola poprawiania (przytrzymanie). Czytnik: „Notatka 1 z 2: …, przycisk” z podpowiedzią działania „poprawić” — jak wiersze osób #P4 („pokazać spotkania”); przyjęte w przeglądzie `ui` 2026-12-17 zamiast „Popraw” w nazwie, które czytnik czytałby jak dalszy ciąg notatki. **Bez notatek** — sam #P6a; zdanie „Bez notatki.” znika, bo przycisk mówi to samo | przycisk (panel) | dotknięcie → poprawianie | — | — | warunek 3 [[ISSUE-010-meeting-list]] · warunek 3 [[ISSUE-011-notes]] · stara: notatka z „X”, bez poprawiania · decyzja projektowa P-g |
+| P6 | **Notatki** — każda notatka jako panel (powierzchnia, promień 16 dp, wnętrze 14 dp, z prawej 40 dp na ✎), tekst 400, w kolejności. **Od [[ISSUE-011-notes]] cały panel jest przyciskiem:** dotknięcie otwiera poprawianie (W1 — arkusz #P10, W2 — pole #P6b w miejscu panelu); w prawym górnym rogu ikona ✎ (`edit_rounded`, 18 dp, tekst pomocniczy) jako znak, że się da. Zaznaczanie i kopiowanie tekstu przenosi się do pola poprawiania (przytrzymanie). Czytnik: „Notatka 1 z 2: …, przycisk” z podpowiedzią działania „poprawić” — jak wiersze osób #P4 (od ISSUE-012 „pokazać osobę”); przyjęte w przeglądzie `ui` 2026-12-17 zamiast „Popraw” w nazwie, które czytnik czytałby jak dalszy ciąg notatki. **Bez notatek** — sam #P6a; zdanie „Bez notatki.” znika, bo przycisk mówi to samo | przycisk (panel) | dotknięcie → poprawianie | — | — | warunek 3 [[ISSUE-010-meeting-list]] · warunek 3 [[ISSUE-011-notes]] · stara: notatka z „X”, bez poprawiania · decyzja projektowa P-g |
 | P6a | **„Dopisz notatkę”** — przycisk tekstowy z ikoną `add_rounded` pod ostatnią notatką (bez notatek — pod nagłówkiem „Notatki”) | przycisk | W1 → arkusz #P10 (dopisywanie); W2 — zamiast przycisku stoi pole #P6b | — | — | warunek 2 [[ISSUE-011-notes]] |
 | P6b | *wariant W2 — odrzucony na stopie #1 (O5 = W1), zostaje jako zapis:* **pole na szczegółach** — pod notatkami pole wielowierszowe „Dopisz kilka słów…”; po dotknięciu klawiatura, pod polem „Anuluj” i „Dopisz” (wyłączone, dopóki pole puste). Poprawianie: dotknięta notatka zamienia się w to samo pole z jej tekstem, pod nim „Usuń” · „Anuluj” · „Zapisz” | pole · przyciski | jak obok; „Usuń” → #P16 | puste | jak #P12, #P14 | stara: pole pod notatkami i okrągły „+” · wariant O5 |
 | P7 | *tylko U1:* **Okno „Usunąć spotkanie?”** — „„Planszówki u Testyny” (2015-06-12) zniknie razem z 2 notatkami. Osoby i aktywności zostają w dzienniku.” (bez notatek: bez „razem z …”; jedna: „razem z notatką”). Przyciski tekstowe: „Zostaw” · „Usuń” | okno | „Usuń” → usunięcie → [[lista-spotkan]] z #P8 | — | — | warunek 5 · ADR-022 Grobinga (okno mówi, co zniknie i co zostaje) |
@@ -205,7 +207,7 @@ albo wersji Fluttera** (stała nakładki `SnackBarAction` jest w kodzie Fluttera
 | P-a | „Usuń spotkanie” w menu ⋮, nie jako ikona w pasku | Usuwanie jest rzadkie; w menu nie wciska się go przypadkiem przy „Popraw” obok | autor nie znajduje usuwania |
 | P-b | Odległość w czasie przy dniu („11 lat temu”) i dzień tygodnia | Szczegóły to wspomnienie — „to był piątek, 11 lat temu” przypomina więcej niż sama data | — |
 | P-c | Po poprawce pasek „Zapisano zmiany.”, nie panel „Zapisane!” | Panel z wykrzyknikiem to radość z nowego wpisu ([[style]] → *Tone*); poprawka to potwierdzenie | — |
-| P-d | Osoba na szczegółach prowadzi do listy jej spotkań | Ekranu osoby jeszcze nie ma (ISSUE-012); filtr z [[lista-spotkan]] #2 już jest, więc to bez nowego ekranu. ISSUE-012 zmieni cel dotknięcia | autor oczekuje ekranu osoby |
+| P-d | ~~Osoba na szczegółach prowadzi do listy jej spotkań~~ — **zastąpiona w [[ISSUE-012-persons]]** (O2, stop #1 2026-12-17): prowadzi do [[osoba]], a lista jej spotkań jest stamtąd o jedno dotknięcie (#R4) | Ekranu osoby jeszcze nie było (ISSUE-012); filtr z [[lista-spotkan]] #2 już był, więc to bez nowego ekranu. ISSUE-012 zmieniło cel dotknięcia | autor oczekuje ekranu osoby — stało się |
 | P-e | „Usuń” w oknie w akcencie | [[style]]: błąd nie jest działaniem; zdanie okna mówi o skutku | autor dotyka „Usuń” z rozpędu |
 | P-f | W trybie pokazywania bez „Popraw” i ⋮ | Pokazywanie innym to nie chwila na zmiany (ISSUE-020) | — |
 | P-g | Cały panel notatki prowadzi do poprawiania; kopiowanie w polu poprawiania ([[ISSUE-011-notes]]) | Jeden cel dotyku na notatkę, duży i bez osobnej ikony do trafiania; zaznaczanie w panelu i dotknięcie panelu gryzłyby się. Kopiowanie jest rzadkie, a w polu działa jak wszędzie | autor przypadkiem otwiera poprawianie przy czytaniu albo nie umie skopiować notatki |
@@ -214,6 +216,10 @@ albo wersji Fluttera** (stała nakładki `SnackBarAction` jest w kodzie Fluttera
 | P-i | Usuwanie notatki jak spotkania: okno, potem „Cofnij” 4 s ([[ISSUE-011-notes]]) | Wybór autora D3 = U1 w [[ISSUE-010-meeting-list]] („dane są niezastąpione, a pasek łatwo przeoczyć”); jeden wzór usuwania w całej aplikacji. Stara usuwała od razu, bez cofnięcia | autor uzna okno za przeszkodę przy notatce — wtedy samo „Cofnij” |
 
 ## Open
+**[[ISSUE-012-persons]] — stop #1 2026-12-17 („Róbmy jak rekomendujesz”): #P4 → [[osoba]].** #P4, *Navigation* i P-d przepisane
+w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu. Było: **O2 — cel #P4.** Rekomendacja: osoba prowadzi do [[osoba]] (P-d przewidziało
+tę zmianę; lista spotkań z filtrem jest stamtąd o jedno dotknięcie, [[osoba]] #R4). Druga opcja: zostaje [[lista-spotkan]] z filtrem.
+
 **Stop #1 [[ISSUE-011-notes]], 2026-12-17 („Róbmy jak rekomendujesz”): O5 = W1.** Zbudowane i sprawdzone na stopie #2 („ok”). Rozważane:
 - **O5 — gdzie się pisze notatkę.** **W1 (rekomendacja): arkusz od dołu** — ten sam nad startem
   i nad spotkaniem; widać nazwę, kiedy i kto był; poprawianie i usuwanie w jednym miejscu, „Usuń notatkę” z dala od tekstu; po zapisie

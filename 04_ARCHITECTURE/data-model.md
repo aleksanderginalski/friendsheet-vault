@@ -168,6 +168,25 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   nikt go nie zmienił — **odcisk po „Cofnij” = odcisk przed usunięciem** (sprawdzone na prawdziwej kopii: 286 z 286);
 - odcisk w `import.json` obejmuje `notes`, więc każda zmiana notatki zatrzymuje następne wczytanie kopii (D4 = a) bez zmian w imporcie.
 
+**Osoby, ksywki i urodziny** ([[ISSUE-012-persons]], `lib/persons/person_writer.dart`; od 2026-12-17):
+- każda operacja to jedna transakcja i rusza tylko wiersze jednej osoby (`persons`, jej `nicknames`); `updated_at` spotkań się nie
+  zmienia (stara aplikacja też go nie ruszała przy zmianie osoby);
+- **reguła bliźniaka jedna dla całej aplikacji** (`nicknameNeeded`): nowa osoba o imieniu i nazwisku innej (bez wielkości liter i polskich
+  znaków) wymaga ksywki — przy „Nowym spotkaniu” i przy dodaniu z listy osób; poprawka imienia, która tworzy **nowego** bliźniaka u osoby
+  bez ksywki, też jej wymaga i zapisuje ją w tej samej transakcji; bliźniak sprzed poprawki nie blokuje;
+- dodanie: imię i nazwisko obcięte, puste nazwisko = `NULL`, bez `legacy_id`. Poprawka: pole zostawione jak zapisane zostaje **co do
+  znaku** (spacje z importu też), wpisane jest obcinane; bez zmiany nic się nie zapisuje; `created_at`, `legacy_id`, urodziny i łącza nigdy;
+- ksywki: dopisanie na koniec, pusta i powtórzona w tej osobie (bez wielkości liter i ogonków) odrzucone; poprawka w miejscu; usunięcie
+  przenumerowuje dalsze **wiersz po wierszu, rosnąco**, „Cofnij” — malejąco (klucz `nicknames` to osoba + miejsce, ksywka nie ma `id`);
+  „Ustaw jako pierwszą” odkłada przesuwaną na miejsce −1, przesuwa poprzedzające w dół malejąco i stawia ją na 0. Pierwsza ksywka jest
+  etykietą na kafelkach „Nowego spotkania” (`shortName`);
+- urodziny: miesiąc i dzień, luty 29 (31 kwietnia, 30 lutego odrzucone); usunięcie daty i „Cofnij” (data ustawiona w międzyczasie zostaje);
+- **usunięcie osoby (D1 = b): tylko osoby, której nigdzie nie ma** — bez wierszy w `meeting_persons`, `group_members`, `pairs`,
+  `topic_persons`, `person_media`; inaczej odmowa bez zapisu. Zabiera osobę z ksywkami, „Cofnij” wstawia je z tym samym `id`;
+- **odcisk po każdym „Cofnij” = odcisk przed usunięciem** (sprawdzone na prawdziwej kopii: 57 z 57 ksywek, 47 z 47 dat, 3 z 3 osób bez
+  powiązań); odcisk w `import.json` liczy wszystkie tabele, więc każda zmiana osoby zatrzymuje następne wczytanie kopii (D4 = a), a osoba
+  dodana tutaj — jako wpis spoza kopii.
+
 ## Schema changes
 
 - **Zmiana schematu = migracja, nigdy „usuń i stwórz od nowa”.** Każda wersja ma krok migracji testowany z poprzedniej i zapis schematu

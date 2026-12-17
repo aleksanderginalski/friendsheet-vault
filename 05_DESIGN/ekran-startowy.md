@@ -1,6 +1,6 @@
 ---
 screen: "Ekran startowy"
-tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)"]
+tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 — stąd autor zaczyna dodawanie spotkania"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html (sekcja „Ekran startowy”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ · ISSUE-011 (O4: B2 / B1): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
 updated: 2026-12-17
@@ -18,8 +18,9 @@ Pierwszy ekran aplikacji: stąd autor dodaje spotkanie, widzi ostatnie spotkania
 miejscu (liczba spotkań) i ma kopię (uwaga, gdy nie ma).
 
 ## Navigation
-- Start aplikacji → ten ekran. Powrót z „Nowego spotkania” (zapis albo odrzucenie), ze „Stanu danych”, z „Odtwórz z kopii” i ze szczegółów
-  spotkania → ten ekran, czytany od nowa (liczba i lista z jednego odczytu).
+- Start aplikacji → ten ekran. Powrót z „Nowego spotkania” (zapis albo odrzucenie), ze „Stanu danych”, z „Odtwórz z kopii”, ze szczegółów
+  spotkania i z [[lista-osob]] → ten ekran, czytany od nowa (liczba i lista z jednego odczytu).
+- **„Osoby” (S1)** → [[lista-osob]] — jedno dotknięcie (O2 = E-b, [[ISSUE-012-persons]]).
 - Menu ⋮ bez zmian: „Stan danych”, „Odtwórz z kopii”.
 - Wiersz listy → [[spotkanie]]; systemowe „wstecz” najpierw czyści szukanie — [[lista-spotkan]] → *Navigation*.
 
@@ -29,11 +30,11 @@ w dolnym pasku ekranu.
 
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|
-| S1 | Górny pasek z menu ⋮ („Stan danych”, „Odtwórz z kopii”), bez tytułu | pasek · menu | bez zmian | — | — | D1 [[stan-danych]] · D17 |
+| S1 | Górny pasek, bez tytułu: z prawej przycisk tekstowy **„Osoby”** z ikoną `group_rounded` (akcent), obok menu ⋮ („Stan danych”, „Odtwórz z kopii”) | pasek · przycisk · menu | „Osoby” → [[lista-osob]]; menu bez zmian | — | — | D1 [[stan-danych]] · D17 · „Osoby”: O2 = E-b (stop #1 [[ISSUE-012-persons]], 2026-12-17) — osoby to codzienny dziennik, nie sprawa techniczna z menu ⋮; przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu |
 | S2 | „Friendsheet” — tytuł ekranu (waga 800); odjeżdża | nagłówek | — | — | — | jak dziś |
 | S3 | **Liczba spotkań:** „1029 spotkań w dzienniku” (polska odmiana: 1 spotkanie, 2–4 spotkania, 5+ spotkań; twarda spacja między tysiącami od pięciu cyfr — S-c). Pusta baza: „Jeszcze nie ma spotkań.” Tekst pomocniczy; odjeżdża | tekst | — | z bazy | — | warunek 5 [[ISSUE-009-quick-add]] (po zapisie o jeden więcej) |
 | S4 | **Uwaga o kopii** (D16 = tak): ten sam kontener i te same zdania co #8 [[stan-danych]] (nieudana próba; brak kopii; kopia starsza niż 7 dni), pod nim przycisk tekstowy „Stan danych”; odjeżdża | uwaga · przycisk | „Stan danych” → [[stan-danych]] | widoczna, gdy jest zdanie | — | D16 [[stan-danych]] → *Open* niżej |
-| S5 | **Przypomnienie do przejścia:** ikona informacji i „Do przejścia wpisuj i poprawiaj spotkania w starej aplikacji. Zmiana zrobiona tutaj zatrzyma następne wczytanie kopii.” Tekst pomocniczy; odjeżdża. Widoczne, dopóki istnieje „Wczytaj kopię” (D9 [[stan-danych]] — do ISSUE-023) | tekst | — | widoczne | — | D4 = (a) [[ISSUE-010-meeting-list]] (odmowa importu także po poprawce i usunięciu) · CURRENT_STATE → *Until the switch* |
+| S5 | **Przypomnienie do przejścia:** ikona informacji i „Do przejścia wpisuj i poprawiaj wszystko w starej aplikacji. Zmiana zrobiona tutaj zatrzyma następne wczytanie kopii.” Tekst pomocniczy; odjeżdża. To samo zdanie, ta sama stała i ten sam widżet stoją na [[osoba]] #R2a. Widoczne, dopóki istnieje „Wczytaj kopię” (D9 [[stan-danych]] — do ISSUE-023; w kodzie zawsze, bo „Wczytaj kopię” jest do tego czasu zawsze) | tekst | — | widoczne | — | D4 = (a) [[ISSUE-010-meeting-list]] (odmowa importu także po poprawce i usunięciu) · **„wszystko”: O6 = D5 [[ISSUE-012-persons]]** (stop #1 2026-12-17; było „…poprawiaj spotkania…”, a od ISSUE-011 i ISSUE-012 wczytanie zatrzymuje też zmiana notatki i osoby; wyliczenie rosłoby z każdym ekranem) · CURRENT_STATE → *Until the switch* · przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu |
 | S5a | *wariant B1 — odrzucony na stopie #1 [[ISSUE-011-notes]] (O4 = B2), zostaje jako zapis:* **„Bez notatki · 3”** — nagłówek sekcji (akcent, waga 800) i pod nim „Spotkania z ostatnich 7 dni.” (tekst pomocniczy); do **3** wierszy 56 dp od najnowszego dnia: kółko pierwszej osoby, nazwa (waga 700), „wczoraj · Testyna W., Przykładek, Zmyślek” (tekst pomocniczy), z prawej „Dopisz” (przycisk tekstowy z `edit_note_rounded`). Cały wiersz to jeden cel. Okno czasu i spotkania jak w [[lista-spotkan]] #6a (7 dni licząc dziś, bez zaplanowanych). Odjeżdża z nagłówkiem startu; **nie ma jej, gdy takich spotkań nie ma** | nagłówek · lista | wiersz → arkusz „Dopisz notatkę” nad startem (W1) albo [[spotkanie]] z aktywnym polem (W2) | — | — | warunek 1 [[ISSUE-011-notes]] · stara: Buddy „Zapisz wspomnienia” — do 3 spotkań bez notatki · L-g |
 | L | **Lista spotkań** — [[lista-spotkan]] #1–#7 i #9: pole szukania przypięte pod S1 (przy dotknięciu jedzie na górę, nagłówek startu odjeżdża), filtr osoby, podpowiedzi, liczba wyników, przypięty miesiąc, wiersze od najnowszego, suwak z rokiem, pasek komunikatu. Pusta baza: zamiast pola i listy „Pierwsze spotkanie dodasz przyciskiem na dole.” | lista | [[lista-spotkan]] | — | — | O1 = E2 (stop #1 [[ISSUE-010-meeting-list]]) |
 | S6 | **„Nowe spotkanie”** — wypełniony przycisk z wargą na całą szerokość, **w dolnym pasku ekranu** pod listą (strefa kciuka), z ikoną dodawania. **Schowany, gdy pole szukania ma fokus**; pasek komunikatu ([[lista-spotkan]] #9) stoi nad nim, nie na nim | przycisk | → [[nowe-spotkanie]] | — | — | warunek 1 [[ISSUE-009-quick-add]] (H2: wejście = 1 dotknięcie) · decyzja S-d |
@@ -54,7 +55,7 @@ w dolnym pasku ekranu.
 Stan zbudowany (E2, przegląd `ui` 2026-12-16); wnętrze listy — [[lista-spotkan]] → *Sketch*.
 ```
 ┌──────────────────────────────────┐
-│                               ⋮  │  S1 — stoi
+│                      👥 Osoby  ⋮  │  S1 — stoi
 │ Friendsheet                      │  S2 ┐
 │ 1029 spotkań w dzienniku         │  S3 │
 │ ┌──────────────────────────────┐ │     │
@@ -63,7 +64,7 @@ Stan zbudowany (E2, przegląd `ui` 2026-12-16); wnętrze listy — [[lista-spotk
 │ └──────────────────────────────┘ │     │ (S4 tylko przy problemie z kopią)
 │ Stan danych                      │     │
 │ ⓘ Do przejścia wpisuj i poprawiaj│  S5 ┘
-│   spotkania w starej aplikacji. …│
+│   wszystko w starej aplikacji. … │
 │ ┌──────────────────────────────┐ │
 │ │ 🔍 Szukaj: nazwa albo osoba  │ │  L — pole przypięte pod S1
 │ └──────────────────────────────┘ │
@@ -103,6 +104,11 @@ przycisk tekstowy („Stan danych” pod uwagą), menu ⋮ jako wyjątek od pła
 | 1 pod ręką | L ([[lista-spotkan]] #6a, O4 = B2) | spotkania bez notatki z 7 dni widać po otwarciu aplikacji, bez szukania; 2 · 1 do zapisanej notatki |
 | 6 ponowny import | S5 bez zmian | zdanie „Zmiana zrobiona tutaj zatrzyma następne wczytanie kopii” obejmuje też notatki — bez nowego tekstu |
 
+| Warunek [[ISSUE-012-persons]] | Element | Jak widać spełnienie |
+|---|---|---|
+| 1 lista osób — wejście z istniejących ekranów | S1 „Osoby” | jedno dotknięcie ze startu do [[lista-osob]] (O2 = E-b) |
+| 9 ponowny import | S5 (i [[osoba]] #R2a) | „Do przejścia wpisuj i poprawiaj wszystko…” — obejmuje też zmianę osoby |
+
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
 |---|---|---|---|
@@ -128,6 +134,14 @@ przycisk tekstowy („Stan danych” pod uwagą), menu ⋮ jako wyjątek od pła
 zatrzyma następne wczytanie kopii.”).
 
 ## Open
+**[[ISSUE-012-persons]] — stop #1 2026-12-17 („Róbmy jak rekomendujesz”): O2 = E-b, O6 = „wszystko”** — S1, S5, *Navigation*,
+*Sketch* i *Criteria → element* przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu. Były dwie zmiany tego ekranu, warianty
+w [[lista-osob]] → *Open* i [[osoba]] → *Open*:
+- **O2 — wejście do listy osób:** E-b (rekomendacja) — przycisk tekstowy „Osoby” z ikoną `group_rounded` w S1, z lewej od ⋮ · E-a — pozycja
+  „Osoby” w menu ⋮.
+- **O6 — zdanie S5:** rekomendacja „Do przejścia wpisuj i poprawiaj wszystko w starej aplikacji. Zmiana zrobiona tutaj zatrzyma następne
+  wczytanie kopii.” (to samo zdanie stanie na [[osoba]] R2a). Po decyzji S1 i S5 w *Elements in order* dostają nową treść.
+
 **Stop #1 [[ISSUE-011-notes]], 2026-12-17 („Róbmy jak rekomendujesz”): O4 = B2.** Zbudowane i sprawdzone na stopie #2 („ok”). Rozważane:
 - **O4 — gdzie na starcie są spotkania bez notatki.** **B2 (rekomendacja): „Dopisz” w wierszu
   listy** ([[lista-spotkan]] #6a) — ostatnie spotkania i tak są na górze listy, więc nic nie dochodzi do ekranu, każde spotkanie jest

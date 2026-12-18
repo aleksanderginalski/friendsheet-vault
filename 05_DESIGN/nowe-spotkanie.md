@@ -1,8 +1,8 @@
 ---
 screen: "Nowe spotkanie"
-tasks: ["[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (tryb poprawiania)", "[[ISSUE-012-persons]] (arkusz #15 wspólny z listą osób: ✕)", "[[ISSUE-014-activities]] (ikony aktywności i grup)"]
-journey-step: "PROJECT_BRIEF §3a, krok 1 (wieczorem dodaje spotkanie: kto, co, nazwa) i krok 2 (kilka słów od razu)"
-mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik)"
+tasks: ["[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (tryb poprawiania)", "[[ISSUE-012-persons]] (arkusz #15 wspólny z listą osób: ✕)", "[[ISSUE-014-activities]] (ikony aktywności i grup)", "[[ISSUE-015-topics]] (pytanie o tematy po zapisie — #13a)"]
+journey-step: "PROJECT_BRIEF §3a, krok 1 (wieczorem dodaje spotkanie: kto, co, nazwa), krok 2 (kilka słów od razu) i od ISSUE-015 krok 3 (aplikacja pyta, co z otwartych tematów omówiono)"
+mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik) · ISSUE-015: file:///C:/Programowanie/Friendsheet/_prototypy/tematy/makieta-tematy.html (sekcja 3), 2026-12-18"
 updated: 2026-12-18
 ---
 
@@ -19,7 +19,10 @@ i aktywności **wpisuje z palca** (D-014), więc pole wpisywania jest główną 
 ## Navigation
 - **Wejście:** przycisk „Nowe spotkanie” na ekranie startowym ([[ekran-startowy]] #S6). Ekran otwiera się z „Dziś” zaznaczonym, bez fokusu
   i bez klawiatury: pierwsze dotknięcie wybiera, od czego autor zaczyna.
-- **Zapis:** „Zapisz spotkanie” → panel „Zapisane!” (#13) → „Dalej” albo sam po 4 s → ekran startowy z nową liczbą spotkań.
+- **Zapis:** „Zapisz spotkanie” → panel „Zapisane!” (#13) → „Dalej” albo sam po 4 s → ekran startowy z nową liczbą spotkań. **Od
+  [[ISSUE-015-topics]] (O2 = Q-a, rekomendacja):** gdy osoby spotkania mają otwarte tematy, a dzień spotkania to dziś albo przeszłość —
+  panel rośnie w pytanie #13a i **nie znika sam**; „Odhacz omówione” albo „Dalej” (także systemowe „wstecz”) → ekran startowy.
+  **Spotkanie jest zapisane przed pytaniem** — zamknięcie, „wstecz” i zabicie aplikacji niczego w nim nie zmieniają, a tematy zostają otwarte.
 - **Wyjście bez zapisu** (✕ albo systemowe „wstecz”, także gest przewidywanego powrotu): nic nie wpisane → ekran zamyka się od razu. Coś
   wpisane (osoba, aktywność, nazwa, notatka, inny dzień albo inna waga) → okno „Odrzucić spotkanie?” (#14). Stara aplikacja nie pytała
   (*Decisions*, N1).
@@ -48,7 +51,8 @@ i aktywności **wpisuje z palca** (D-014), więc pole wpisywania jest główną 
 | 12 | **Więcej: waga 3** — zwinięty wiersz z ⌄. Rozwinięty: „Waga” z przyciskami − i + po ciągu 1, 2, 3, 5, 8, 13, 21 (na końcach wygaszone) i zdaniem „Jak ważne było spotkanie.” | wiersz rozwijany · licznik | dotknięcie | zwinięty, waga 3 | ciąg wag | warunek 4 · stara: domyślnie 3, −/+ · zdjęcie → ISSUE-017 (bez zapowiedzi na ekranie) |
 | 12a | **Brakuje:** zdanie nad przyciskiem w kolorze tekstu pomocniczego: „Brakuje: kto, co, nazwa” (tylko brakujące). Znika, gdy wszystko jest | tekst | — | „Brakuje: kto, co, nazwa” | — | stara: brak osób, aktywności i nazwy blokuje zapis, wszystkie błędy naraz |
 | 12b | **„Zapisz spotkanie”** — przycisk z wargą na całą szerokość, przyklejony do dołu (nad klawiaturą, gdy jest). **Razem z #12a chowa się, gdy aktywne jest pole #5 albo #8** — podpowiedzi dostają ok. 75 dp, czyli wiersz więcej nad klawiaturą; wraca przy nazwie i notatce, więc zapis po notatce nie kosztuje dotknięcia. Wyłączony (szary, bez wargi), dopóki czegoś brakuje; czytnik: „Zapisz spotkanie, wyłączony. Brakuje: nazwa” | przycisk | zapis → #13 | wyłączony | jak #12a | [[kierunki]] → *D* (nieaktywne „Zapisz”) · H2: zawsze widoczny |
-| 13 | **Panel „Zapisane!”** od dołu: ✓, „Zapisane!”, „3 osoby · 2 aktywności · dziś” (z nową osobą: „· 1 nowa osoba”), przycisk „Dalej”. Znika sam po 4 s; czytnik ogłasza „Zapisane. 3 osoby, 2 aktywności” | panel | „Dalej” albo 4 s → ekran startowy | — | — | warunek 5 · [[style]] → panel „Zapisane!” (jedyny wykrzyknik) |
+| 13 | **Panel „Zapisane!”** od dołu: ✓, „Zapisane!”, „3 osoby · 2 aktywności · dziś” (z nową osobą: „· 1 nowa osoba”), przycisk „Dalej”. Znika sam po 4 s; czytnik ogłasza „Zapisane. 3 osoby, 2 aktywności” | panel | „Dalej” albo 4 s → ekran startowy | — | — | warunek 5 · [[style]] → panel „Zapisane!” (jedyny wykrzyknik) · **od ISSUE-015 bez zmian, gdy osoby nie mają otwartych tematów albo dzień jest w przyszłości** — inaczej #13a |
+| 13a | **Pytanie o tematy** ([[ISSUE-015-topics]], O2 = **Q-a, rekomendacja**) — arkusz od dołu nad przyciemnionym ekranem, do ok. 85 % wysokości. **Na górze pas panelu „Zapisane!”** (te same role i treść co #13: ✓, „Zapisane!”, podsumowanie) z przyciskiem tekstowym **„Dalej”** w kolorze tekstu panelu. Pod nim na tle: **„Omówiliście któryś temat?”** (800) i tekstem pomocniczym „Odhaczone znikną z otwartych tematów.” Dalej **otwarte tematy osób z tego spotkania**, w kolejności osób ze spotkania, u każdej od najnowszego: nagłówek osoby (kółko 28 dp i etykieta z *Search rules* 7, waga 700), pod nim kafelki wyboru na całą szerokość — tekst tematu (700, łamie się bez ucinania) i dopisek „kiedy” („w lutym 2027”); wybrany w roli *wybrane* z ✓. **Para, której oboje byli na spotkaniu:** wspólne tematy (O1 = a: kopie o tym samym tekście) **raz**, pod nagłówkiem „Testyna i Przykładek” z dwoma kółkami, przed tematami każdej z osób osobno. Lista przewija się w środku. **Na dole, przyklejone:** zdanie tekstem pomocniczym „Odhaczysz 2 tematy” (tylko przy wyborze) i **„Odhacz omówione”** — przycisk z wargą, wyłączony bez wyboru. Czytnik przy pojawieniu: „Zapisane. 3 osoby, 2 aktywności. Omówiliście któryś temat? 4 otwarte tematy.”; kafelek: „Jak poszła przeprowadzka na Zmyśloną?, Testyna Wymyślińska i Przykładek Wymyślny, w styczniu 2027, niezaznaczone” | arkusz · kafelki · przyciski | dotknięcie kafelka = zaznacz / odznacz. „Odhacz omówione” → zaznaczone (u pary — oboje) omówione jedną transakcją → ekran startowy z paskiem „Odhaczono 2 tematy.” + „Cofnij” ([[lista-spotkan]] #9; 4 s, przy czytniku nie znika sam) → „Tematy wróciły do otwartych.” „Dalej” albo „wstecz” → ekran startowy, nic nie odhaczone, bez pytania. **Nie znika sam** (czeka na odpowiedź — SC 2.2.1). **Według zbudowanego ekranu (przegląd `ui` 2026-12-18):** bez przeciągnięcia w dół — arkusz nie ma uchwytu (na górze stoi pas „Zapisane!”), a przeciągnięcie spierałoby się z przewijaniem kafelków; wyjście daje „Dalej” w pasie i „wstecz”. Dotknięcie przyciemnienia nic nie robi. **Nieudany odczyt tematów** po zapisie → bez pytania, panel #13 jak dotąd — odstępstwo `dev` 4, przyjęte w przeglądzie `ui` 2026-12-18: spotkanie jest już zapisane, tematy zostają otwarte, a błąd odczytu nie może zatrzymać wyjścia z ekranu | nic nie zaznaczone | — | [[ISSUE-015-topics]] warunek 5 · [[PROJECT_BRIEF]] §3a krok 3 · stara: brak (tematy odhaczało się na osobie albo w Friends-Queście) · decyzje N13, N14 |
 | 14 | **Okno „Odrzucić spotkanie?”** — „To, co wpisane, nie zostanie zapisane.” Przyciski tekstowe: „Wpisuj dalej” · „Odrzuć” | okno | „Odrzuć” → ekran startowy, nic nie zapisane | — | — | decyzja projektowa N1 |
 | 15 | **Arkusz „Nowa osoba”** od dołu; w jednym rzędzie tytuł „Nowa osoba” i ✕ „Zamknij” (`close_rounded`, 48 dp; zamyka bez okna, jak przeciągnięcie i „wstecz”) — dopisane w przeglądzie `ui` 2026-12-17 ([[ISSUE-012-persons]]): arkusz jest wspólny z [[lista-osob]] #LO9, a każdy inny arkusz aplikacji ma ✕ w wierszu tytułu ([[spotkanie]] #P10, [[osoba]] #R10–#R12); bez niego zamykało tylko przeciągnięcie i systemowe „wstecz”. „Imię” (wypełnione pierwszym słowem z pola), „Nazwisko · można zostawić puste” (reszta), oba z wielką pierwszą literą, przycisk „Dodaj”. Gdy imię i nazwisko powtarzają kogoś (bez wielkości liter i polskich znaków): zdanie zwykłym tekstem (waga 700, bez kontenera w roli *wybrane*) z tym samym dopiskiem co w #6b: „Taka osoba już jest: Testyna Wymyślińska (ostatnio 2026-11-03).”, przycisk tekstowy „Wybierz ją” i pole „Ksywka — żeby ich odróżnić”; „Dodaj” wyłączone do wpisania ksywki | arkusz | „Dodaj” → kafelek osoby w #4, arkusz znika, pole #5 aktywne; „Wybierz ją” → dodaje istniejącą | — | imię niepuste po obcięciu spacji; duplikat wymaga ksywki | stara: okno, imię wymagane, podział po spacji, duplikat tylko z ksywką · „Wybierz ją”: decyzja projektowa N4 |
 
@@ -114,9 +118,9 @@ szczegółów (po przewinięciu), potem jak tutaj.
 | pole aktywne, puste | Skróty (#6a albo #9) |
 | grupa rozwinięta | Rząd ludzi grupy z „Wszyscy (N)” (#6c) |
 | typowy, gotowy | 3 osoby, 2 aktywności, nazwa, notatka; pasek postępu pełny, bez „Brakuje”, zielony „Zapisz spotkanie” |
-| po zapisie | Panel „Zapisane!” (#13) na dole ekranu |
+| po zapisie | Panel „Zapisane!” (#13) na dole ekranu. **Od ISSUE-015, gdy osoby mają otwarte tematy:** arkusz #13a z pasem „Zapisane!” na górze; **80 osób z 40 tematami** — lista przewija się w środku, „Odhacz omówione” zostaje widoczny; **tekst 200 %** — pas rośnie z podsumowaniem (przy 360 dp do czterech linii: „Zapisane!” i podsumowanie w trzech), „Dalej” zostaje w pasie z prawej, tytuł pytania przewija się razem z kafelkami, a na kafelki zostaje ok. półtora kafelka — przewijają się w środku, „Odhacz omówione” widoczne (przegląd `ui` 2026-12-18, według zbudowanego ekranu; było „w dwóch liniach”); **spotkanie w przyszłości** albo nikt z tematami — #13 jak dotąd |
 | skrajny | **80 osób:** kafelki łamią się w wiele linii, ekran się przewija, panel „80 osób” · **długie imię i nazwisko:** wiersz podpowiedzi w dwóch liniach, kafelek ucięty wielokropkiem na szerokości ekranu · **bez nazwiska:** samo imię · **to samo imię i nazwisko u dwóch osób:** dopisek „ksywka: …”, bez ksywki „ostatnio RRRR-MM-DD” albo „jeszcze bez spotkań” (#6b, #15; przegląd `ui` 2026-12-16) · **pusta baza:** pod polami tylko „Dodaj „…” jako nową osobę / aktywność”, bez skrótów · **nazwa 50 znaków:** dwie linie, licznik „50/50” · **tekst 200 %:** kafelki i wiersze rosną w pionie, nic nie jest ucięte poza imieniem w kafelku |
-| błąd | Pusta nazwa po wyjściu z pola: ramka i etykieta w kolorze błędu, „Wpisz nazwę spotkania.” pod polem — **pole i komunikat przewijają się nad klawiaturę** (przegląd [[ISSUE-008-style]]). Nieudany zapis (błąd bazy): panel uwagi nad przyciskiem „Nie zapisano spotkania. Spróbuj jeszcze raz.” — wpis zostaje na ekranie |
+| błąd | Pusta nazwa po wyjściu z pola: ramka i etykieta w kolorze błędu, „Wpisz nazwę spotkania.” pod polem — **pole i komunikat przewijają się nad klawiaturę** (przegląd [[ISSUE-008-style]]). Nieudany zapis (błąd bazy): panel uwagi nad przyciskiem „Nie zapisano spotkania. Spróbuj jeszcze raz.” — wpis zostaje na ekranie. **Od [[ISSUE-015-topics]]:** nieudany odczyt tematów po zapisie — bez pytania, panel #13 (odstępstwo `dev` 4, przyjęte w przeglądzie `ui` 2026-12-18); nieudane „Odhacz omówione” — arkusz #13a zostaje z zaznaczeniem, pod przyciskiem w kolorze błędu „Nie zapisano. Spróbuj jeszcze raz.” (czytnik ogłasza) |
 | tryb ciemny | Te same role w wartościach ciemnych z `theme.dart`; kółka osób i aktywności w tych samych kolorach co w jasnym (biały inicjał ≥ 4,64:1) |
 | tryb pokazywania | n/a — ekran do wpisywania; tryb pokazywania (ISSUE-020) go nie otwiera |
 
@@ -162,6 +166,12 @@ i wiersz pary = 1 · 1 za dwie osoby; z „Ostatnio widzianych” osoba = 1 · 0
 grupa 2 · 0; G1 — 1 + 9 usunięć = 10 · 0, cała grupa 1 · 0. **Nowa osoba spoza bazy:** +2 · 0 („Dodaj…” i „Dodaj” w arkuszu; imię jest
 już wpisane). Czas — tylko autor, na stopie #2 (opcjonalnie stoperem w starej).
 
+**Po zapisie — pytanie o tematy (#13a, [[ISSUE-015-topics]]):** spotkanie bez osób z otwartymi tematami — **+0** (panel znika sam, jak
+dotąd). Z tematami, nic nie omówione — **+1** („Dalej”; dziś panel znika sam). Omówione 2 tematy — **+3** (dwa kafelki · „Odhacz omówione”).
+Stara aplikacja nie pytała: odhaczenie 2 tematów u dwóch osób to w niej wyjście do listy osób, osoba, rozwinięcie sekcji, ✓ — razem ok.
+8–10 dotknięć i pamięć, u kogo co było. Ile spotkań dostanie pytanie, zależy od liczby osób z otwartymi tematami — policzy skrypt bramki
+(sama liczba).
+
 ## Style rules applied
 - **Role z [[style]]:** tło, powierzchnia (wypełnienie pól), tekst, tekst pomocniczy (dopiski, „Brakuje”, licznik), akcent (pasek postępu,
   ramka pola z fokusem, ikony −/+ i „dodaj”), obrys (ramka pola), błąd (pusta nazwa), uwaga (nieudany zapis), nieaktywne („Zapisz”, −/+ na
@@ -203,6 +213,23 @@ repo):
 | biały inicjał / kółko (8 kolorów) | #4, #6, #7, #9 | 4,64 – 6,05 | to samo | 4,5 | ✅ |
 | kółko / tło ekranu | dekoracja (imię obok) | 4,64 – 6,05 | 2,87 – 3,75 | — | bez progu |
 
+**Pomiar 2026-12-18 — #13a** (przegląd `ui` przed stopem #2 [[ISSUE-015-topics]]; wartości z `theme.dart`, ten sam wzór, nakładka zmieszana
+z kolorem pod nią). Arkusz leży na tle; pas „Zapisane!” to rola panelu #13. „Dalej” w pasie jest przyciskiem tekstowym w kolorze tekstu panelu:
+
+| Para | Gdzie | Jasny | Ciemny | Próg | Wynik |
+|---|---|---|---|---|---|
+| tekst panelu / panel „Zapisane!” | pas: „Zapisane!”, podsumowanie (700), ✓ 36 dp (element), „Dalej” | 5,71 | 8,40 | 4,5 | ✅ |
+| tekst panelu / panel + nakładka 6 % · 4 % (jak każdy przycisk tekstowy, [[style]]) | „Dalej” wciśnięty albo z fokusem · pod kursorem | 5,28 · 5,43 | 7,30 · 7,62 | 4,5 | ✅ (z rozbłyskiem 4,86 · 6,32) |
+| (zbudowane — do poprawki) tekst panelu / panel + nakładka 10 % · 8 % (domyślne `TextButton.styleFrom`) | „Dalej” wciśnięty albo z fokusem · pod kursorem | 4,96 · 5,12 | 6,50 · 6,98 | 4,5 | ✅ bez rozbłysku; z rozbłyskiem 4,32 · 5,15 — ❌ w jasnym przy metodzie paska ([[style]] v1.8) |
+| tekst / tło | „Omówiliście któryś temat?”, nagłówek osoby (700), napis niewybranego kafelka (700) | 11,84 | 15,42 | 4,5 | ✅ |
+| tekst pomocniczy / tło | „Odhaczone znikną z otwartych tematów.”, druga linia niewybranego kafelka („w lutym 2027”, 13 sp, 600), „Odhaczysz 2 tematy” | 5,63 | 8,50 | 4,5 | ✅ |
+| na wybranym / wybrane | napis i druga linia zaznaczonego kafelka | 7,69 | 11,37 | 4,5 | ✅ |
+| ✓ (obrys wybranego) / wybrane · obrys wybranego / tło | stan zaznaczonego kafelka (element) | 3,07 · 3,57 | 5,75 · 7,30 | 3 | ✅ |
+| panel „Zapisane!” / tło arkusza | granica pasa | 1,16 | 1,39 | — | dekoracja (pas niosą ✓ i słowa) |
+
+Kafelek #13a nie ma nakładki (wciska się o wargę), więc jego pary nie zmieniają się pod palcem. Cele: kafelki 48 dp, „Dalej” 48 × 48 dp,
+„Odhacz omówione” — przycisk z wargą.
+
 ## Criteria → element
 | Warunek | Element | Jak widać spełnienie |
 |---|---|---|
@@ -211,6 +238,7 @@ repo):
 | 3 jednym dotknięciem | #6a, #6b (wiersz pary), #6c | osoba, para, grupa (G1 albo G3 — *Open*) |
 | 4 zapis według reguł | #3, #10, #11, #12, #12a, #12b, *Navigation* | nazwa obcięta i ≤ 50, waga z ciągu, kolejność wyboru, notatka opcjonalna, jedna transakcja razem z nową osobą i aktywnością |
 | 5 po zapisie | #13, [[ekran-startowy]] #S3 | „Zapisane!”, liczba spotkań na starcie o jeden większa |
+| [[ISSUE-015-topics]] 5 pytanie po spotkaniu | #13a | po zapisie spotkania z osobami z otwartymi tematami pada pytanie; odhaczone znikają z otwartych z „Cofnij”; „Dalej” nic nie zmienia |
 | 6 wygląd i dostępność | *Style rules applied*, *States* (błąd, ciemny) | kafelek z wargą, ramka fokusu, komunikat nad klawiaturą, pomiar |
 | 7 ponowny import | — (bez elementu na tym ekranie) | [[ekran-startowy]] #S5 przy wariancie „odmowa” |
 | 8 uwaga o kopii na starcie | — | [[ekran-startowy]] #S4 |
@@ -231,8 +259,18 @@ repo):
 | N11 | Nowa aktywność z wielką pierwszą literą (#9) | Odstępstwo `dev`, przyjęte w przeglądzie `ui` 2026-12-16: pole szukania nie robi wielkich liter (#8), a nazwa wpisana z palca trafia na stałe do drzewa aktywności — tak samo imię i nazwisko w #15. Stara zapisywała tak, jak wpisano | nazwa, która musi zaczynać się małą literą |
 | N12 | Grupa na kółku z białą ikoną grupy (#6a, #6b) | Odstępstwo `dev`, przyjęte w przeglądzie `ui` 2026-12-16: inicjał nazwy grupy wyglądałby jak osoba; biała ikona na kółku to wzór z [[style]] → *Icons*. **Od [[ISSUE-014-activities]]:** grupa z kluczem ikony z importu (albo wybranym w [[grupa]] #G8a) pokazuje jego ikonę z mapy [[aktywnosci]] → *Icons*; bez klucza — `groups_rounded` | — |
 
+| N13 | Pytanie o tematy (#13a) wyrasta z panelu „Zapisane!”, a nie przychodzi jako osobny ekran ([[ISSUE-015-topics]]) | Krok 3 briefu: aplikacja pyta w chwili, gdy rozmowa jest świeża. Pas „Zapisane!” zostaje — radość z wpisu i potwierdzenie, że spotkanie już jest; „Dalej” stoi tam, gdzie był. Bez tematów nic się nie zmienia (+0 dotknięć) | autor przy co drugim spotkaniu tylko klika „Dalej” — wtedy Q-b (tematy na szczegółach spotkania) |
+| N14 | Bez pytania przy spotkaniu w przyszłości i po poprawce spotkania (E10) | Zaplanowane spotkanie jeszcze się nie odbyło; poprawka to nie nowa rozmowa (P-c). Tematy na przyszłe spotkanie (przygotowanie) — *Out of Scope* [[ISSUE-015-topics]] | autor chce przed spotkaniem zobaczyć tematy jego osób — osobne zadanie |
+
 ## Open
-Brak. **Stop #1 [[ISSUE-009-quick-add]], 2026-12-16 („tak, plan z rekomendacjami”): O1 = W2, O2 = G3.** Rozważane warianty:
+**Rozstrzygnięte na stopie #1 [[ISSUE-015-topics]] (2026-12-18) — było `⚠️ OPEN`: O2 = Q-a.** Na stopie #2 autor przyjął je także przy
+liczbie z prawdziwego dziennika (pytanie padłoby po 195 z 205 spotkań z ostatniego roku). Zapis wariantów (makieta
+`_prototypy/tematy/makieta-tematy.html`, sekcja 3):
+**Q-a (rekomendacja):** #13a — po zapisie panel „Zapisane!” rośnie w pytanie, gdy osoby mają otwarte tematy. **Q-b:** bez pytania;
+szczegóły spotkania ([[spotkanie]]) dostają sekcję „Tematy tych osób” z „Omówione” przy każdym — zapis nic nie kosztuje, ale aplikacja nie
+pyta (krok 3 briefu). **Q-c:** oba. Pozostałe pytania ISSUE-015 (O3–O5) — [[osoba]] → *Open*.
+
+**Stop #1 [[ISSUE-009-quick-add]], 2026-12-16 („tak, plan z rekomendacjami”): O1 = W2, O2 = G3.** Rozważane warianty:
 - **O1 — gdzie stoją skróty (ostatnio widziani, pary i grupy).** **W2 (rekomendacja):** tylko pod aktywnym, pustym polem „Kto” —
   ekran jest krótszy, a autor i tak zaczyna od dotknięcia pola. **W1:** zawsze widoczne pod polem — skrót bez dotykania pola, ale ekran
   dłuższy o ok. 120 dp, a notatka i „Więcej” schodzą niżej. Obie na makiecie.

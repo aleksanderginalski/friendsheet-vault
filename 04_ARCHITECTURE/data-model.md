@@ -3,7 +3,7 @@ title: "Friendsheet — Data model"
 type: data-model
 status: active
 source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
-ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]"]
+ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]", "[[ADR-004-pair-topic-as-copies]]"]
 created: 2026-12-15
 updated: 2026-12-18
 ---
@@ -54,7 +54,7 @@ erDiagram
 | **Pair** | dwie osoby · od kiedy razem | **jeden rekord na parę** — w starej ten sam fakt był zapisany dwa razy ([[ADR-003-pair-as-one-record]]) |
 | **Activity** | nazwa · ikona (klucz ze starej aplikacji) · rodzic · czy do wyboru przy spotkaniu · utworzona | drzewo o dwóch poziomach; spotkanie może wskazać oba poziomy |
 | **FriendGroup** | nazwa · ikona · członkowie po kolei · utworzona | `friend_groups`, bo `groups` jest słowem kluczowym SQLite |
-| **Topic** | tekst · kiedy wrócić (`context_label`) · utworzony · zarchiwizowany kiedy | **jeden temat może dotyczyć kilku osób** (łącze `topic_persons`). Import v1 daje każdemu tematowi jedną osobę i niczego nie scala ([[ISSUE-003-data-model]] → *Technical Notes*) |
+| **Topic** | tekst · kiedy wrócić (`context_label`) · utworzony · zarchiwizowany kiedy | schemat pozwala na temat kilku osób (łącze `topic_persons`), ale **temat pary to dwie kopie, po jednej u każdej osoby** — jak w starej i jak po imporcie ([[ADR-004-pair-topic-as-copies]], ISSUE-015). Import v1 daje każdemu tematowi jedną osobę i niczego nie scala ([[ISSUE-003-data-model]] → *Technical Notes*) |
 | **Media** | ścieżka pliku względem folderu zdjęć | zdjęcie jako rekord, a spotkanie i osoba mają do niego **łącza z kolejnością**. To kształt, do którego Grobing doszedł po przebudowie (jego ADR-009). Kadr, tło i data zdjęcia dojdą migracją z ekranem (ISSUE-017, ISSUE-018) |
 
 Każdy rekord przeniesiony ze starej aplikacji ma `legacy_id` — identyfikator dokumentu Firestore ([[ADR-001-record-identity]]). Notatka
@@ -192,7 +192,7 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
 - każda operacja i każde „Cofnij” to jedna transakcja; `updated_at` spotkań się nie zmienia (stara też go nie ruszała);
 - **para:** połączenie dopisuje jeden wiersz `pairs` — mniejsze `id` jako `person_a_id`, `linked_at` = teraz; odmowa bez zapisu, gdy
   któraś z dwóch osób jest już w parze **w dowolnej kolumnie** (reguła wyżej), gdy to ta sama osoba albo osoby nie ma. Rozłączenie usuwa
-  tylko wiersz pary; **tematy pary zostają bez zmian** (scalanie i podział — ISSUE-015). „Cofnij” rozłączenia wstawia wiersz z tym samym
+  wiersz pary — **od ISSUE-015 razem z tematami pary** (*Tematy do rozmowy* niżej). „Cofnij” rozłączenia wstawia wiersz z tym samym
   `id` i `linked_at` (odmowa, gdy osoba weszła w międzyczasie w inną parę); „Cofnij” połączenia usuwa wiersz, tylko gdy to wciąż ten sam;
 - **grupa:** nazwa obcięta, niepusta, najwyżej 50 jednostek UTF-16 (jak nazwa spotkania), **różna od nazwy innej grupy** bez wielkości
   liter, ogonków i spacji na brzegach (D5 — dotyczy zakładania i poprawki; grupy z importu o jednej nazwie zostają, nietknięte pole nie
@@ -230,6 +230,32 @@ od 2026-12-18). Schemat bez zmian: ikona to klucz starej aplikacji w `icon`, a o
 - **odcisk po każdym „Cofnij” = odcisk przed zmianą** (sprawdzone na prawdziwej kopii: 112 ze 112 scaleń, 1 z 1 usunięcia; 43 klucze ikon,
   nieznanych mapie 0); każda zmiana aktywności i ikony grupy zatrzymuje następne wczytanie kopii (D4 = a), a aktywność dodana tutaj —
   jako wpis spoza kopii.
+
+**Tematy do rozmowy** ([[ISSUE-015-topics]], `lib/topics/`, `lib/persons/pair_writer.dart`; od 2026-12-18; [[ADR-004-pair-topic-as-copies]]).
+Schemat bez zmian:
+- każda operacja i każde „Cofnij” to jedna transakcja; `updated_at` spotkań się nie zmienia (stara też go nie ruszała);
+- **temat należy do jednej osoby** (`topic_persons` = jeden wiersz). **Kopia tematu u pary** to temat drugiej osoby o tym samym tekście —
+  obciętym, bez wielkości liter, polskie znaki bez zwijania (reguła starej) — w tym samym stanie (otwarty albo omówiony); przy kilku
+  najstarsza. W czasie bycia parą każda zmiana tematu dotyczy też kopii, w tej samej transakcji; bez pary albo bez kopii — tylko tematu;
+- **dopisanie:** tekst obcięty, niepusty, bez limitu długości; `created_at` = teraz, bez `legacy_id`; u osoby w parze także kopia drugiej
+  osobie z tym samym `created_at`. **„Kiedy wrócić”** w formacie starej („July 2026”: angielska nazwa miesiąca i rok, oba albo żaden);
+  na ekranach zawsze po polsku („w lipcu 2026”), etykieta spoza formatu — jak zapisana;
+- **poprawka:** pole nietknięte co do znaku nic nie zapisuje; kopia znaleziona po **dawnym** tekście dostaje to samo; `created_at`,
+  `legacy_id`, osoby i chwila omówienia nigdy;
+- **omówione** (z ekranu osoby i z pytania po spotkaniu — ta sama ścieżka): `archived_at` = teraz u tematu i kopii; „Cofnij” zeruje je, jeśli
+  od odhaczenia nikt ich nie zmienił; **powrót do otwartych** zeruje `archived_at` z kopią, „Cofnij” przywraca chwilę;
+- **usunięcie:** najpierw łącza, potem tematy (klucze obce bez kaskady), z kopią; „Cofnij” wstawia je z tymi samymi `id`, `legacy_id`,
+  datami i osobami;
+- **łączenie pary** z „Połącz tematy”: otwarte tematy, których tekstu druga osoba nie ma, kopiowane w obie strony (każdy tekst raz,
+  z „kiedy” oryginału, `created_at` = `linked_at`); „Osobno” — sam wiersz pary. „Cofnij” połączenia zabiera kopie, tylko póki nietknięte;
+- **rozłączenie pary** (reguła starej): tematy **z czasu pary** osoby, z której ekranu się rozłącza — otwarte, utworzone od `linked_at`
+  i niebędące kopią tematu drugiej osoby sprzed połączenia — idą według wyboru: tylko ta osoba · oboje · tylko druga · żadna; **kopie
+  z chwili łączenia** (otwarte tematy o tekście, który druga osoba miała przed połączeniem, a ta nie) znikają same po obu stronach;
+  omówione nietknięte. „Cofnij” przywraca parę razem z usuniętymi tematami;
+- **odcisk po każdym „Cofnij” = odcisk przed zmianą** (sprawdzone na prawdziwej kopii: 141 ze 141 tematów usuniętych, 123 ze 123
+  odhaczonych, 18 z 18 przywróconych do otwartych, 144 ze 144 rozłączeń z każdym podziałem, 18 z 18 ponownych połączeń z kopiowaniem,
+  195 ze 195 pytań po spotkaniu); każda zmiana tematu zatrzymuje następne wczytanie kopii (D4 = a), a temat i kopia dopisane tutaj — jako
+  wpisy spoza kopii.
 
 ## Schema changes
 

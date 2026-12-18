@@ -1,6 +1,6 @@
 ---
 screen: "Ekran startowy"
-tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)", "[[ISSUE-014-activities]] (menu ⋮ „Aktywności” — O6)"]
+tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)", "[[ISSUE-014-activities]] (menu ⋮ „Aktywności” — O6)", "[[ISSUE-015-topics]] (pasek po pytaniu o tematy)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 — stąd autor zaczyna dodawanie spotkania"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html (sekcja „Ekran startowy”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ · ISSUE-011 (O4: B2 / B1): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
 updated: 2026-12-18
@@ -52,6 +52,7 @@ w dolnym pasku ekranu.
 | tryb ciemny | Role z [[style]] w wartościach ciemnych |
 | tryb pokazywania (ISSUE-020) | nagłówek bez zmian, **bez S5a**; lista bez liczby notatek i bez „Dopisz” w wierszach — [[lista-spotkan]] → *States* |
 | bez notatki ([[ISSUE-011-notes]]) | **zbudowane B2:** „Dopisz” w wierszach listy ([[lista-spotkan]] #6a) · B1: sekcja S5a nad polem szukania, lista o tyle niżej (przy 3 wierszach ok. 200 dp — na telefonie 360 × 800 widać wtedy 1–2 wiersze listy zamiast 4). Po zapisie notatki pasek „Zapisano notatkę.” nad S6, spotkanie traci „Dopisz” |
+| po pytaniu o tematy ([[ISSUE-015-topics]]) | Po „Odhacz omówione” w [[nowe-spotkanie]] #13a: nowe spotkanie na górze listy i pasek „Odhaczono 2 tematy.” + „Cofnij” nad S6 (reguły [[lista-spotkan]] #9: 4 s, przy czytniku nie znika sam) → „Tematy wróciły do otwartych.” Po „Dalej” — bez paska |
 
 ## Sketch
 Stan zbudowany (E2, przegląd `ui` 2026-12-16); wnętrze listy — [[lista-spotkan]] → *Sketch*.

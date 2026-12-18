@@ -1,9 +1,9 @@
 ---
 screen: "Ekran startowy"
-tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)"]
+tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)", "[[ISSUE-014-activities]] (menu ⋮ „Aktywności” — O6)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 — stąd autor zaczyna dodawanie spotkania"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html (sekcja „Ekran startowy”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ · ISSUE-011 (O4: B2 / B1): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Ekran startowy — specyfikacja
@@ -21,7 +21,9 @@ miejscu (liczba spotkań) i ma kopię (uwaga, gdy nie ma).
 - Start aplikacji → ten ekran. Powrót z „Nowego spotkania” (zapis albo odrzucenie), ze „Stanu danych”, z „Odtwórz z kopii”, ze szczegółów
   spotkania i z [[lista-osob]] → ten ekran, czytany od nowa (liczba i lista z jednego odczytu).
 - **„Osoby” (S1)** → [[lista-osob]] — jedno dotknięcie (O2 = E-b, [[ISSUE-012-persons]]).
-- Menu ⋮ bez zmian: „Stan danych”, „Odtwórz z kopii”.
+- Menu ⋮: „Stan danych”, „Odtwórz z kopii”. **Od [[ISSUE-014-activities]] (O6, rekomendacja W-a) na górze menu „Aktywności”**, bez
+  ikony, jak pozostałe pozycje (odstępstwo `dev` 4, przyjęte w przeglądzie `ui` 2026-12-18: menu ma same słowa, a ikona tylko przy jednej
+  pozycji wyglądałaby na wyróżnienie; wcześniej tu `category_rounded`) → [[aktywnosci]]; warianty wejścia w [[aktywnosci]] → *Open*.
 - Wiersz listy → [[spotkanie]]; systemowe „wstecz” najpierw czyści szukanie — [[lista-spotkan]] → *Navigation*.
 
 ## Elements in order

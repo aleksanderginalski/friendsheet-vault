@@ -5,7 +5,7 @@ status: active
 owner: ui
 source: "wybór autora 2026-12-16 ([[kierunki]] → Choice) · kierunki.md (The four directions, Contrast 2026-12-15, Version 9) · awatary.md · SESSION_STATE D-004, D-013 · friendsheet-code/lib/app/theme.dart i lip_button.dart (stan 2026-12-16) · Flutter 3.41.1 (domyślne role Material 3) · WCAG 2.2 · Android accessibility · wzór procesu: Grobing 05_DESIGN/brand/style-b.md"
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 # Styl D — wytyczne wizualne
@@ -53,7 +53,7 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
 | wybrane / na wybranym / obrys wybranego | ISSUE-009 („Nowe spotkanie”) | wybrany kafelek i chip: osoba, aktywność, „Kiedy” | wybór = jasnoniebieskie lico, ciemnoniebieski napis, niebieski obrys **i ✓**, nigdy sam kolor. Niewybrany kafelek: lico tła, krawędź i warga kafelka jak obrysowany przycisk, wciska się tak samo. **Nie przez domyślne role Material:** wybrany `FilterChip` bierze `secondaryContainer`, a ten bez własnej wartości równa się akcentowi (Flutter 3.41.1, `color_scheme.dart`), czyli byłby zielony |
 | panel „Zapisane!” / jego tekst | ISSUE-009 | zielony panel po zapisie spotkania, z „Dalej”; znika też sam | jedyne miejsce z wykrzyknikiem (*Tone*); ✓ obok słów; wsuwa się tylko przy włączonych animacjach (*Motion*) |
 | tło awatara | ISSUE-033 (awatar przy osobie); ludek ISSUE-024–026 | kółko albo kafelek pod pikselową postacią | jasny błękit, w ciemnym granat; reguły w *Pixel figures* |
-| kolory osób i aktywności | ISSUE-009 (inicjał na kółku); pełna paleta ISSUE-014 | kółko z białym inicjałem albo białą ikoną | każdy kolor ≥ 4,5:1 z bielą; obok zawsze stoi imię albo nazwa, więc kolor nie jest jedynym nośnikiem |
+| kolory osób i aktywności — **w kodzie: osoby od ISSUE-009 (8 kolorów), aktywności od ISSUE-014 (`activityDiscs`, 12 kolorów)** | ISSUE-009 (inicjał na kółku); pełna paleta ISSUE-014 | kółko z białym inicjałem albo białą ikoną | każdy kolor ≥ 4,5:1 z bielą; obok zawsze stoi imię albo nazwa, więc kolor nie jest jedynym nośnikiem. Aktywność: kolor rodziny — podrzędna w kolorze nadrzędnej (K-b); pomiar 12 kolorów (najciaśniej 4,64, najbliższa para ΔE 16,6): [[aktywnosci]] → *Style rules applied* |
 | pasek komunikatu / napis na pasku / działanie na pasku (`ColorScheme`: `inverseSurface` / `onInverseSurface` / `inversePrimary`; `snackBarTheme`) — **w kodzie od ISSUE-010** | ISSUE-010 (pasek „Cofnij” po usunięciu, „Zapisano zmiany.”) | krótki komunikat od dołu, z jednym działaniem albo bez | **bez nowych wartości:** pasek = tekst trybu, napis = tło trybu (waga 600); działanie — **jasny: tekst panelu „Zapisane!” trybu ciemnego; ciemny: warga przycisku trybu jasnego** (`primaryLip`). Pływający, promień 16 dp, margines 16 dp, wnętrze jak Material 3 (14 dp w pionie, 16 dp z lewej). Działanie zwykłą pisownią, **waga 700** jak każdy przycisk tekstowy; **nakładka działania — własna `SnackBarAction`** (kolor działania 10 % przy wciśnięciu i fokusie, z rozbłyskiem ok. 20 %), nie 6 % przycisku tekstowego z motywu. Bez ustawienia tych ról Material 3 wziąłby swoje domyślne kolory spoza stylu D. Pomiar: [[spotkanie]] → *Style rules applied* (najciaśniej **4,90** — działanie pod nakładką i rozbłyskiem w jasnym; ciemny 5,28) |
 
 ## Typography
@@ -83,7 +83,9 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
   która coś znaczy, ma obok słowo.
 - **W kodzie od [[ISSUE-008-style]]:** `check_circle_rounded`, `error_rounded`, `block_rounded`, `expand_more_rounded`, `warning_rounded`
   (wcześniej warianty obrysowane, a w uwadze trójkąt `warning_amber_rounded`).
-- **Osoby i aktywności:** biały inicjał albo biała ikona na kolorowym kółku (kierunek D; ikony 43 aktywności — ISSUE-014).
+- **Osoby i aktywności:** biały inicjał albo biała ikona na kolorowym kółku (kierunek D). **Od [[ISSUE-014-activities]]:** każdy klucz
+  ikony starej aplikacji (51 i `category`) ma swoją `Icons.*_rounded`, nieznany i pusty — „inna” (`category_rounded`); grupa bez klucza
+  albo z nieznanym — `groups_rounded`. Mapa w kodzie (`lib/app/activity_icons.dart`), tabela ze znaczeniami: [[aktywnosci]] → *Icons*.
 
 ## Spacing and shapes
 | Element | Miara | Skąd |
@@ -258,13 +260,17 @@ Wartości zmienia `dev` w `theme.dart`, zachowanie przycisku w `lip_button.dart`
 **Otwarte:** nic — wszystkie pary z progiem przechodzą w obu trybach, także pod nakładkami.
 
 ## Known gaps
-- **Fokus z klawiatury ma ramkę na przycisku z wargą, kafelku wyboru i wierszu podpowiedzi** (kafelek i wiersz od [[ISSUE-009-quick-add]],
-  sprawdzone w przeglądzie `ui` 2026-12-16). Przycisk tekstowy pokazuje fokus samą nakładką akcentu (6 %), a wiersze „Stanu danych”, przycisk
+- **Fokus z klawiatury ma ramkę na przycisku z wargą, kafelku wyboru, wierszu podpowiedzi i ikonie w siatce** (kafelek i wiersz od
+  [[ISSUE-009-quick-add]], sprawdzone w przeglądzie `ui` 2026-12-16; ikona w siatce od [[ISSUE-014-activities]] — ramka 3 dp w kolorze
+  tekstu, przegląd `ui` 2026-12-18). Przycisk tekstowy pokazuje fokus samą nakładką akcentu (6 %), a wiersze „Stanu danych”, przycisk
   wyboru i pozycje menu — samą nakładką tekstu 6 % (*Measurement*). Wystarcza przy dotyku i TalkBacku (własna ramka); wraca, gdy któryś
   z tych elementów trafi na ekran do wpisywania.
 - **Wygląd na prawdziwym telefonie** autora — ISSUE-022.
 
 ## History
+- 2026-12-18 — v1.9 (`docs` przy zamknięciu [[ISSUE-014-activities]], według specyfikacji [[aktywnosci]] i przeglądu `ui`): rola *kolory
+  osób i aktywności* — aktywności w kodzie, 12 kolorów, kolor rodziny (K-b); *Icons* — mapa kluczy starej aplikacji; *Known gaps* — ramka
+  fokusu na ikonie w siatce. Bez nowych ról i bez zmian wartości dotychczasowej palety.
 - 2026-12-16 — v1.8 (`ui`, przegląd [[ISSUE-010-meeting-list]] przed stopem #2): rola *pasek komunikatu* — **działanie na pasku w ciemnym
   trybie = warga przycisku trybu jasnego** (`primaryLip`) zamiast tekstu panelu „Zapisane!” jasnego trybu (zmiana `qa`, przyjęta). **Powód:**
   `SnackBarAction` we Flutterze 3.41.1 ma własną nakładkę — kolor działania przy kryciu 10 %, a z rozbłyskiem dotyku ok. 20 % — a v1.7

@@ -1,9 +1,9 @@
 ---
 screen: "Lista grup"
-tasks: ["[[ISSUE-013-pairs-groups]]"]
+tasks: ["[[ISSUE-013-pairs-groups]]", "[[ISSUE-014-activities]] (ikony aktywności i grup)"]
 journey-step: "PROJECT_BRIEF §3a, krok 5 — przed świętami autor wybiera grupę (wspólny rok: ISSUE-019); §3 Must „grupy”"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/pary-grupy/makieta-pary-grupy.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z wariantami O1–O6; prawdą jest ten plik)"
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Lista grup — specyfikacja
@@ -26,7 +26,7 @@ Wszystkie grupy w jednym miejscu: autor otwiera grupę albo zakłada nową. Grup
 |---|---|---|---|---|---|---|
 | GL1 | **Pasek:** ← „Wróć” · tytuł „Grupy” (waga 800) · z prawej przycisk tekstowy **„Nowa grupa”** z ikoną `group_add_rounded` | pasek · przycisk | „Nowa grupa” → [[grupa]] #G8 | — | — | warunek 3 · stara: „+” → „Dodaj grupę” · wzór [[lista-osob]] #LO1 (LO-a) |
 | GL2 | **Liczba:** „10 grup” (1 grupa, 2–4 grupy, 5+ grup; twarda spacja) — tekst pomocniczy | tekst | — | z bazy | — | jak [[lista-osob]] #LO2 |
-| GL3 | **Wiersz grupy**, min. 64 dp: kółko 40 dp z białą ikoną `groups_rounded` w kolorze grupy ([[nowe-spotkanie]] N12); **nazwa** (waga 700, do dwóch linii, potem wielokropek); pod nią tekstem pomocniczym „12 osób” (pusta: „jeszcze nikogo”); z prawej ›. **Alfabetycznie, polski porządek** (jak osoby). Cały wiersz to jeden cel; czytnik: „Planszówkowicze, 12 osób, przycisk” | wiersz | dotknięcie → [[grupa]] | — | — | warunek 6 · stara: sekcje grup od najstarszej · decyzja GL-a |
+| GL3 | **Wiersz grupy**, min. 64 dp: kółko 40 dp z białą ikoną grupy w kolorze grupy ([[nowe-spotkanie]] N12; od [[ISSUE-014-activities]] ikona klucza z mapy [[aktywnosci]] → *Icons*, bez klucza `groups_rounded`); **nazwa** (waga 700, do dwóch linii, potem wielokropek); pod nią tekstem pomocniczym „12 osób” (pusta: „jeszcze nikogo”); z prawej ›. **Alfabetycznie, polski porządek** (jak osoby). Cały wiersz to jeden cel; czytnik: „Planszówkowicze, 12 osób, przycisk” | wiersz | dotknięcie → [[grupa]] | — | — | warunek 6 · stara: sekcje grup od najstarszej · decyzja GL-a |
 
 ## States
 | Stan | Co widać |

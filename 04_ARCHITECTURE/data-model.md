@@ -5,7 +5,7 @@ status: active
 source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
 ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]"]
 created: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Friendsheet — Data model
@@ -131,7 +131,8 @@ Plik kopii zostaje nietknięty w folderze danych, więc nic z listy wyżej nie z
 
 Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza je przed zapisem:
 - waga z ciągu 1, 2, 3, 5, 8, 13, 21 · nazwa spotkania niepusta, najwyżej 50 znaków;
-- drzewo aktywności ma dwa poziomy: rodzic nie ma rodzica;
+- drzewo aktywności ma dwa poziomy: rodzic nie ma rodzica, a aktywność z podrzędnymi nie dostaje rodzica (od ISSUE-014; stara pilnowała
+  tylko pierwszego);
 - **osoba jest w najwyżej jednej parze**, niezależnie od kolumny. `UNIQUE` pilnuje tylko jednej kolumny naraz ([[ADR-003-pair-as-one-record]]);
 - `position` na każdej liście to 0, 1, 2… bez dziur.
 
@@ -140,8 +141,8 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   zostaje ważne);
 - aktywność z drugiego poziomu zapisuje też rodzica, zaraz po sobie i bez powtórzeń — jak stara aplikacja, więc historia i nowe wpisy liczą
   się w statystykach tak samo;
-- nowa osoba o imieniu i nazwisku innej (bez wielkości liter i polskich znaków) wymaga ksywki; nowa aktywność nie powtarza nazwy aktywności
-  do wyboru i powstaje na pierwszym poziomie, z ikoną `category`;
+- nowa osoba o imieniu i nazwisku innej (bez wielkości liter i polskich znaków) wymaga ksywki; nowa aktywność nie powtarza nazwy **żadnej**
+  aktywności, także spoza „do wyboru” (od ISSUE-014 — ta sama reguła co w drzewie) i powstaje na pierwszym poziomie, z ikoną `category`;
 - wszystko — nowe osoby, aktywności, spotkanie, łącza i notatka — w jednej transakcji: przerwany zapis nie zostawia nic. Ścieżka tylko dodaje
   wiersze; rekordy z importu zostają nietknięte. Rekordy z ekranu nie mają `legacy_id`, więc ponowny import odmawia, dopóki są w bazie (D4).
 
@@ -195,8 +196,8 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   `id` i `linked_at` (odmowa, gdy osoba weszła w międzyczasie w inną parę); „Cofnij” połączenia usuwa wiersz, tylko gdy to wciąż ten sam;
 - **grupa:** nazwa obcięta, niepusta, najwyżej 50 jednostek UTF-16 (jak nazwa spotkania), **różna od nazwy innej grupy** bez wielkości
   liter, ogonków i spacji na brzegach (D5 — dotyczy zakładania i poprawki; grupy z importu o jednej nazwie zostają, nietknięte pole nie
-  jest powtórzeniem). Założona: `created_at` = teraz, bez `legacy_id` i ikony. Poprawka: pole nietknięte co do znaku nic nie zapisuje;
-  `created_at`, `legacy_id`, ikona i członkowie nigdy;
+  jest powtórzeniem). Założona: `created_at` = teraz, bez `legacy_id`; ikona — klucz z mapy albo brak (od ISSUE-014, niżej).
+  Poprawka: pole nietknięte co do znaku nic nie zapisuje; `created_at`, `legacy_id` i członkowie nigdy;
 - **członkowie:** jedna ścieżka dla składu grupy i grup osoby — zabrani znikają, zostający zachowują kolejność między sobą, nowi dochodzą
   na koniec, `position` 0, 1, 2… bez dziur; grupa bez zmiany nie jest pisana. Klucz `group_members` to grupa + osoba, bez `UNIQUE` na
   miejscu, więc przenumerowanie nie zderza się po drodze. „Cofnij” przywraca wiersze dotkniętych grup dokładnie;
@@ -205,6 +206,30 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
 - **odcisk po każdym „Cofnij” = odcisk przed zmianą** (sprawdzone na prawdziwej kopii: 18 z 18 par, 117 ze 117 członkostw — z grupy
   i z osoby, 10 z 10 grup); każda zmiana pary i grupy zatrzymuje następne wczytanie kopii (D4 = a), a grupa założona tutaj — jako wpis
   spoza kopii.
+
+**Aktywności i ikona grupy** ([[ISSUE-014-activities]], `lib/activities/activity_writer.dart`, `lib/groups/group_writer.dart`;
+od 2026-12-18). Schemat bez zmian: ikona to klucz starej aplikacji w `icon`, a obrazek i kolor wylicza kod (`lib/app/activity_icons.dart`,
+`theme.dart`):
+- każda operacja i każde „Cofnij” to jedna transakcja;
+- **nazwa:** obcięta, niepusta, najwyżej 50 jednostek UTF-16, **różna od nazwy każdej innej aktywności** (także spoza „do wyboru”) bez
+  wielkości liter, ogonków i spacji na brzegach — jedna reguła dla drzewa i „Nowego spotkania”; powtórzenia z importu zostają nietknięte;
+- **dodanie:** pierwszy poziom albo pod aktywnością pierwszego poziomu; ikona — klucz z mapy (domyślnie `category`); `is_selectable` =
+  prawda, `created_at` = teraz, bez `legacy_id`;
+- **poprawka:** nazwa, ikona, nadrzędna; pole nietknięte co do znaku nic nie zapisuje, a bez zmian nic się nie zapisuje; nowa ikona musi
+  być z mapy (nieznana z importu może zostać); `created_at`, `legacy_id` i `is_selectable` nigdy. **Zmiana nadrzędnej nie rusza spotkań**
+  (D3 = a) — spotkania zapisane przed nią mają dawną nadrzędną;
+- **scalanie źródła w cel** (źródło bez podrzędnych, cel dowolny inny): w każdym spotkaniu ze źródłem cel staje na jego miejscu, a gdy
+  spotkanie już ma cel, źródło tylko znika; cel z drugiego poziomu dopisuje swoją nadrzędną zaraz za sobą, jeśli spotkanie jej nie ma (D2 = a
+  — reguła ścieżki zapisu wyżej); nadrzędna źródła zostaje. `position` 0, 1, 2… bez dziur, `updated_at` dotkniętych spotkań = teraz (jak
+  stara), na końcu źródło usunięte. **Spotkania z celem po scaleniu = spotkania z celem ∪ spotkania ze źródłem.** „Cofnij” wstawia źródło
+  z tym samym `id` i łącza dotkniętych spotkań jak były; `updated_at` wraca, jeśli od scalenia nikt spotkania nie zmienił;
+- **usunięcie: tylko aktywności bez spotkań i bez podrzędnych** (D1 = a) — inną się scala; „Cofnij” wstawia wiersz z tym samym `id`,
+  `legacy_id`, ikoną, nadrzędną i `created_at`;
+- **ikona grupy:** przy zakładaniu i poprawce klucz z mapy albo brak (`NULL` — ikona grupy); nieznany klucz z importu może zostać.
+  Usunięcie i „Cofnij” grupy jak wyżej, z ikoną;
+- **odcisk po każdym „Cofnij” = odcisk przed zmianą** (sprawdzone na prawdziwej kopii: 112 ze 112 scaleń, 1 z 1 usunięcia; 43 klucze ikon,
+  nieznanych mapie 0); każda zmiana aktywności i ikony grupy zatrzymuje następne wczytanie kopii (D4 = a), a aktywność dodana tutaj —
+  jako wpis spoza kopii.
 
 ## Schema changes
 

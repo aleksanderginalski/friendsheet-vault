@@ -17,9 +17,9 @@ MVP.
 Nic.
 
 ## Next
-**Retro 2** (licznik 10 z 10) — w następnej sesji, przed kolejnym zadaniem. Potem ISSUE-018 — zdjęcia z folderu na komputerze ze spisem;
-przed planem decyzja z D1 [[ISSUE-017-photos]]: zdjęcie w nowej aplikacji zatrzymuje wczytanie kopii, więc paczka z folderu po ostatnim
-imporcie (ISSUE-023) albo inaczej — wiersz ISSUE-018 w BACKLOG. Tam też linia o przeliczeniu `import.json` przy pierwszej migracji.
+**ISSUE-022** — instalacja z Google Play (testy wewnętrzne): baza otwiera się na telefonie, aktualizacja zachowuje dane; przed ISSUE-018
+z decyzji autora przy retro ([[2026-12-19-retro-02]], R7). Przed startem kopia klucza przesyłania (*Waiting* niżej). Potem ISSUE-035 —
+tytuł paska 22 sp. Potem ISSUE-018 — zdjęcia z folderu; przed planem decyzja z D1 [[ISSUE-017-photos]] (wiersz ISSUE-018 w BACKLOG).
 
 ## Recently done
 - [[ISSUE-017-photos]] (2026-12-19) — zdjęcia przy spotkaniu i osobie: systemowe okno wyboru bez uprawnień, kopia 2048 px bez EXIF
@@ -44,22 +44,20 @@ imporcie (ISSUE-023) albo inaczej — wiersz ISSUE-018 w BACKLOG. Tam też linia
   ikon 0. 13 nadrzędnych przy 12 kolorach — dwie rodziny mają ten sam kolor.
 
 ## Waiting for the author
-Nic blokującego. Kopia klucza przesyłania — w BACKLOG → *Non-code — author*, przed ISSUE-022. W *Parked* dwa pomysły obudzone przez
-ISSUE-008: twarde spacje w komunikatach kopii (komunikaty odmowy importu zrobione w ISSUE-010, reszta czeka) i etykieta nieaktywnej
-strzałki — do decyzji, czy wchodzą do zadania.
+- **Kopia klucza przesyłania i haseł** w zaszyfrowanym miejscu, poza komputerem (BACKLOG → *Non-code — author*; README kodu → *Podpis
+  wydania*) — warunek startu ISSUE-022, czyli następnego zadania. Budzi się, gdy autor powie „zrobione”. Od 2026-12-19.
+- W *Parked* dwa pomysły obudzone przez ISSUE-008 — twarde spacje w komunikatach kopii i etykieta nieaktywnej strzałki: decyzja przy planie
+  ISSUE-022 (te same ekrany na telefonie).
 
 ## Retro
-**10 z 10** — retro przed kolejnym zadaniem (po ISSUE-009–017, 034). Ostatnie: [[2026-12-16-retro-01]] (po ISSUE-001–008, 030, 031).
+**0 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko
-w starej aplikacji**. Nowa dostaje je importem, który można powtarzać. Starej aplikacji nie odinstalowywać. Każda zmiana w nowej aplikacji —
-spotkanie, notatka albo osoba dodana, poprawiona albo usunięta, ksywka, data urodzin, para połączona albo rozłączona, grupa założona,
-poprawiona (także jej ikona) albo usunięta, ktoś dodany do grupy albo z niej zabrany, aktywność dodana, poprawiona, połączona z inną
-albo usunięta, temat dopisany, poprawiony, odhaczony (także w pytaniu po spotkaniu), przywrócony albo usunięty — zatrzymuje następne
-wczytanie kopii (D4 w [[ISSUE-009-quick-add]], [[ISSUE-010-meeting-list]], [[ISSUE-011-notes]], [[ISSUE-012-persons]],
-[[ISSUE-013-pairs-groups]], [[ISSUE-014-activities]], [[ISSUE-015-topics]]); zmiana cofnięta „Cofnij” zmianą nie jest. Start, ekran osoby
-i ekran grupy mówią to jednym zdaniem: „wpisuj i poprawiaj wszystko w starej aplikacji” (D5); ekran aktywności tego zdania nie ma.
-Statystyki tylko czytają, więc wczytania nie zatrzymują ([[ISSUE-016-statistics]]). **Zdjęcia** ([[ISSUE-017-photos]], D1 = a) dodaje się
-tylko w nowej — stara ich nie ma — ale zdjęcie przy prawdziwym spotkaniu albo osobie też zatrzymuje wczytanie kopii; przestaje po usunięciu
-zdjęcia, gdy sprzątanie zabierze jego plik (przed następną kopią albo przy starcie).
+w starej aplikacji**. Nowa dostaje je importem, który można powtarzać. Starej aplikacji nie odinstalowywać. **Każda zmiana zapisana
+w nowej aplikacji zatrzymuje następne wczytanie kopii** (D4, od [[ISSUE-009-quick-add]]); zmiana cofnięta „Cofnij” zmianą nie jest. Start,
+ekran osoby i ekran grupy mówią to jednym zdaniem: „wpisuj i poprawiaj wszystko w starej aplikacji” (D5); ekran aktywności tego zdania nie
+ma. Po ISSUE-022 nowa aplikacja będzie na telefonie autora — od tej chwili to zdanie nie jest teorią. **Wyjątki** (jedyna lista do
+poprawiania, [[2026-12-19-retro-02]] R6): statystyki tylko czytają, więc wczytania nie zatrzymują ([[ISSUE-016-statistics]]) · **zdjęcia**
+([[ISSUE-017-photos]], D1 = a) dodaje się tylko w nowej — stara ich nie ma — a mimo to zdjęcie przy prawdziwym spotkaniu albo osobie
+zatrzymuje wczytanie; przestaje po usunięciu zdjęcia, gdy sprzątanie zabierze jego plik (przed następną kopią albo przy starcie).

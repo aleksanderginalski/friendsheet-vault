@@ -3,7 +3,7 @@ title: "Friendsheet — Current State"
 type: meta
 status: active
 created: 2026-12-14
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Current State
@@ -17,11 +17,16 @@ MVP.
 Nic.
 
 ## Next
-ISSUE-016 — proste podsumowanie roku (z kim i co najczęściej, rok do roku). Bez własnego pliku i zmienia ekrany, więc łańcuch zaczyna
-`planning` (plik zadania), potem `ui`. Do rozstrzygnięcia na starcie: ⚠️ OPEN z [[RECON]] (czy autor korzysta ze statystyk i z których)
-i *Parked* „Pełne wykresy ze starej aplikacji” (budzi się, gdy zabraknie ich przy ISSUE-016).
+ISSUE-017 — zdjęcia przy spotkaniu i osobie, pierwsze zadanie etapu 3. **Dotyka danych:** zmiana schematu (migracja z migawką i przejście
+na prawdziwej kopii), zdjęcia w kopii i odtworzeniu, przeliczenie zapisu importu po migracji (BACKLOG, wiersz ISSUE-017). Wzór: zdjęcia
+w Grobingu. Bez własnego pliku i zmienia ekrany, więc łańcuch zaczyna `planning` (plik zadania), potem `ui`.
 
 ## Recently done
+- [[ISSUE-016-statistics]] (2026-12-19) — statystyki: trzy karty starej aplikacji (zakres urósł decyzją autora 2026-12-18) na własnym
+  ekranie, „Statystyki” w pasku startu. „Z kim” — ranking osób po sumie wag spotkań, w roku z porównaniem do poprzedniego albo „Łącznie”
+  do końca roku, filtr grupy; „Co” — rodziny aktywności z podrzędnymi; „Kto przy” po dotknięciu aktywności. Rok na dole, strzałkami albo
+  przeciąganiem; przy zmianie roku wiersze się mijają, a liczby odliczają, jak w starej (runda 2 stopu #2). Tylko odczyt. Prawdziwa kopia:
+  te same liczby co stara w każdym roku, 0 niezgodnych, ten sam odcisk. Mapa więzi zapisana jako ISSUE-025 (D-015).
 - [[ISSUE-015-topics]] (2026-12-18) — tematy do rozmowy: sekcja na ekranie osoby pod urodzinami (dopisanie z „kiedy wrócić”, poprawka,
   odhaczenie, powrót z omówionych, usuwanie z „Cofnij”), pytanie „Omówiliście któryś temat?” po zapisie spotkania (D2 = Q-a; w prawdziwym
   dzienniku padłoby po 195 z 205 spotkań z ostatniego roku — autor: zostaje), temat pary jako dwie kopie ([[ADR-004-pair-topic-as-copies]]):
@@ -36,10 +41,6 @@ i *Parked* „Pełne wykresy ze starej aplikacji” (budzi się, gdy zabraknie i
   parę” z „Cofnij”, wiersze grup prowadzą do grupy, „Zmień grupy”; lista grup z wiersza „Grupy” na liście osób, grupa z „Zmień skład”,
   poprawką nazwy i usuwaniem z „Cofnij”. Bramka na prawdziwej kopii: 18 par, 117 członkostw i 10 grup zmienionych i przywróconych — ten sam
   odcisk; powtórzonych nazw grup 0.
-- [[ISSUE-012-persons]] (2026-12-17) — osoby: lista z literami i szukaniem („Osoby” w pasku startu), ekran osoby (spotkania, urodziny,
-  ksywki, para i grupy do odczytu), ksywki z poprawianiem i „Ustaw jako pierwszą”, urodziny kafelkami, usuwanie tylko osoby, której
-  nigdzie nie ma (D1 = b); osoba na szczegółach spotkania otwiera jej ekran. Bramka na prawdziwej kopii: 57 ksywek, 47 dat urodzin
-  i 3 osoby usunięte i przywrócone — ten sam odcisk; bliźniaków bez ksywki 0.
 
 ## Waiting for the author
 Nic blokującego. Kopia klucza przesyłania — w BACKLOG → *Non-code — author*, przed ISSUE-022. W *Parked* dwa pomysły obudzone przez
@@ -47,7 +48,7 @@ ISSUE-008: twarde spacje w komunikatach kopii (komunikaty odmowy importu zrobion
 strzałki — do decyzji, czy wchodzą do zadania.
 
 ## Retro
-**8 z 10.** Ostatnie: [[2026-12-16-retro-01]] (po ISSUE-001–008, 030, 031).
+**9 z 10** — retro po następnym zamknięciu, przed kolejnym zadaniem. Ostatnie: [[2026-12-16-retro-01]] (po ISSUE-001–008, 030, 031).
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko
@@ -58,3 +59,4 @@ albo usunięta, temat dopisany, poprawiony, odhaczony (także w pytaniu po spotk
 wczytanie kopii (D4 w [[ISSUE-009-quick-add]], [[ISSUE-010-meeting-list]], [[ISSUE-011-notes]], [[ISSUE-012-persons]],
 [[ISSUE-013-pairs-groups]], [[ISSUE-014-activities]], [[ISSUE-015-topics]]); zmiana cofnięta „Cofnij” zmianą nie jest. Start, ekran osoby
 i ekran grupy mówią to jednym zdaniem: „wpisuj i poprawiaj wszystko w starej aplikacji” (D5); ekran aktywności tego zdania nie ma.
+Statystyki tylko czytają, więc wczytania nie zatrzymują ([[ISSUE-016-statistics]]).

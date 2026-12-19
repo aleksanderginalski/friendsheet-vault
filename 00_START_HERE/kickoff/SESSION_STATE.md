@@ -5,7 +5,7 @@ status: active
 track: 2
 lifecycle: done
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 # Session State
@@ -42,10 +42,16 @@ updated: 2026-12-16
   [[kierunki]] → *Choice*. Przy tym autor: w „Kto” i „Co robiliście” wpisuje osoby i aktywności z palca, bo ostatnio widziani i częste
   rzadko pasują — wejście do ISSUE-009 (H2 przeliczone: 11 · 7 wobec 15 · 7 w starej). Powód: pytany przed nową rundą makiet, czy UI ma
   iść za awatarami (piksel, B), czy zostać czysty; wybrał czysty z akcentem.
+- **D-015 (2026-12-18, autor, przy ISSUE-016):** statystyki to trzy karty starej aplikacji na **własnym ekranie**, a ekran główny czeka na
+  **mapę więzi**: awatary znajomych wokół autora, odległość = suma wag spotkań, gromadki według aktywności albo grupy, lata przewijane jak
+  film — ISSUE-025 zamiast „ostatnio widzianych”, po awatarach w aplikacji (ISSUE-033). Powód (autor, w skrócie): ekran tytułowy ma
+  pokazywać znajomych według siły więzi, z przewijaniem lat; „może poczekać, ale warto mieć to zapisane” ([[ISSUE-016-statistics]] →
+  *Out of Scope*).
 
 ## Open questions
 - [ ] Czy w projekcie Firebase są konta innych osób — przed wyłączaniem czegokolwiek.
-- [ ] Z których statystyk autor naprawdę korzysta — najpóźniej przy ISSUE-016.
+- [x] Z których statystyk autor naprawdę korzysta — najpóźniej przy ISSUE-016. **Odpowiedź (autor, 2026-12-18):** ze wszystkich trzech kart
+  starej aplikacji, najczęściej z rozkładu interakcji (roczny i skumulowany) — zbudowane w [[ISSUE-016-statistics]] ([[RECON]], [[PROJECT_BRIEF]] §3).
 - [x] Identyfikator i nazwa aplikacji — przy ISSUE-002. **Odpowiedź (autor, 2026-12-15, ISSUE-002 D1 i D2):** identyfikator
   `com.friendsheet.journal`, nazwa pod ikoną „Friendsheet 2” ([[ISSUE-002-code-repo]]). Odhaczone przy retro 1 (2026-12-16) — pytanie wisiało otwarte po decyzji.
 

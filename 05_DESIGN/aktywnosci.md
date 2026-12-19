@@ -3,12 +3,13 @@ screen: "Aktywności"
 tasks: ["[[ISSUE-014-activities]]"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 — „co” w „kto, co, nazwa”: porządek listy, z której autor wybiera przy każdym spotkaniu; §3 Must „aktywności”"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/aktywnosci/makieta-aktywnosci.html, 2026-12-18 (warianty O4 i O6; prawdą jest ten plik)"
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Aktywności — specyfikacja
 
-> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (ISSUE-016 statystyki, ISSUE-020 tryb pokazywania). Prawdą
+> Żywy plik: `ui` aktualizuje go przy każdym zadaniu, które ten ekran zmienia (ISSUE-020 tryb pokazywania; ISSUE-016 tego ekranu nie zmienia —
+> statystyki aktywności mają własny ekran [[statystyki]], 2026-12-18). Prawdą
 > o ekranie jest ten plik; makieta to podgląd. Wzór listy: [[lista-grup]], [[lista-osob]]. Ikony i kolory aktywności opisane tutaj obowiązują
 > też na [[nowe-spotkanie]], [[spotkanie]], [[grupa]], [[lista-grup]] i [[osoba]].
 

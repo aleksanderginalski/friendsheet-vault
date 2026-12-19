@@ -3,7 +3,7 @@ title: "Friendsheet — Project Brief (nowa wersja)"
 type: project-brief
 status: approved
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-19
 ---
 
 # Friendsheet — Project Brief
@@ -47,9 +47,9 @@ status: approved
 
 | | Co |
 |---|---|
-| **Must — przed przejściem** | import z kontrolą liczb · kopia i odtwarzanie · szybkie dodawanie spotkania · notatki · osoby, ksywki, pary, grupy, aktywności · tematy do rozmowy z pytaniem po spotkaniu · proste podsumowanie roku · zdjęcia przy spotkaniu i osobie · wspólna historia, także do pokazania bez notatek · **widget urodzin** · tryb ciemny |
+| **Must — przed przejściem** | import z kontrolą liczb · kopia i odtwarzanie · szybkie dodawanie spotkania · notatki · osoby, ksywki, pary, grupy, aktywności · tematy do rozmowy z pytaniem po spotkaniu · statystyki: trzy karty starej aplikacji — rozkład interakcji (roczny i skumulowany), podział aktywności, kto przy aktywności (zmiana autora 2026-12-18, [[ISSUE-016-statistics]]: korzysta ze wszystkich trzech, najczęściej z rozkładu; było: „proste podsumowanie roku”, a „pełne wykresy” w *Could*) · zdjęcia przy spotkaniu i osobie · wspólna historia, także do pokazania bez notatek · **widget urodzin** · tryb ciemny |
 | **Should — po przejściu** | awatary znajomych w statystykach i ludek-pianka — pixel art w stylu osadników (zmiana autora 2026-12-16, D-013; było: „ludek w pixel arcie”) · MCP do odczytu |
-| **Could — zaparkowane** | „tego dnia" · własny rytm znajomości · spotkanie ze zdjęć · pełne wykresy |
+| **Could — zaparkowane** | „tego dnia" · własny rytm znajomości · spotkanie ze zdjęć (pełne wykresy przeszły do *Must*, 2026-12-18) |
 | **Won't** | Buddy i klucz OpenAI · kalendarz · udostępnianie między kontami · logowanie i Firebase · Friends-Questy · wersja angielska · pisanie wiadomości za autora |
 
 **Czy Must dowozi wartość:** „w minutę" → szybkie dodawanie i notatki · „po latach wracasz" → wspólna historia · „jak to wyglądało" → zdjęcia.

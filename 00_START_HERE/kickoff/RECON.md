@@ -5,7 +5,7 @@ status: complete
 scope: product
 intent: evolve
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-19
 ---
 
 # Recon — stara aplikacja Friendsheet
@@ -71,5 +71,8 @@ Cała warstwa zostaje wymieniona na wzór Grobinga, dlatego **sprawdzenie odwoł
 
 ## Open questions
 - ⚠️ OPEN — czy w projekcie Firebase są konta innych osób. Do wyjaśnienia **przed** jakimkolwiek wyłączaniem Firebase.
-- ⚠️ OPEN — czy autor korzysta ze statystyk i z których. Założenie: proste podsumowanie roku wystarczy na start.
+- ~~⚠️ OPEN — czy autor korzysta ze statystyk i z których. Założenie: proste podsumowanie roku wystarczy na start.~~ **Rozstrzygnięte
+  2026-12-18** (autor, przy [[ISSUE-016-statistics]]): korzysta ze wszystkich trzech kart starej aplikacji — podziału aktywności, „kto przy
+  aktywności” i rozkładu interakcji — najczęściej z rozkładu, rocznego i skumulowanego. Założenie się nie trzymało; zakres ISSUE-016 urósł
+  do trzech kart ([[PROJECT_BRIEF]] §3).
 - ⚠️ OPEN — gdzie są oryginały zdjęć spoza folderu do druku i ile ich jest.

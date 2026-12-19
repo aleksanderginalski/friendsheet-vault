@@ -1,9 +1,9 @@
 ---
 screen: "Ekran startowy"
-tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)", "[[ISSUE-014-activities]] (menu ⋮ „Aktywności” — O6)", "[[ISSUE-015-topics]] (pasek po pytaniu o tematy)"]
+tasks: ["[[ISSUE-005-data-state-screen]] (menu ⋮)", "[[ISSUE-007-restore]] (menu ⋮)", "[[ISSUE-009-quick-add]]", "[[ISSUE-010-meeting-list]] (wejście do listy)", "[[ISSUE-011-notes]] (spotkania bez notatki — O4)", "[[ISSUE-012-persons]] (S1 „Osoby”, S5 — O2, O6)", "[[ISSUE-014-activities]] (menu ⋮ „Aktywności” — O6)", "[[ISSUE-015-topics]] (pasek po pytaniu o tematy)", "[[ISSUE-016-statistics]] (S1 „Statystyki” — O1)"]
 journey-step: "PROJECT_BRIEF §3a, krok 1 — stąd autor zaczyna dodawanie spotkania"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/nowe-spotkanie/makieta-nowe-spotkanie.html (sekcja „Ekran startowy”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ · ISSUE-011 (O4: B2 / B1): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Ekran startowy — specyfikacja
@@ -21,6 +21,8 @@ miejscu (liczba spotkań) i ma kopię (uwaga, gdy nie ma).
 - Start aplikacji → ten ekran. Powrót z „Nowego spotkania” (zapis albo odrzucenie), ze „Stanu danych”, z „Odtwórz z kopii”, ze szczegółów
   spotkania i z [[lista-osob]] → ten ekran, czytany od nowa (liczba i lista z jednego odczytu).
 - **„Osoby” (S1)** → [[lista-osob]] — jedno dotknięcie (O2 = E-b, [[ISSUE-012-persons]]).
+- **„Statystyki” (S1)** → [[statystyki]] — jedno dotknięcie. **Od [[ISSUE-016-statistics]] (O1 = E-a, stop #1
+  2026-12-19)**; rozważane warianty wejścia w [[statystyki]] → *Open*.
 - Menu ⋮: „Stan danych”, „Odtwórz z kopii”. **Od [[ISSUE-014-activities]] (O6, rekomendacja W-a) na górze menu „Aktywności”**, bez
   ikony, jak pozostałe pozycje (odstępstwo `dev` 4, przyjęte w przeglądzie `ui` 2026-12-18: menu ma same słowa, a ikona tylko przy jednej
   pozycji wyglądałaby na wyróżnienie; wcześniej tu `category_rounded`) → [[aktywnosci]]; warianty wejścia w [[aktywnosci]] → *Open*.
@@ -32,7 +34,7 @@ w dolnym pasku ekranu.
 
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|
-| S1 | Górny pasek, bez tytułu: z prawej przycisk tekstowy **„Osoby”** z ikoną `group_rounded` (akcent), obok menu ⋮ („Stan danych”, „Odtwórz z kopii”) | pasek · przycisk · menu | „Osoby” → [[lista-osob]]; menu bez zmian | — | — | D1 [[stan-danych]] · D17 · „Osoby”: O2 = E-b (stop #1 [[ISSUE-012-persons]], 2026-12-17) — osoby to codzienny dziennik, nie sprawa techniczna z menu ⋮; przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu |
+| S1 | Górny pasek, bez tytułu: z prawej przyciski tekstowe **„Statystyki”** z ikoną `bar_chart_rounded` i **„Osoby”** z ikoną `group_rounded` (akcent), obok menu ⋮ („Aktywności”, „Stan danych”, „Odtwórz z kopii”). Gdy przy dużym tekście oba się nie mieszczą, ikony znikają — słowa zostają zawsze (reguła „Dodaj” z [[lista-osob]]) | pasek · przycisk · przycisk · menu | „Statystyki” → [[statystyki]]; „Osoby” → [[lista-osob]]; menu bez zmian | — | — | D1 [[stan-danych]] · D17 · „Osoby”: O2 = E-b (stop #1 [[ISSUE-012-persons]], 2026-12-17) — osoby to codzienny dziennik, nie sprawa techniczna z menu ⋮; przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu · „Statystyki”: O1 = E-a (stop #1 [[ISSUE-016-statistics]], 2026-12-19) |
 | S2 | „Friendsheet” — tytuł ekranu (waga 800); odjeżdża | nagłówek | — | — | — | jak dziś |
 | S3 | **Liczba spotkań:** „1029 spotkań w dzienniku” (polska odmiana: 1 spotkanie, 2–4 spotkania, 5+ spotkań; twarda spacja między tysiącami od pięciu cyfr — S-c). Pusta baza: „Jeszcze nie ma spotkań.” Tekst pomocniczy; odjeżdża | tekst | — | z bazy | — | warunek 5 [[ISSUE-009-quick-add]] (po zapisie o jeden więcej) |
 | S4 | **Uwaga o kopii** (D16 = tak): ten sam kontener i te same zdania co #8 [[stan-danych]] (nieudana próba; brak kopii; kopia starsza niż 7 dni), pod nim przycisk tekstowy „Stan danych”; odjeżdża | uwaga · przycisk | „Stan danych” → [[stan-danych]] | widoczna, gdy jest zdanie | — | D16 [[stan-danych]] → *Open* niżej |
@@ -58,7 +60,7 @@ w dolnym pasku ekranu.
 Stan zbudowany (E2, przegląd `ui` 2026-12-16); wnętrze listy — [[lista-spotkan]] → *Sketch*.
 ```
 ┌──────────────────────────────────┐
-│                      👥 Osoby  ⋮  │  S1 — stoi
+│         📊 Statystyki 👥 Osoby  ⋮ │  S1 — stoi (Statystyki od ISSUE-016, O1)
 │ Friendsheet                      │  S2 ┐
 │ 1029 spotkań w dzienniku         │  S3 │
 │ ┌──────────────────────────────┐ │     │

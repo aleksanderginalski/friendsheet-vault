@@ -3,9 +3,9 @@ title: "Friendsheet — Data model"
 type: data-model
 status: active
 source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
-ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]", "[[ADR-004-pair-topic-as-copies]]"]
+ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]", "[[ADR-004-pair-topic-as-copies]]", "[[ADR-005-photo-access-copy-and-consistency]]"]
 created: 2026-12-15
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Friendsheet — Data model
@@ -55,7 +55,7 @@ erDiagram
 | **Activity** | nazwa · ikona (klucz ze starej aplikacji) · rodzic · czy do wyboru przy spotkaniu · utworzona | drzewo o dwóch poziomach; spotkanie może wskazać oba poziomy |
 | **FriendGroup** | nazwa · ikona · członkowie po kolei · utworzona | `friend_groups`, bo `groups` jest słowem kluczowym SQLite |
 | **Topic** | tekst · kiedy wrócić (`context_label`) · utworzony · zarchiwizowany kiedy | schemat pozwala na temat kilku osób (łącze `topic_persons`), ale **temat pary to dwie kopie, po jednej u każdej osoby** — jak w starej i jak po imporcie ([[ADR-004-pair-topic-as-copies]], ISSUE-015). Import v1 daje każdemu tematowi jedną osobę i niczego nie scala ([[ISSUE-003-data-model]] → *Technical Notes*) |
-| **Media** | ścieżka pliku względem folderu zdjęć | zdjęcie jako rekord, a spotkanie i osoba mają do niego **łącza z kolejnością**. To kształt, do którego Grobing doszedł po przebudowie (jego ADR-009). Kadr, tło i data zdjęcia dojdą migracją z ekranem (ISSUE-017, ISSUE-018) |
+| **Media** | ścieżka pliku względem folderu zdjęć | zdjęcie jako rekord, a spotkanie i osoba mają do niego **łącza z kolejnością**. To kształt, do którego Grobing doszedł po przebudowie (jego ADR-009). [[ISSUE-017-photos]] obył się bez migracji: kadru i tła nie ma, bo kółko osoby to miejsce awatara ([[zdjecia]] F-f); data zdjęcia — najwcześniej z ISSUE-018 |
 
 Każdy rekord przeniesiony ze starej aplikacji ma `legacy_id` — identyfikator dokumentu Firestore ([[ADR-001-record-identity]]). Notatka
 i ksywka nie miały własnego: ich stary adres to identyfikator rodzica i miejsce na liście (`position`).
@@ -153,11 +153,12 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   i notatki nigdy; bez zmian nic się nie zapisuje. Nazwa nietknięta zostaje co do znaku (stara nie obcinała spacji), wpisana jest obcinana.
   Osoby i aktywności są wymagane tylko, gdy spotkanie je miało; aktywność spoza „do wyboru” można zostawić, dodać nie;
 - usunięcie to jedna transakcja: notatki, łącza do osób, aktywności i zdjęć, potem spotkanie (klucze obce bez kaskady). Zwraca migawkę
-  wierszy z ich `id`, a „Cofnij” wstawia ją z powrotem — odcisk po „Cofnij” = odcisk przed usunięciem (wzór Grobinga ADR-022). Osoby,
-  aktywności i zdjęcia zostają;
+  wierszy z ich `id`, a „Cofnij” wstawia ją z powrotem — odcisk po „Cofnij” = odcisk przed usunięciem (wzór Grobinga ADR-022). Osoby
+  i aktywności zostają; **od [[ISSUE-017-photos]] zdjęcie bez innego łącza znika razem ze spotkaniem** (w migawce; plik zostaje dla
+  sprzątania, a „Cofnij” odmawia, gdy pliku już nie ma);
 - **zapis po imporcie poza bazą:** `import.json` obok bazy (jak `backup.json`) trzyma odcisk danych tuż po imporcie. Następny import
   porównuje go z bazą i odmawia przy każdej różnicy (D4 = a); niepusta baza bez zapisu też odmawia. Zmiana schematu zmienia odcisk — jej
-  migracja musi przeliczyć zapis, gdy przed migracją się zgadzał (wiersz ISSUE-017).
+  migracja musi przeliczyć zapis, gdy przed migracją się zgadzał (ISSUE-017 obył się bez migracji, więc linia jest w wierszu ISSUE-018).
 
 **Notatki dopisywane później** ([[ISSUE-011-notes]], `lib/meetings/notes.dart`; od 2026-12-17):
 - dopisanie, poprawka, usunięcie i „Cofnij” to każde jedna transakcja: notatka, kolejność notatek spotkania i `meetings.updated_at`
@@ -256,6 +257,24 @@ Schemat bez zmian:
   odhaczonych, 18 z 18 przywróconych do otwartych, 144 ze 144 rozłączeń z każdym podziałem, 18 z 18 ponownych połączeń z kopiowaniem,
   195 ze 195 pytań po spotkaniu); każda zmiana tematu zatrzymuje następne wczytanie kopii (D4 = a), a temat i kopia dopisane tutaj — jako
   wpisy spoza kopii.
+
+**Zdjęcia** ([[ISSUE-017-photos]], `lib/photos/`, [[ADR-005-photo-access-copy-and-consistency]]; od 2026-12-19). Schemat bez zmian:
+- **plik:** kopia dostępowa — JPEG jakości 85, dłuższy bok ≤ 2048 px, obrót w pikselach, **bez EXIF** (bez daty, miejsca i modelu
+  telefonu); robi ją kod natywny (`PhotoPreparation.kt`). Nazwa `zdjecia/<32 znaki hex>.jpg` względem `media/` — nic nie mówi
+  o spotkaniu ani osobie. Przygotowane zdjęcie czeka w `photos-incoming/` obok `media/` (poza kopią, odciskiem i odtworzeniem; start
+  aplikacji je czyści);
+- **dodanie:** plik przeniesiony do `media/` z czasem „teraz” **przed** transakcją, w niej wiersz `media` i łącze na końcu listy
+  (`position` 0, 1, 2…); zdjęcie należy do spotkania **albo** osoby ([[zdjecia]] F-i). Zdjęcia z „Nowego spotkania” — w transakcji spotkania;
+- **usunięcie:** łącze, dalsze o miejsce w górę, wiersz `media` bez innego łącza — jedna transakcja; plik zostaje. „Cofnij” wstawia te
+  same wiersze na to samo miejsce i **odmawia, gdy pliku nie ma**. Odcisk po „Cofnij” = odcisk przed usunięciem (prawdziwa kopia:
+  1186 z 1186 zdjęć, 1029 z 1029 spotkań ze zdjęciem);
+- **sprzątanie:** plik w `media/` bez wiersza, starszy niż godzina, znika — pod zamkiem danych, przed każdą kopią i przy starcie; potem
+  puste katalogi. Plik z wierszem nigdy;
+- **odcisk:** liczy SHA-256 każdego pliku zdjęcia (definicja bez zmian). W silniku aplikacji natywnie (`MessageDigest`; decyzja autora
+  po kroku 0 — Dart 8,6 s, natywnie ok. 1 s przy 186 MB na emulatorze), w izolatach i kopii w tle — w Darcie; kopia czyta każde zdjęcie
+  raz dla stanu bieżącego i wszystkich stanów dni;
+- **import do przejścia (D1 = a):** zdjęcie liczy się raz jako wpis spoza kopii — wczytanie odmawia, dopóki wiersz albo jego plik jest;
+- **usunięcie osoby** ze zdjęciem — odmowa jak dotąd (D1 = b z [[ISSUE-012-persons]]).
 
 ## Schema changes
 

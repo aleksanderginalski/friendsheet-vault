@@ -5,7 +5,7 @@ status: active
 owner: ui
 source: "wybór autora 2026-12-16 ([[kierunki]] → Choice) · kierunki.md (The four directions, Contrast 2026-12-15, Version 9) · awatary.md · SESSION_STATE D-004, D-013 · friendsheet-code/lib/app/theme.dart i lip_button.dart (stan 2026-12-16) · Flutter 3.41.1 (domyślne role Material 3) · WCAG 2.2 · Android accessibility · wzór procesu: Grobing 05_DESIGN/brand/style-b.md"
 created: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Styl D — wytyczne wizualne
@@ -43,6 +43,10 @@ dźwięki; bez serii dni i punktów, bo to dziennik, a nie nauka na czas. **Ekra
 | nieaktywne / na nim | `off` / `onOff` | — | wyłączony przycisk z wargą: szary, bez wargi, nie wciska się | — (bez progu, *Thresholds*) |
 | błąd | `error` | `error` (`onError` = tło, dziś nieużywane) | komunikat pod polem, ramka i etykieta pola z błędem, komunikat pod „Zrób kopię teraz”, błąd odczytu stanu kopii | działanie, ozdoba |
 | uwaga / na niej | `errorContainer` / `onErrorContainer` | to samo | kontener uwagi (`WarningBox`), panel odmowy i przerwania | sam kolor — zawsze ikona i słowo („Uwaga:”, „Nie wczytano”) |
+
+**Podgląd zdjęcia** ([[zdjecia]] F-b, od [[ISSUE-017-photos]]): zawsze **w wartościach trybu ciemnego**, także w jasnym trybie telefonu —
+tło, tekst, tekst pomocniczy, akcent, paski systemowe i okno nad podglądem. To reguła, nie nowa rola: wartości i ich pomiar są ciemne
+(najciaśniej akcent / tło 7,80, z nakładką 7,08). W kodzie `Theme(data: FriendsheetTheme.dark)` w `photo_viewer_screen.dart`.
 
 ### Roles described now, not in code yet
 Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopisuje pomiar z wartości w kodzie. Wartości pokazane autorowi:
@@ -268,6 +272,9 @@ Wartości zmienia `dev` w `theme.dart`, zachowanie przycisku w `lip_button.dart`
 - **Wygląd na prawdziwym telefonie** autora — ISSUE-022.
 
 ## History
+- 2026-12-19 — v1.10 (`docs` przy zamknięciu [[ISSUE-017-photos]], według [[zdjecia]] i przeglądu `ui`): reguła *podgląd zdjęcia* —
+  role ciemne w obu trybach, także okno usunięcia nad podglądem. Bez nowych ról i bez zmian wartości palety; miniatury mają promień 14 dp
+  jak pole i kafelek.
 - 2026-12-18 — v1.9 (`docs` przy zamknięciu [[ISSUE-014-activities]], według specyfikacji [[aktywnosci]] i przeglądu `ui`): rola *kolory
   osób i aktywności* — aktywności w kodzie, 12 kolorów, kolor rodziny (K-b); *Icons* — mapa kluczy starej aplikacji; *Known gaps* — ramka
   fokusu na ikonie w siatce. Bez nowych ról i bez zmian wartości dotychczasowej palety.

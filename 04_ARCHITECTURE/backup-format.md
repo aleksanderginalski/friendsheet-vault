@@ -4,7 +4,7 @@ type: architecture
 status: active
 source: "[[ADR-004-backup-format-and-history]] · [[ISSUE-006-backup]] · wzór: Grobing `04_ARCHITECTURE/backup-format.md` (format v1 Grobinga)"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 ---
 
 # Format kopii — v1
@@ -36,7 +36,7 @@ updated: 2026-12-15
 |---|---|
 | `friendsheet.db` | migawka bieżącej bazy SQLite (`VACUUM INTO`); schemat w [[data-model]], wersja w `PRAGMA user_version` |
 | `history/RRRR-MM-DD.db` | stan bazy z końca dnia (ostatnia kopia tego dnia, kalendarz telefonu), po jednym na dzień z kopią; 30 najnowszych dni, od najstarszego. Dzisiejszy stan jest też tutaj |
-| `media/<ścieżka>` | każdy plik zdjęcia z prywatnego folderu aplikacji, po ścieżce; do ISSUE-017 pusto |
+| `media/<ścieżka>` | każdy plik zdjęcia z prywatnego folderu aplikacji, po ścieżce. Od [[ISSUE-017-photos]]: `media/zdjecia/<32 znaki hex>.jpg` — JPEG ≤ 2048 px bez EXIF ([[ADR-005-photo-access-copy-and-consistency]]); plik bez wiersza starszy niż godzina znika przed kopią (sprzątanie), więc kopia ma każdy plik, który nazywa jej migawka |
 | `manifest.json` | opis kopii (niżej), na końcu, bo sumy liczone są w tym samym przebiegu, w którym plik trafia do archiwum |
 
 ## manifest.json
@@ -47,7 +47,7 @@ updated: 2026-12-15
 | `schema_version` | liczba | `PRAGMA user_version` migawki bieżącej |
 | `record_counts` | obiekt: tabela → liczba | liczba wierszy każdej tabeli migawki bieżącej (bez `sqlite_*`) |
 | `data_fingerprint` | tekst, 64 znaki hex | odcisk danych z ekranu „Stan danych” (`lib/data/data_state.dart`; na ekranie pierwsze 16 znaków) |
-| `history[]` | lista `{day, path, schema_version, data_fingerprint}` | każdy stan dnia: dzień `RRRR-MM-DD`, ścieżka w archiwum, wersja schematu i odcisk tego stanu. Odcisk stanu liczy się **z plikami zdjęć tej kopii** — stanów zdjęć z dawnych dni kopia nie ma, więc tyle da odtworzenie tego dnia (do ISSUE-017 zdjęć nie ma, bez różnicy). Stan w innej wersji schematu czyta się bez migracji |
+| `history[]` | lista `{day, path, schema_version, data_fingerprint}` | każdy stan dnia: dzień `RRRR-MM-DD`, ścieżka w archiwum, wersja schematu i odcisk tego stanu. Odcisk stanu liczy się **z plikami zdjęć tej kopii** — stanów zdjęć z dawnych dni kopia nie ma, więc tyle da odtworzenie tego dnia — od [[ISSUE-017-photos]] skróty zdjęć liczone raz na kopię dla wszystkich stanów (ta sama wartość). Stan w innej wersji schematu czyta się bez migracji |
 | `files[]` | lista `{path, size, sha256}` | każdy plik archiwum poza samym manifestem |
 
 ## Opening a backup without Friendsheet (PC)
@@ -85,6 +85,12 @@ Z [[ISSUE-006-backup]] → *Verification* (2026-12-15):
 - kopia z prawdziwych danych (testowy klucz, tylko na komputerze): odcisk `a27902c2d1f15ef1…` = ISSUE-004, liczby = RECON, niezależny SQLite
   w Pythonie `integrity_check` ok;
 - rozmiar: wymyślona kopia w rozmiarze prawdziwej, 31 stanów → tar 17,33 MB, **tar.gz 5,31 MB**; prawdziwa z jednym stanem 0,46 MB.
+
+Z [[ISSUE-017-photos]] → *Dev report*, *Verification* (2026-12-19), **zdjęcia**:
+- rozmiar: 243 wymyślone zdjęcia 2048 px po 0,77 MB (186,5 MB) → plik kopii 187,0 MB, kopia 45 s na emulatorze w buildzie profile;
+  przed poprawką (zdjęcia haszowane osobno dla każdego z 31 stanów) 173 s przy połowie danych;
+- prawdziwa kopia z wymyślonymi zdjęciami (1186), zapisana kodem aplikacji i otwarta: odcisk = odcisk danych, te same SHA-256 plików;
+- kopia z 7 zdjęciami z jednego emulatora odtworzona przez ekran na drugim: ten sam odcisk, plik kopii przed i po ten sam.
 
 Z [[ISSUE-007-restore]] → *Verification* (2026-12-15), **odtworzenie w aplikacji**:
 - kopia zapisana na jednym emulatorze, odtworzona przez ekran na drugim: odcisk = źródło; plik kopii przed i po odtworzeniu ten sam

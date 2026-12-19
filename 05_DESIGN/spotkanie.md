@@ -1,9 +1,9 @@
 ---
 screen: "Spotkanie (szczegóły)"
-tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]]", "[[ISSUE-012-persons]] (#P4 → ekran osoby)", "[[ISSUE-014-activities]] (ikony aktywności i grup)"]
+tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]]", "[[ISSUE-012-persons]] (#P4 → ekran osoby)", "[[ISSUE-014-activities]] (ikony aktywności i grup)", "[[ISSUE-017-photos]] (zdjęcia — #P17)"]
 journey-step: "PROJECT_BRIEF §1 („kto był, co się działo”) — szczegóły jednego wspomnienia; §3a, krok 2 (notatki dopisywane później, poprawiane i usuwane — ISSUE-011)"
-mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html (telefony „Spotkanie”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik) · ISSUE-011: file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (warianty O4 i O5)"
-updated: 2026-12-18
+mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html (telefony „Spotkanie”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik) · ISSUE-011: file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (warianty O4 i O5) · ISSUE-017: file:///C:/Programowanie/Friendsheet/_prototypy/zdjecia/makieta-zdjecia.html, 2026-12-19 — od razu w trwałym miejscu poza gitem (warianty O4: M1 / M2)"
+updated: 2026-12-19
 ---
 
 # Spotkanie — specyfikacja
@@ -34,6 +34,7 @@ usuwa notatkę albo całe spotkanie, z możliwością cofnięcia.
 - **Osoba (#P4)** → [[osoba]] (ekran tej osoby; jej spotkania stamtąd jednym dotknięciem — [[osoba]] #R4). Wstecz → tutaj, spotkanie
   czytane od nowa (imię mogło się zmienić). O2 = ekran osoby (stop #1 [[ISSUE-012-persons]], 2026-12-17); do ISSUE-012 osoba prowadziła
   do [[lista-spotkan]] z filtrem (P-d). Przepisane w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu.
+- **Zdjęcia (#P17, ISSUE-017):** miniatura → podgląd na cały ekran, „Dodaj zdjęcia” → systemowe okno wyboru — opis w [[zdjecia]].
 - **⋮ → „Usuń spotkanie”** → wariant O3 (*Open*): U1 — okno #P7, potem lista z paskiem #P8 · U2 — od razu lista z paskiem #P8.
 
 ## Elements in order
@@ -47,7 +48,8 @@ usuwa notatkę albo całe spotkanie, z możliwością cofnięcia.
 | P6 | **Notatki** — każda notatka jako panel (powierzchnia, promień 16 dp, wnętrze 14 dp, z prawej 40 dp na ✎), tekst 400, w kolejności. **Od [[ISSUE-011-notes]] cały panel jest przyciskiem:** dotknięcie otwiera poprawianie (W1 — arkusz #P10, W2 — pole #P6b w miejscu panelu); w prawym górnym rogu ikona ✎ (`edit_rounded`, 18 dp, tekst pomocniczy) jako znak, że się da. Zaznaczanie i kopiowanie tekstu przenosi się do pola poprawiania (przytrzymanie). Czytnik: „Notatka 1 z 2: …, przycisk” z podpowiedzią działania „poprawić” — jak wiersze osób #P4 (od ISSUE-012 „pokazać osobę”); przyjęte w przeglądzie `ui` 2026-12-17 zamiast „Popraw” w nazwie, które czytnik czytałby jak dalszy ciąg notatki. **Bez notatek** — sam #P6a; zdanie „Bez notatki.” znika, bo przycisk mówi to samo | przycisk (panel) | dotknięcie → poprawianie | — | — | warunek 3 [[ISSUE-010-meeting-list]] · warunek 3 [[ISSUE-011-notes]] · stara: notatka z „X”, bez poprawiania · decyzja projektowa P-g |
 | P6a | **„Dopisz notatkę”** — przycisk tekstowy z ikoną `add_rounded` pod ostatnią notatką (bez notatek — pod nagłówkiem „Notatki”) | przycisk | W1 → arkusz #P10 (dopisywanie); W2 — zamiast przycisku stoi pole #P6b | — | — | warunek 2 [[ISSUE-011-notes]] |
 | P6b | *wariant W2 — odrzucony na stopie #1 (O5 = W1), zostaje jako zapis:* **pole na szczegółach** — pod notatkami pole wielowierszowe „Dopisz kilka słów…”; po dotknięciu klawiatura, pod polem „Anuluj” i „Dopisz” (wyłączone, dopóki pole puste). Poprawianie: dotknięta notatka zamienia się w to samo pole z jej tekstem, pod nim „Usuń” · „Anuluj” · „Zapisz” | pole · przyciski | jak obok; „Usuń” → #P16 | puste | jak #P12, #P14 | stara: pole pod notatkami i okrągły „+” · wariant O5 |
-| P7 | *tylko U1:* **Okno „Usunąć spotkanie?”** — „„Planszówki u Testyny” (2015-06-12) zniknie razem z 2 notatkami. Osoby i aktywności zostają w dzienniku.” (bez notatek: bez „razem z …”; jedna: „razem z notatką”). Przyciski tekstowe: „Zostaw” · „Usuń” | okno | „Usuń” → usunięcie → [[lista-spotkan]] z #P8 | — | — | warunek 5 · ADR-022 Grobinga (okno mówi, co zniknie i co zostaje) |
+| P17 | **„Zdjęcia”** ([[ISSUE-017-photos]]) — sekcja z [[zdjecia]] (#Z1–#Z7) z kontekstem spotkania („Planszówki u Testyny · 2015-06-12” w podglądzie, „ze spotkania „Planszówki u Testyny”” w oknie usunięcia). Miejsce — wariant O4: **M1 (rekomendacja): pod #P6a**, ostatnia sekcja ekranu · **M2: pod #P3**, nad „Kto” — ze zdjęciami nagłówek i siatka, bez zdjęć jedna linia „Dodaj zdjęcia”. W trybie poprawiania (*Edit mode* [[nowe-spotkanie]]) zdjęć nie ma — zmienia się je tutaj, od razu | sekcja | jak [[zdjecia]] | — | — | [[ISSUE-017-photos]] warunki 1, 3, 4 · decyzja P-k · O4 |
+| P7 | *tylko U1:* **Okno „Usunąć spotkanie?”** — „„Planszówki u Testyny” (2015-06-12) zniknie razem z 2 notatkami. Osoby i aktywności zostają w dzienniku.” (bez notatek: bez „razem z …”; jedna: „razem z notatką”). Przyciski tekstowe: „Zostaw” · „Usuń”. **Od [[ISSUE-017-photos]]** zdanie liczy też zdjęcia: „… zniknie razem z 2 notatkami i 3 zdjęciami. Osoby i aktywności zostają w dzienniku, a oryginały zdjęć — w galerii telefonu.” (same zdjęcia: „razem z 3 zdjęciami”, jedno: „ze zdjęciem”). Przy jednym zdjęciu druga część w liczbie pojedynczej: „… a oryginał zdjęcia — w galerii telefonu.” (przegląd `ui` 2026-12-19, według zbudowanego ekranu) | okno | „Usuń” → usunięcie → [[lista-spotkan]] z #P8 | — | — | warunek 5 · ADR-022 Grobinga (okno mówi, co zniknie i co zostaje) |
 | P8 | **Pasek „Cofnij”** — na liście, od dołu, nad dolnym paskiem z „Nowe spotkanie” ([[lista-spotkan]] #8): „Usunięto „Planszówki u Testyny”.” (nazwa skrócona wielokropkiem do jednej linii) + przycisk tekstowy **„Cofnij”** (rola *działanie na pasku*, *Style rules applied*). Znika po **4 s (U1)** albo **8 s (U2)**; **nie znika sam, gdy działa czytnik ekranu** albo gdy w ustawieniach jest dłuższy „Czas na działanie” (wtedy ten czas). Czytnik ogłasza „Usunięto spotkanie Planszówki u Testyny. Cofnij, przycisk”. Po „Cofnij” — „Przywrócono spotkanie.” (2 s, bez działania) i spotkanie jest na swoim miejscu listy | pasek | „Cofnij” = wszystko wraca, z tymi samymi `id` | — | — | warunek 5 · ADR-022 Grobinga (4 s, K2; przy czytniku nie znika — WCAG 2.2 SC 2.2.1) · wzór kodu: Grobing `lib/app/widgets/deletion.dart` — `recommendedTimeout` (kanał do Androida: „Czas na działanie”) i `persist` przy czytniku; Flutter 3.41 trzyma pasek z akcją, więc czas jawnie |
 | P9 | **Pasek „Zapisano zmiany.”** po powrocie z poprawiania — ta sama rola, 4 s, bez działania; czytnik ogłasza. **Notatka ([[ISSUE-011-notes]]):** „Zapisano notatkę.” po dopisaniu i po poprawce — tutaj albo na starcie, jeśli arkusz otwarto stamtąd | pasek | — | — | — | warunek 4 · decyzja projektowa P-c |
 | P8n | **Pasek „Cofnij” po usunięciu notatki** ([[ISSUE-011-notes]]) — tutaj, od dołu: „Usunięto notatkę.” + „Cofnij”; te same reguły co #P8 (4 s, przy czytniku i dłuższym „Czasie na działanie” nie znika sam). Po „Cofnij” notatka wraca **na swoje miejsce** — „Przywrócono notatkę.” (2 s) | pasek | „Cofnij” = notatka wraca z tym samym `id` i miejscem | — | — | warunek 4 · P-i |
@@ -73,7 +75,7 @@ usuwa notatkę albo całe spotkanie, z możliwością cofnięcia.
 | zapis notatki w toku | „Zapisz notatkę” i „Usuń notatkę” nieaktywne, **bez wskaźnika**; pole zostaje aktywne, tylko do odczytu, żeby przy błędzie klawiatura i tekst zostały. Odstępstwo `dev` 2, przyjęte w przeglądzie `ui` 2026-12-17: zapis w bazie w telefonie trwa milisekundy, wskaźnik by tylko mignął; tak samo zapisuje „Nowe spotkanie” ([[nowe-spotkanie]]). Wskaźnik 24 dp ([[style]] → *działanie w toku*) zostaje dla działań, które widać w czasie (kopia, wczytanie, odtworzenie) |
 | błąd | spotkania już nie ma (np. usunięte w innym miejscu) → powrót na listę · błąd odczytu: „Nie udało się odczytać spotkania.” w kolorze błędu · nieudane usunięcie: pasek „Nie usunięto spotkania. Spróbuj jeszcze raz.”, spotkanie zostaje · **nieudane „Cofnij”:** pasek „Nie udało się przywrócić spotkania. Jest w kopii: ⋮ → Odtwórz z kopii.” — bez czasu, z „OK” · **notatka ([[ISSUE-011-notes]]):** nieudany zapis — arkusz zostaje **z tekstem**, pod przyciskiem w kolorze błędu „Nie zapisano notatki. Spróbuj jeszcze raz.”; nieudane usunięcie — arkusz zostaje, w tym samym miejscu i kolorze błędu „Nie usunięto notatki. Spróbuj jeszcze raz.”, czytnik ogłasza (odstępstwo `dev` 3, przyjęte w przeglądzie `ui` 2026-12-17: arkusz jest otwarty, a pasek stanąłby pod przyciemnieniem i pod samym arkuszem; błędy arkusza mają jedno miejsce); nieudane „Cofnij” — „Nie udało się przywrócić notatki. Jest w kopii: ⋮ → Odtwórz z kopii.” z „OK” |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; pasek komunikatu jasny na ciemnym (rola niżej); arkusz w kolorze tła, od ekranu odcina go przyciemnienie |
-| tryb pokazywania (ISSUE-020) | **bez sekcji „Notatki” (P6, P6a, P6b)** — ani nagłówka, ani „Dopisz notatkę”; arkusz się nie otwiera; bez „Popraw” i ⋮ — pokazuje się, nie zmienia |
+| tryb pokazywania (ISSUE-020) | **bez sekcji „Notatki” (P6, P6a, P6b)** — ani nagłówka, ani „Dopisz notatkę”; arkusz się nie otwiera; bez „Popraw” i ⋮ — pokazuje się, nie zmienia; **zdjęcia (#P17) zostają**, bez „Dodaj zdjęcia” ([[zdjecia]] → *States*) |
 
 ## Sketch
 ```
@@ -201,6 +203,11 @@ albo wersji Fluttera** (stała nakładki `SnackBarAction` jest w kodzie Fluttera
 | 5 od razu | [[nowe-spotkanie]] #11 bez zmian | — |
 | 8 wygląd i dostępność | *Style rules applied* (pomiar 2026-12-17), *States* (200 %, ciemny), P6 (czytnik), #P8n | — |
 
+| Warunek [[ISSUE-017-photos]] | Element | Jak widać spełnienie |
+|---|---|---|
+| 1, 3, 4 dodanie, pokazanie, usuwanie | #P17 → [[zdjecia]] | wzór, stany i pomiar w [[zdjecia]] |
+| 5 usunięcie spotkania ze zdjęciami | #P7, #P8 | okno mówi, ile zdjęć zniknie i że oryginały zostają w galerii; „Cofnij” przywraca je razem ze spotkaniem |
+
 ## Decisions
 | # | Decyzja projektowa | Dlaczego | Co ją obali |
 |---|---|---|---|
@@ -214,8 +221,11 @@ albo wersji Fluttera** (stała nakładki `SnackBarAction` jest w kodzie Fluttera
 | P-h | Arkusz z kontekstem (nazwa, kiedy, kto) zamiast osobnego ekranu ([[ISSUE-011-notes]]) | Ten sam arkusz działa nad startem i nad spotkaniem, więc dopisanie ze startu nie zmienia ekranu; kontekst przypomina, o czym piszesz, gdy klawiatura zasłania resztę | autor chce przy pisaniu widzieć całe spotkanie (wtedy W2) |
 | P-j | „Od razu” bez nowego pytania po zapisie spotkania — [[nowe-spotkanie]] #11 bez zmian ([[ISSUE-011-notes]], warunek 5) | Pole notatki już stoi na „Nowym spotkaniu” (H2 11 · 7). Spotkanie zapisane bez notatki od razu dostaje „Dopisz” na starcie, na który panel „Zapisane!” i tak wraca; drugi przycisk w panelu, który znika po 4 s, byłby celem w ruchu | autor zapisuje bez notatki i do następnego dnia zapomina, co chciał dopisać |
 | P-i | Usuwanie notatki jak spotkania: okno, potem „Cofnij” 4 s ([[ISSUE-011-notes]]) | Wybór autora D3 = U1 w [[ISSUE-010-meeting-list]] („dane są niezastąpione, a pasek łatwo przeoczyć”); jeden wzór usuwania w całej aplikacji. Stara usuwała od razu, bez cofnięcia | autor uzna okno za przeszkodę przy notatce — wtedy samo „Cofnij” |
+| P-k | Zdjęcia jako ostatnia sekcja, pod notatkami (M1, [[ISSUE-017-photos]]) | Kolejność z wizji: kto był, co się działo, jak to wyglądało; „Dodaj zdjęcia” stoi tak jak „Dopisz notatkę”, więc notatka i zdjęcie — dwie drogi kroku 2 — są w jednym miejscu | autor otwiera spotkanie dla zdjęć i przewija do nich (wtedy M2) |
 
 ## Open
+**Rozstrzygnięte na stopie #1 [[ISSUE-017-photos]] (2026-12-19) — było `⚠️ OPEN`: O4 = M1** (stop #2 „ok”). Rozważane: **O4 — M1 / M2** (miejsce #P17) — opis i rekomendacja w [[zdjecia]] → *Open*; makieta `_prototypy/zdjecia/makieta-zdjecia.html`.
+
 **[[ISSUE-012-persons]] — stop #1 2026-12-17 („Róbmy jak rekomendujesz”): #P4 → [[osoba]].** #P4, *Navigation* i P-d przepisane
 w przeglądzie `ui` 2026-12-17 według zbudowanego ekranu. Było: **O2 — cel #P4.** Rekomendacja: osoba prowadzi do [[osoba]] (P-d przewidziało
 tę zmianę; lista spotkań z filtrem jest stamtąd o jedno dotknięcie, [[osoba]] #R4). Druga opcja: zostaje [[lista-spotkan]] z filtrem.

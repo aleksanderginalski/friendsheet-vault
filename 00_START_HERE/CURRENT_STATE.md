@@ -30,14 +30,17 @@ z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
 ## In progress
 - [[ISSUE-018-photos-from-folder]] — zbudowane i sprawdzone, czeka na autora (niżej).
 
-Następne z kolejki: ISSUE-019.
+Następne z kolejki: ISSUE-020.
 
 ## Next
-Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → **ISSUE-019 → 020 → 021 → 032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
+Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → **ISSUE-020 → 021 → 032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
 poprawki, **ISSUE-022** (Google Play — autor 2026-12-30: „dopiero po sesji oceny”; zmienia R7 z [[2026-12-19-retro-02]]), końcówki 018, 027
 i 029 na prawdziwych danych, ISSUE-023 (przejście).
 
 ## Recently done
+- [[ISSUE-019-shared-story]] (2026-12-30) — wspólna historia osoby, pary albo grupy ([[wspolna-historia]]): rok po roku albo wszystkie lata,
+  „co najmniej N z M” z liczbą spotkań przy każdym N, powtarzające się spotkania w jednym wpisie, notatki, zdjęcia, tematy. Wejścia: osoba,
+  para, grupa, start → ⋮. Prawdziwa kopia: 0 niezgodnych w 1983 listach. Tylko odczyt. Stop #2 odłożony do sesji oceny.
 - [[ISSUE-018-photos-from-folder]] (zbudowane 2026-12-30, **otwarte**) — komputer: strona, na której autor zatwierdza wątpliwe zdjęcia,
   i jedna paczka ([[ADR-006-package-from-the-computer]]); telefon: „Stan danych” → „Wczytaj paczkę zdjęć”, podsumowanie przed zapisem,
   „Cofnij” całej paczki. Prawdziwy folder: 194 z 243 zdjęć ma proponowane spotkanie, paczka i kopia po ok. 71 MB. Bez zmiany schematu.
@@ -74,7 +77,7 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   ISSUE-022 (te same ekrany na telefonie).
 
 ## Retro
-**1 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
+**2 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko

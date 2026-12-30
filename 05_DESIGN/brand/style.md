@@ -5,7 +5,7 @@ status: active
 owner: ui
 source: "wybór autora 2026-12-16 ([[kierunki]] → Choice) · kierunki.md (The four directions, Contrast 2026-12-15, Version 9) · awatary.md · SESSION_STATE D-004, D-013 · friendsheet-code/lib/app/theme.dart i lip_button.dart (stan 2026-12-16) · Flutter 3.41.1 (domyślne role Material 3) · WCAG 2.2 · Android accessibility · wzór procesu: Grobing 05_DESIGN/brand/style-b.md"
 created: 2026-12-16
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Styl D — wytyczne wizualne
@@ -67,7 +67,7 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
 
 | Do czego | Waga | Gdzie w kodzie |
 |---|---|---|
-| tytuły: pasek ekranu, duże nagłówki, tytuł okna | 800 | `display*`, `headline*`, `titleLarge` |
+| tytuły: pasek ekranu (**22 sp**, `BarTitle`), duże nagłówki (nazwa w treści: 24 sp, `screenHeadline`), tytuł okna | 800 | `display*`, `headline*`, `titleLarge` |
 | etykiety i nagłówki sekcji, „Uwaga:” | 700 | `titleMedium`, `titleSmall`, `label*`; przycisk tekstowy 15 sp |
 | treść | 400 | `body*` |
 | wyróżnienie w treści (np. wiersz z różnicą „≠”) | 600 | `data_rows.dart` |
@@ -77,6 +77,9 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
   czytane litera po literze. Przycisk tekstowy (linki, przyciski okien) i cała reszta tekstu — zwykła pisownia.
 - **Odcisk danych:** systemowy krój o stałej szerokości (`monospace`), nie Nunito — odcisk porównuje się znak po znaku. Liczby w wierszach
   mają cyfry tabelaryczne.
+- **Tytuł paska to krótki, stały napis aplikacji** („Osoby”, „Kto przy”) w jednej linii 22 sp; gdy brakuje miejsca (wąski ekran, 200 %,
+  przycisk obok), zmniejsza się, zamiast tracić litery. **Nazwa z dziennika nie stoi w pasku** — może mieć 50 znaków, więc jest
+  nagłówkiem w treści i się zawija (od [[ISSUE-035-bar-title]]). Wyjątek: podgląd zdjęcia, gdzie nazwa jest dopiskiem z wielokropkiem.
 - **Wielkość:** skala Material 3 Fluttera bez zmian; tekst rośnie z ustawieniem telefonu. Nunito jest szersze od Roboto — przejście przy
   200 % sprawdza `qa` ([[ISSUE-008-style]] → *Verification steps*).
 
@@ -272,6 +275,8 @@ Wartości zmienia `dev` w `theme.dart`, zachowanie przycisku w `lip_button.dart`
 - **Wygląd na prawdziwym telefonie** autora — ISSUE-022.
 
 ## History
+- 2026-12-30 — v1.11 ([[ISSUE-035-bar-title]]): *Typography* — tytuł paska naprawdę ma 22 sp (od [[ISSUE-008-style]] miał ok. 14: motyw
+  brał styl bez wielkości), reguła krótkiego tytułu i nazwy jako nagłówka w treści.
 - 2026-12-19 — v1.10 (`docs` przy zamknięciu [[ISSUE-017-photos]], według [[zdjecia]] i przeglądu `ui`): reguła *podgląd zdjęcia* —
   role ciemne w obu trybach, także okno usunięcia nad podglądem. Bez nowych ról i bez zmian wartości palety; miniatury mają promień 14 dp
   jak pole i kafelek.

@@ -3,7 +3,7 @@ screen: "Statystyki (z „Kto przy: …”)"
 tasks: ["[[ISSUE-016-statistics]]"]
 journey-step: "PROJECT_BRIEF §3 Must „proste podsumowanie roku” — z kim i co najczęściej, rok do roku; zakres trzech kart starej aplikacji (odpowiedź autora 2026-12-18, [[ISSUE-016-statistics]] → Scope)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/statystyki/makieta-statystyki.html, 2026-12-18 (sekcja A — rekomendacja, telefon 2 klikalny; B — warianty O1–O6; C — stany). Trwała kopia poza repo, w _prototypy/"
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Statystyki — specyfikacja
@@ -33,7 +33,7 @@ miejsca, a lata chce zmieniać palcem na dole, nie zasłaniając wyników).
 
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|
-| ST1 | **Pasek:** strzałka wstecz i tytuł „Statystyki”; na „Kto przy” — „Kto przy: Planszówki” (do dwóch linii, potem wielokropek) | pasek | wstecz | — | — | wzór [[lista-grup]] |
+| ST1 | **Pasek:** strzałka wstecz i tytuł „Statystyki”; na „Kto przy” — „Kto przy”, a nazwa aktywności jest nagłówkiem w treści (#ST11, od [[ISSUE-035-bar-title]]) | pasek | wstecz | — | — | wzór [[lista-grup]] |
 | ST2 | **Rok — na dole ekranu, przypięty** (nad paskiem systemu, kreska 1 dp nad nim): z lewej ‹ (starszy rok), w środku rok (waga 800, 24 sp — `headlineSmall` ze skali M3, [[style]] → *Typography*; przegląd `ui` 2026-12-19, było 26 sp) z ⌄ i pod nim „205 spotkań · 87 osób” (tekst pomocniczy, polska odmiana, twarda spacja w tysiącach), z prawej › (nowszy). Strzałka na końcu listy lat — nieaktywna (rola *nieaktywne*). Cele 48 dp. Czytnik: „Poprzedni rok, 2025”, „Rok 2026, 205 spotkań, 87 osób, wybierz rok”, „Następny rok, 2027” | przycisk · przycisk · przycisk | ‹ › zmieniają rok o jeden z listy lat; dotknięcie roku → #ST3; **przeciąganie palcem w poziomie po pasku roku: co 48 dp rok dalej, od razu** — w prawo starszy, w lewo nowszy, na końcu listy lat staje (ST-k) | rok bieżący, jeśli ma spotkania, inaczej najnowszy | lata = lata dni spotkań | warunek „Rok” · stara: `YearStepper` (strzałki, przesunięcie palcem, przeciąganie) · liczby pod rokiem — **decyzja ST-a** |
 | ST3 | **Arkusz „Rok”:** lata od najnowszego, w wierszu rok (700) i „189 spotkań” (tekst pomocniczy, z prawej); wybrany — rola *wybrane* i ✓ | arkusz · lista | wiersz → ten rok, arkusz się zamyka | wybrany rok widoczny (lista przewinięta do niego) | — | decyzja ST-b (skok o 10 lat jednym dotknięciem) |
 | ST4 | **Kafelki „Z kim” · „Co”** (O2 = U-a): dwa kafelki wyboru **szerokości napisu**, z lewej w jednym rzędzie z #ST5 (runda 2; było: na całą szerokość), wybrany z ✓ | wybór | dotknięcie przełącza; lista od góry | „Z kim” (autor: najczęściej rozkład interakcji) | — | warunki rozkład i podział · O2 |
@@ -43,7 +43,7 @@ miejsca, a lata chce zmieniać palcem na dole, nie zasłaniając wyników).
 | ST8 | **Wiersz osoby** (O5 = W-a, O6 = L-a): kółko 40 dp z inicjałem w kolorze osoby (od ISSUE-033 — popiersie na tym miejscu); **imię i nazwisko** (700, 16 sp, do dwóch linii, potem wielokropek; bez nazwiska — samo imię); pod nim **słupek** 8 dp (K-a: rola *obrys*, zaokrąglony koniec 4 dp, długość = wartość / wartość pierwszego wiersza listy; wartość 0 — bez słupka); pod słupkiem **linia porównania** (tekst pomocniczy, 12 sp, waga 600 — `bodySmall` jak linia #LO6; przegląd `ui` 2026-12-19, było 13 sp): „▲ 18 % wobec 2025” · „▼ 11 % wobec 2025” · „bez zmian” · „nowa w 2026”; bliźniak bez rozróżnienia nazwiskiem dostaje przed nią „ksywka: Zmyślka · ” (reguła #LO6 [[lista-osob]]); bliźniak **bez** ksywki — bez dopisku (decyzja ST-j). W trybie „Łącznie” — bez linii porównania (poza ksywką). Z prawej **wartość** (800, 18 sp, cyfry tabelaryczne; 0 — kolorem tekstu pomocniczego). Cały wiersz jednym celem, min. 68 dp | wiersz | → [[osoba]] | — | — | warunki rozkład, kto przy · stara: pionowe słupki 56 dp, imię 9 sp |
 | ST9 | **Wiersz aktywności** (O4 = P-a): rodzina — kółko 40 dp z białą ikoną w kolorze rodziny, nazwa (700), słupek, linia porównania, wartość; **podrzędne pod swoją nadrzędną** z wcięciem i linią drzewa jak na [[aktywnosci]] — kółko 28 dp, nazwa (600, 15 sp), słupek, porównanie, wartość (700, 16 sp). Rodziny w kolejności wartości nadrzędnej, podrzędne w kolejności swoich wartości; aktywność bez podrzędnych stoi jak rodzina. Słupki wszystkich wierszy liczone wobec największej wartości na liście | wiersz | → #ST11 dla tej aktywności | — | — | warunek podział · O4 · ikony i kolory: [[aktywnosci]] → *Icons* |
 | ST10 | **Stopka** (tekst pomocniczy): „Z kim”: „Liczba to suma wag spotkań. Spotkanie liczy się w całości każdej osobie, która na nim była.” · „Co”: „Liczba to suma wag spotkań z tą aktywnością. Nadrzędna liczy też spotkania zapisane z podrzędną.” · „Kto przy”: „Suma wag spotkań z tą aktywnością, na których ta osoba była.” (odstępstwo `dev` 4, przyjęte w przeglądzie `ui` 2026-12-19: nazwy aktywności nie da się odmienić, a pasek już ją podaje) | tekst | — | — | — | stara: okno „i” przy rozkładzie — **decyzja ST-c** |
-| ST11 | **„Kto przy: {aktywność}”:** #ST1 z nazwą i ikoną grupy, na górze listy „w: Gry · 23 spotkania w 2026” (dla aktywności bez nadrzędnej — samo „23 spotkania w 2026”), pod nim kafelek wybranej grupy (#ST6), #ST2 na dole; rok i grupa **własne** — na starcie te ze „Statystyk”, wstecz wraca do „Co” z jego rokiem (przegląd `ui` 2026-12-19), wiersze #ST8 **bez linii porównania** (stara: bez porównania), #ST10 | ekran | wiersz → [[osoba]]; zmiana roku zostawia aktywność | — | — | warunek „Kto przy aktywności” · stara: wybór aktywności nad wykresem — tu przejście z #ST9 (**decyzja ST-d**) |
+| ST11 | **„Kto przy: {aktywność}”:** #ST1 z tytułem „Kto przy” i ikoną grupy, na górze listy **kółko 56 dp i nazwa aktywności jako nagłówek** (24 sp, 800, zawija się; [[ISSUE-035-bar-title]]), pod nią „w: Gry · 23 spotkania w 2026” (dla aktywności bez nadrzędnej — samo „23 spotkania w 2026”), pod nim kafelek wybranej grupy (#ST6), #ST2 na dole; rok i grupa **własne** — na starcie te ze „Statystyk”, wstecz wraca do „Co” z jego rokiem (przegląd `ui` 2026-12-19), wiersze #ST8 **bez linii porównania** (stara: bez porównania), #ST10 | ekran | wiersz → [[osoba]]; zmiana roku zostawia aktywność | — | — | warunek „Kto przy aktywności” · stara: wybór aktywności nad wykresem — tu przejście z #ST9 (**decyzja ST-d**) |
 
 **Czytnik ekranu** (wiersz jednym węzłem, przecinki zamiast kropek): „Testyna Wymyślińska, 72, więcej o 18 % niż w 2025” · „…, mniej
 o 11 % niż w 2025” · „…, tyle samo co w 2025” · „…, nowa w 2026” · „…, 0, mniej o 100 % niż w 2025” · „Zmyśla Testowa, ksywka Zmyślka, 21, …” ·
@@ -106,12 +106,12 @@ Z wybraną grupą:  [Z kim ✓] [Co]   [Łącznie ✓]
                   [👥 Planszówkowicze ✕]        ← drugi rząd, gdy nie ma miejsca
 
 „Co” (P-a):                          „Kto przy: Planszówki”:
-│ (🍴) Jedzenie i picie       126  │  │ ←  Kto przy: Planszówki  👥 Grupa│
-│      ▼ 3 % wobec 2025            │  │ w: Gry · 23 spotkania w 2026     │
-│   │ (☕) Kawa                80  │  │ (P) Przykładek Zmyślony      34  │
-│   │ (🍽) Obiad               39  │  │ (T) Testyna Wymyślińska      29  │
-│ (🎲) Gry                    118  │  │ …        (rok ST2 na dole)       │
-│   │ (🧩) Planszówki ───────→ 101 │  │                                  │
+│ (🍴) Jedzenie i picie       126  │  │ ←  Kto przy              👥 Grupa│
+│      ▼ 3 % wobec 2025            │  │ Planszówki                       │
+│   │ (☕) Kawa                80  │  │ w: Gry · 23 spotkania w 2026     │
+│   │ (🍽) Obiad               39  │  │ (P) Przykładek Zmyślony      34  │
+│ (🎲) Gry                    118  │  │ (T) Testyna Wymyślińska      29  │
+│   │ (🧩) Planszówki ───────→ 101 │  │ …        (rok ST2 na dole)       │
 ```
 
 ## Taps

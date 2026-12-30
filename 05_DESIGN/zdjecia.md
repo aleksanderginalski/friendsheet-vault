@@ -3,7 +3,7 @@ screen: "Zdjęcia — sekcja „Zdjęcia” i podgląd na cały ekran"
 tasks: ["[[ISSUE-017-photos]]"]
 journey-step: "PROJECT_BRIEF §3a, krok 2 („dopisuje kilka słów albo zdjęcie — od razu albo następnego dnia”) · §1 („jak to wyglądało”; sygnał 2: spotkanie z notatką albo zdjęciem)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/zdjecia/makieta-zdjecia.html, 2026-12-19 — od razu w trwałym miejscu poza gitem (warianty O2 i O4)"
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Zdjęcia — specyfikacja
@@ -43,7 +43,7 @@ ekran, przybliża i — rzadko — usuwa z możliwością cofnięcia. Oryginał 
 
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|
-| V1 | **Pasek:** ← „Wróć” · tytuł **„2 z 5”** (tekst, 700), pod nim kontekst w jednej linii z wielokropkiem (tekst pomocniczy): przy spotkaniu „Planszówki u Testyny · 2015-06-12”, przy osobie „Testyna Wymyślińska” · menu ⋮ z pozycją **„Usuń zdjęcie”** (ikona kosza). **Bez ⋮:** zdjęcie ze spotkania pokazane u osoby (O2 = Z-b) i tryb pokazywania | pasek · menu | ⋮ → #V5 | — | — | warunek 4 · [[spotkanie]] P-a |
+| V1 | **Pasek:** ← „Wróć” · tytuł **„2 z 5”** (tekst, 700), pod nim kontekst w jednej linii z wielokropkiem (tekst pomocniczy): przy spotkaniu „Planszówki u Testyny · 2015-06-12”, przy osobie „Testyna Wymyślińska” · menu ⋮ z pozycją **„Usuń zdjęcie”** (ikona kosza); pasek rośnie z tekstem telefonu (56 → 75 dp, [[ISSUE-035-bar-title]]). **Bez ⋮:** zdjęcie ze spotkania pokazane u osoby (O2 = Z-b) i tryb pokazywania | pasek · menu | ⋮ → #V5 | — | — | warunek 4 · [[spotkanie]] P-a |
 | V2 | **Zdjęcie** — całe w ekranie, bez przycinania. **Przesunięcie w bok** → następne / poprzednie (bez zawijania z ostatniego na pierwsze). **Dwukrotne dotknięcie** przybliża 2× w miejscu dotknięcia, drugie oddala; **rozsunięcie palców** do 4×; przybliżone przesuwa się palcem, a do następnego zdjęcia przechodzi się po oddaleniu. Przy wyłączonych animacjach zdjęcie zmienia się bez przesuwania. Czytnik: „Zdjęcie 2 z 5 ze spotkania „Planszówki u Testyny”” (przy osobie: „… osoby Testyna Wymyślińska”) | obraz | jak obok | pierwsze dotknięte | — | warunek 3 · F-h |
 | V3 | **Dół:** przyciski tekstowe **„‹ Poprzednie”** i **„Następne ›”** (akcent, 48 dp), na końcach wyłączone. *Tylko przy zdjęciu ze spotkania pokazanym u osoby (Z-b):* między nimi „Pokaż spotkanie” → [[spotkanie]]. **Gdy słowa się nie mieszczą** — liczone z szerokości napisów przy danym ekranie i wielkości tekstu, nie tylko przy 200 % — oba przyciski schodzą do „‹” i „›” (cel 64 × 48 dp, dla czytnika „Poprzednie” / „Następne”, ta sama nazwa w podpowiedzi po przytrzymaniu), a „Pokaż spotkanie” bierze resztę miejsca i może zejść do dwóch linii (odstępstwo `dev`, przyjęte w przeglądzie `ui` 2026-12-19: stały próg 200 % przepuściłby wąski ekran przy 115 %, gdzie trzy napisy też się nie mieszczą; zrzuty `qa`: 411 dp / 100 % — słowa razem z „Pokaż spotkanie”, 360 dp / 200 % — słowa bez niego, strzałki z nim) | przyciski | dotknięcie, klawiatura | — | — | WCAG 2.2 SC 2.5.7 (przeciąganie ma zamiennik jednym dotknięciem) · F-h |
 | V4 | **Zdjęcie bez pliku** (#Z7): w miejscu zdjęcia ikona `broken_image_rounded` 48 dp i „Nie da się pokazać tego zdjęcia.” (tekst pomocniczy); ⋮ działa | tekst | — | — | — | stan błędu |

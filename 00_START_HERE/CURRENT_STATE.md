@@ -3,7 +3,7 @@ title: "Friendsheet — Current State"
 type: meta
 status: active
 created: 2026-12-14
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Current State
@@ -13,15 +13,31 @@ updated: 2026-12-19
 ## Maturity stage
 MVP.
 
+## Mode — one run to the end, then one review session
+**Decyzja autora 2026-12-30** („działaj z kolejnymi zadaniami, aż skończysz wszystko; masz moją zgodę na wszystko, co jest związane
+z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
+- zadania idą ciągiem w jednym przebiegu, każde z pełnym łańcuchem, commitem i pushem; wygląd rozstrzyga agent;
+- **oba stopy są odłożone do [[ISSUE-036-review-session]]**: w *Verification* stoi „odłożony”, nigdy „ok”, a każda decyzja podjęta za autora
+  ma odrzucony wariant i trafia na listę tej sesji;
+- **zmiana schematu bazy — zgoda z góry na dwie:** awatary (ISSUE-033, v2) i opisy zdjęć (ISSUE-029, v3), pod warunkiem: migawka i jedna
+  transakcja, test z każdej wcześniejszej wersji, prawdziwa kopia z tymi samymi liczbami i zgodnym odciskiem, `import.json` przeliczony.
+  Jedna niezgodność zatrzymuje zadanie;
+- prawdziwe zdjęcia (ISSUE-018): skrypt na tym komputerze wypisuje same liczby. MCP i opisy zdjęć (ISSUE-028, 029): tylko wymyślone dane,
+  prawdziwe uruchamia autor;
+- fałszywe trafienie strażnika w nazwie wymyślonej przez agenta: zmiana nazwy i zapis, bez czekania. Wyjątki na liście dalej tylko z autorem;
+- wszystkie inne stopy z `autonomous-flow.md` obowiązują: zadanie idzie do *Waiting for the author*, a przebieg bierze następne niezależne.
+
 ## In progress
-Nic.
+Nic. Następne z kolejki: ISSUE-018.
 
 ## Next
-**ISSUE-022** — instalacja z Google Play (testy wewnętrzne): baza otwiera się na telefonie, aktualizacja zachowuje dane; przed ISSUE-018
-z decyzji autora przy retro ([[2026-12-19-retro-02]], R7). Przed startem kopia klucza przesyłania (*Waiting* niżej). Potem ISSUE-035 —
-tytuł paska 22 sp. Potem ISSUE-018 — zdjęcia z folderu; przed planem decyzja z D1 [[ISSUE-017-photos]] (wiersz ISSUE-018 w BACKLOG).
+Kolejność przebiegu: ~~035~~ → **ISSUE-018 → 019 → 020 → 021 → 032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
+poprawki, **ISSUE-022** (Google Play — autor 2026-12-30: „dopiero po sesji oceny”; zmienia R7 z [[2026-12-19-retro-02]]), końcówki 018, 027
+i 029 na prawdziwych danych, ISSUE-023 (przejście).
 
 ## Recently done
+- [[ISSUE-035-bar-title]] (2026-12-30) — tytuły pasków naprawdę mają 22 sp (od ISSUE-008 miały ok. 14); nazwa aktywności na „Kto przy”
+  i „Połącz z inną” zeszła z paska do treści, z kółkiem; pasek podglądu zdjęcia rośnie z tekstem. Stop #2 odłożony do sesji oceny.
 - [[ISSUE-017-photos]] (2026-12-19) — zdjęcia przy spotkaniu i osobie: systemowe okno wyboru bez uprawnień, kopia 2048 px bez EXIF
   ([[ADR-005-photo-access-copy-and-consistency]]), sekcja pod notatkami (M1), na osobie własne i „Ze spotkań” (Z-b), wiersz przy „Nowym
   spotkaniu” (N-a), podgląd na cały ekran (zawsze ciemny), usuwanie z „Cofnij”, sprzątanie plików bez wiersza. Bez migracji schematu.
@@ -45,12 +61,12 @@ tytuł paska 22 sp. Potem ISSUE-018 — zdjęcia z folderu; przed planem decyzja
 
 ## Waiting for the author
 - **Kopia klucza przesyłania i haseł** w zaszyfrowanym miejscu, poza komputerem (BACKLOG → *Non-code — author*; README kodu → *Podpis
-  wydania*) — warunek startu ISSUE-022, czyli następnego zadania. Budzi się, gdy autor powie „zrobione”. Od 2026-12-19.
+  wydania*) — warunek startu ISSUE-022 (po sesji oceny). Budzi się, gdy autor powie „zrobione”. Od 2026-12-19.
 - W *Parked* dwa pomysły obudzone przez ISSUE-008 — twarde spacje w komunikatach kopii i etykieta nieaktywnej strzałki: decyzja przy planie
   ISSUE-022 (te same ekrany na telefonie).
 
 ## Retro
-**0 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
+**1 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko

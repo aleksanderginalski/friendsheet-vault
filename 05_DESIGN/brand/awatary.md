@@ -137,7 +137,8 @@ Autor: *„tak, narysuj próbną postać”*. Prototyp (trwała kopia poza repo,
 
 ## Base — what the figure is made of (ISSUE-032, 2026-12-30)
 > Obowiązująca specyfikacja postaci. Rysunek: jeden plik Dart bez zależności; prototyp i strona do obejrzenia leżą poza repo w
-> `_prototypy/awatary-baza/` (`awatary.html` otwiera się z dysku, bez internetu). Od ISSUE-033 ten sam plik jest w aplikacji.
+> `_prototypy/awatary-baza/` (`awatary.html` otwiera się z dysku, bez internetu). Od [[ISSUE-033-avatars-in-app]] prawdą jest
+> `lib/avatar/figure.dart` w aplikacji; kopia w prototypie zostaje do oglądania.
 
 - **Siatka 19 × 24 px**, stopy zawsze w ostatnim wierszu. Postać 16, 18 albo 20 px wysokości (niska, średnia, wysoka); z kokiem albo czapką
   do 23; szerokość z rękami 9–13. Głowa 6 wierszy: 0,30–0,38 wysokości, u średniej 0,33 (runda 3: 0,37, wzór ok. 0,32).

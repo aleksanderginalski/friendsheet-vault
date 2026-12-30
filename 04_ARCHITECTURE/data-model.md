@@ -3,9 +3,9 @@ title: "Friendsheet — Data model"
 type: data-model
 status: active
 source: "[[ISSUE-003-data-model]] · PROJECT_BRIEF §Architecture · [[RECON]]"
-ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]", "[[ADR-004-pair-topic-as-copies]]", "[[ADR-005-photo-access-copy-and-consistency]]"]
+ADR: ["[[ADR-001-record-identity]]", "[[ADR-002-meeting-day-and-instants]]", "[[ADR-003-pair-as-one-record]]", "[[ADR-004-pair-topic-as-copies]]", "[[ADR-005-photo-access-copy-and-consistency]]", "[[ADR-007-avatar-as-named-choices]]"]
 created: 2026-12-15
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Friendsheet — Data model
@@ -41,6 +41,7 @@ erDiagram
     MEDIA ||--o{ PERSON_MEDIA : "shows"
     MEETING ||--o{ MEETING_MEDIA : has
     PERSON ||--o{ PERSON_MEDIA : has
+    PERSON ||--o| AVATAR : "looks like"
 ```
 
 ## Entities
@@ -56,11 +57,12 @@ erDiagram
 | **FriendGroup** | nazwa · ikona · członkowie po kolei · utworzona | `friend_groups`, bo `groups` jest słowem kluczowym SQLite |
 | **Topic** | tekst · kiedy wrócić (`context_label`) · utworzony · zarchiwizowany kiedy | schemat pozwala na temat kilku osób (łącze `topic_persons`), ale **temat pary to dwie kopie, po jednej u każdej osoby** — jak w starej i jak po imporcie ([[ADR-004-pair-topic-as-copies]], ISSUE-015). Import v1 daje każdemu tematowi jedną osobę i niczego nie scala ([[ISSUE-003-data-model]] → *Technical Notes*) |
 | **Media** | ścieżka pliku względem folderu zdjęć | zdjęcie jako rekord, a spotkanie i osoba mają do niego **łącza z kolejnością**. To kształt, do którego Grobing doszedł po przebudowie (jego ADR-009). [[ISSUE-017-photos]] obył się bez migracji: kadru i tła nie ma, bo kółko osoby to miejsce awatara ([[zdjecia]] F-f); data zdjęcia — najwcześniej z ISSUE-018 |
+| **Avatar** (od v2) | osoba · wygląd: nazwane wybory w jednym tekście JSON | nowa fryzura albo kolor nie wymaga zmiany schematu; osoba bez wiersza zostaje z inicjałem ([[ADR-007-avatar-as-named-choices]]) |
 
 Każdy rekord przeniesiony ze starej aplikacji ma `legacy_id` — identyfikator dokumentu Firestore ([[ADR-001-record-identity]]). Notatka
 i ksywka nie miały własnego: ich stary adres to identyfikator rodzica i miejsce na liście (`position`).
 
-## Tables in `friendsheet.db` — schema v1
+## Tables in `friendsheet.db` — schema v2
 
 > Dla kogoś, kto czyta kopię bez aplikacji. Kolumny i ograniczenia są w samej bazie (`SELECT sql FROM sqlite_master`), a wersja
 > w `PRAGMA user_version`. Każde `id` to liczba nadawana przez bazę. Każde `position` liczy się od 0. Tekst wpisu (notatki, ksywki,
@@ -82,6 +84,7 @@ i ksywka nie miały własnego: ich stary adres to identyfikator rodzica i miejsc
 | `topic_persons` | `topic_id` · `person_id` | |
 | `media` | `id` · `relative_path` | ścieżka unikalna |
 | `meeting_media` · `person_media` | `meeting_id` / `person_id` · `media_id` · `position` | zdjęcie raz przy spotkaniu albo osobie |
+| `avatars` (od v2) | `person_id` · `look` | jeden na osobę; `look` to obiekt JSON z kluczami w stałej kolejności, np. `"hair":"curly"` |
 
 Indeksy: `meeting_persons(person_id)` (wspólna historia) i `meetings(day)` (lista spotkań). Następne dojdą razem z zapytaniami, które ich
 potrzebują.
@@ -157,8 +160,9 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   i aktywności zostają; **od [[ISSUE-017-photos]] zdjęcie bez innego łącza znika razem ze spotkaniem** (w migawce; plik zostaje dla
   sprzątania, a „Cofnij” odmawia, gdy pliku już nie ma);
 - **zapis po imporcie poza bazą:** `import.json` obok bazy (jak `backup.json`) trzyma odcisk danych tuż po imporcie. Następny import
-  porównuje go z bazą i odmawia przy każdej różnicy (D4 = a); niepusta baza bez zapisu też odmawia. Zmiana schematu zmienia odcisk — jej
-  migracja musi przeliczyć zapis, gdy przed migracją się zgadzał (ISSUE-017 obył się bez migracji, więc linia jest w wierszu ISSUE-018).
+  porównuje go z bazą i odmawia przy każdej różnicy (D4 = a); niepusta baza bez zapisu też odmawia. Zmiana schematu zmienia odcisk,
+  więc zapis trzyma też wersję schematu, a porównanie pomija **puste** tabele dodane po niej ([[ADR-007-avatar-as-named-choices]]); migracja
+  niczego w tym pliku nie zapisuje. Zapis bez wersji pochodzi z v1.
 
 **Notatki dopisywane później** ([[ISSUE-011-notes]], `lib/meetings/notes.dart`; od 2026-12-17):
 - dopisanie, poprawka, usunięcie i „Cofnij” to każde jedna transakcja: notatka, kolejność notatek spotkania i `meetings.updated_at`
@@ -184,7 +188,7 @@ Pilnuje ich ścieżka zapisu i jej testy (ISSUE-009 i dalej), a import sprawdza 
   etykietą na kafelkach „Nowego spotkania” (`shortName`);
 - urodziny: miesiąc i dzień, luty 29 (31 kwietnia, 30 lutego odrzucone); usunięcie daty i „Cofnij” (data ustawiona w międzyczasie zostaje);
 - **usunięcie osoby (D1 = b): tylko osoby, której nigdzie nie ma** — bez wierszy w `meeting_persons`, `group_members`, `pairs`,
-  `topic_persons`, `person_media`; inaczej odmowa bez zapisu. Zabiera osobę z ksywkami, „Cofnij” wstawia je z tym samym `id`;
+  `topic_persons`, `person_media`; inaczej odmowa bez zapisu. Zabiera osobę z ksywkami i awatarem, „Cofnij” wstawia je z tym samym `id`;
 - **odcisk po każdym „Cofnij” = odcisk przed usunięciem** (sprawdzone na prawdziwej kopii: 57 z 57 ksywek, 47 z 47 dat, 3 z 3 osób bez
   powiązań); odcisk w `import.json` liczy wszystkie tabele, więc każda zmiana osoby zatrzymuje następne wczytanie kopii (D4 = a), a osoba
   dodana tutaj — jako wpis spoza kopii.
@@ -276,6 +280,15 @@ Schemat bez zmian:
 - **import do przejścia (D1 = a):** zdjęcie liczy się raz jako wpis spoza kopii — wczytanie odmawia, dopóki wiersz albo jego plik jest;
 - **usunięcie osoby** ze zdjęciem — odmowa jak dotąd (D1 = b z [[ISSUE-012-persons]]).
 
+**Awatary** ([[ISSUE-033-avatars-in-app]], `lib/avatar/`, [[ADR-007-avatar-as-named-choices]]; od 2026-12-30, schemat v2):
+- zapis, usunięcie i „Cofnij” to każde jedna transakcja na jednym wierszu; wiersz osoby i spotkania się nie zmieniają. Zapis tego samego wyglądu
+  nic nie pisze; „Cofnij” nie nadpisuje awatara zrobionego w międzyczasie;
+- **ten sam wygląd to zawsze ten sam tekst**, więc odcisk po „Cofnij” = odcisk przed usunięciem;
+- **nazwa wyboru jest obietnicą wobec danych:** można dopisać nową, nie wolno zmienić ani użyć starej do innego rysunku. Nieznana nazwa → wartość
+  domyślna; tekst, który nie jest obiektem JSON → inicjał;
+- **awatar nie blokuje usunięcia osoby** (inaczej niż zdjęcie) i znika razem z nią;
+- **import do przejścia:** awatar liczy się jako wpis spoza kopii, więc wczytanie odmawia, dopóki jakiś jest.
+
 ## Schema changes
 
 - **Zmiana schematu = migracja, nigdy „usuń i stwórz od nowa”.** Każda wersja ma krok migracji testowany z poprzedniej i zapis schematu
@@ -283,6 +296,10 @@ Schemat bez zmian:
   też się nie otworzy.
 - Kroki i `PRAGMA user_version` idą w jednej transakcji. Przerwana zmiana zostawia starą wersję w całości, a przerwane tworzenie — pusty plik.
 - **Schemat v1 jest punktem odniesienia** dla testów każdej następnej wersji.
+- **v1 → v2 (2026-12-30, [[ISSUE-033-avatars-in-app]]):** dochodzi pusta tabela `avatars`, żaden istniejący wiersz nie jest dotykany. Obie prawdziwe
+  kopie: te same wiersze w 15 tabelach i ten sam odcisk sprzed zmiany. Odcisk całej bazy zmienia się raz, bo liczy także listę tabel.
+- **Następna nowa tabela** trafia do listy `tablesAddedIn` (`lib/data/database.dart`), inaczej po aktualizacji następne wczytanie kopii odmówi; pilnuje
+  tego test. Nowa kolumna w starej tabeli wymagałaby innego porównania, więc najpierw nowa decyzja.
 - **Żadna zmiana schematu nie trafia na telefon z prawdziwymi danymi, zanim nie ma migawki sprzed zmiany** ([[ISSUE-007-restore]]).
   **2026-12-15:** mechanizm jest. Start aplikacji, zanim otworzy bazę w starszej wersji, zapisuje `pre-update/friendsheet-vN.db` obok bazy.
   Zostają 3 najnowsze; migawka jest poza kopią, odciskiem i odtworzeniem. Odtworzenie migruje kopię w katalogu tymczasowym, nigdy na

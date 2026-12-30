@@ -65,7 +65,7 @@ Nic nie blokowało. 14 uwag, poprawionych 12: zdanie o komplecie przy grupie, kt
 rok przy „Najczęściej” i w arkuszu W9 · notatki pod swoim dniem po rozwinięciu serii · strzałki w kolorze akcentu ([[style]] → *Icons*) ·
 liczba przy tematach to otwarte · wyrównanie „Pokaż wszystkie notatki” i zdjęć do panelu notatek · większe kółka pary · ołówek w akcencie ·
 „·” nie zostaje na końcu linii · pole szukania wraca do jednej linii.
-Zostawione, bo dotyczą wspólnych elementów na wielu ekranach (→ [[BACKLOG]], *Parked*): wysokość pustego pola z dwuliniową podpowiedzią
+Zostawione wtedy, bo dotyczą wspólnych elementów na wielu ekranach; oba zrobione w [[ISSUE-033-avatars-in-app]]: wysokość pustego pola z dwuliniową podpowiedzią
 w siedmiu innych polach (nr 10) i ✕ w arkuszach o 12 dp bliżej środka w jednej z dwóch ramek (nr 14).
 
 ## Open — sesja oceny (ISSUE-036)

@@ -25,6 +25,7 @@ Prawdziwe dane · instalacja na telefonie (ISSUE-022) · przejście (ISSUE-023).
 ## Technical Notes
 - **Dziennik do pokazania:** `dart run tool/write_fake_copy.dart <plik poza repo> --review --today=<dzień sesji>` — urodziny wypadają wokół tego
   dnia. Kopię wczytuje się w aplikacji („Stan danych”) albo wgrywa gotową bazę.
+  Awatary dla niego: `dart run tool/fake_avatars.dart <plik bazy>` (część osób zostaje z literą).
 - Pełne tabele decyzji są w plikach zadań (*Decisions taken for the author*). Tu tylko kroki i pytania.
 
 ## Stations
@@ -38,3 +39,4 @@ Prawdziwe dane · instalacja na telefonie (ISSUE-022) · przejście (ISSUE-023).
 | [[ISSUE-020-show-mode]] | wspólna historia → ikona w pasku → „Pokaż” · obrócić telefon poziomo, otworzyć zdjęcie · „Zakończ” | czy pary i spotkania zaplanowane mają być widoczne; czy jest zdjęcie, którego nie wolno pokazać; czy listy osób bez liczby spotkań | |
 | [[ISSUE-021-birthday-widget]] | pulpit: kto ma dziś urodziny → dotknąć osobę · „Złożone”, potem „Cofnij” · rozciągnąć widget | minione przed nadchodzącymi czy po nich; samo imię czy z nazwiskiem; czy „Złożone” jest jasne; czy ksywka może stać na pulpicie | |
 | [[ISSUE-032-avatar-base]] | strona `awatary.html` na komputerze: „Losowa osoba” kilka razy · złożyć kogoś, kogo autor zna · spacer na dole | czy styl i sylwetki pasują; której fryzury albo dodatku brakuje; czy „krągła” to dobre słowo | |
+| [[ISSUE-033-avatars-in-app]] | „Osoby” → ktoś z literą → kółko → złożyć znajomego, „Obróć”, „Zapisz awatar” · ta sama osoba na listach i w statystykach · kreator → „Usuń awatar” → „Cofnij” | czy awatary mają być też w widgecie urodzin; czy mają przetrwać ponowne wczytanie kopii ze starej aplikacji (dziś je zatrzymują); czy znajomi mogą je widzieć w trybie pokazywania; czy dodać „Losuj” | |

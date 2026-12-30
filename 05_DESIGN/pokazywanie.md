@@ -40,7 +40,8 @@ Autor podaje telefon znajomemu albo wyświetla go na telewizorze i niczego nie p
 | puste sekcje („Bez pary.”, „W żadnej grupie.”, „nie wpisane”, puste „Zdjęcia”) | zapraszałyby do wpisania; tu nic nie znaczą |
 | przypomnienie o starej aplikacji · bliźniaki bez ksywki · „Stan danych”, „Odtwórz z kopii”, „Aktywności” | sprawy autora |
 
-**Zostaje:** nazwy spotkań, daty, osoby, pary, grupy, aktywności, urodziny, zdjęcia i spotkania zaplanowane.
+**Zostaje:** nazwy spotkań, daty, osoby, pary, grupy, aktywności, urodziny, zdjęcia, spotkania zaplanowane i awatary
+(od [[ISSUE-033-avatars-in-app]]; okno T1 mówi o nich, kreatora nie ma).
 
 ## Wide layout — telefon poziomo, telewizor
 Od **720 dp** szerokości, w obu trybach. Telewizor pokazuje wtedy to, co telefon trzymany poziomo (ok. 914 × 411 dp), więc brakuje wysokości,

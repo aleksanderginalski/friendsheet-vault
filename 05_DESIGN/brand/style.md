@@ -56,7 +56,7 @@ Wchodzą do `theme.dart` z pierwszym ekranem, który ich używa; wtedy `ui` dopi
 |---|---|---|---|
 | wybrane / na wybranym / obrys wybranego | ISSUE-009 („Nowe spotkanie”) | wybrany kafelek i chip: osoba, aktywność, „Kiedy” | wybór = jasnoniebieskie lico, ciemnoniebieski napis, niebieski obrys **i ✓**, nigdy sam kolor. Od [[ISSUE-020-show-mode]] także pasek „Pokazujesz dziennik” (włączony tryb; słowa i ikona, bez ✓). Niewybrany kafelek: lico tła, krawędź i warga kafelka jak obrysowany przycisk, wciska się tak samo. **Nie przez domyślne role Material:** wybrany `FilterChip` bierze `secondaryContainer`, a ten bez własnej wartości równa się akcentowi (Flutter 3.41.1, `color_scheme.dart`), czyli byłby zielony |
 | panel „Zapisane!” / jego tekst | ISSUE-009 | zielony panel po zapisie spotkania, z „Dalej”; znika też sam | jedyne miejsce z wykrzyknikiem (*Tone*); ✓ obok słów; wsuwa się tylko przy włączonych animacjach (*Motion*) |
-| tło awatara | ISSUE-033 (awatar przy osobie); ludek ISSUE-024–026 | kółko albo kafelek pod pikselową postacią | jasny błękit, w ciemnym granat; reguły w *Pixel figures* |
+| tło awatara (`avatarBackground`) — **w kodzie od ISSUE-033** | ISSUE-033 (awatar przy osobie); ludek ISSUE-024–026 | kółko albo kafelek pod pikselową postacią | jasny błękit, w ciemnym granat; reguły w *Pixel figures* |
 | kolory osób i aktywności — **w kodzie: osoby od ISSUE-009 (8 kolorów), aktywności od ISSUE-014 (`activityDiscs`, 12 kolorów)** | ISSUE-009 (inicjał na kółku); pełna paleta ISSUE-014 | kółko z białym inicjałem albo białą ikoną | każdy kolor ≥ 4,5:1 z bielą; obok zawsze stoi imię albo nazwa, więc kolor nie jest jedynym nośnikiem. Aktywność: kolor rodziny — podrzędna w kolorze nadrzędnej (K-b); pomiar 12 kolorów (najciaśniej 4,64, najbliższa para ΔE 16,6): [[aktywnosci]] → *Style rules applied* |
 | pasek komunikatu / napis na pasku / działanie na pasku (`ColorScheme`: `inverseSurface` / `onInverseSurface` / `inversePrimary`; `snackBarTheme`) — **w kodzie od ISSUE-010** | ISSUE-010 (pasek „Cofnij” po usunięciu, „Zapisano zmiany.”) | krótki komunikat od dołu, z jednym działaniem albo bez | **bez nowych wartości:** pasek = tekst trybu, napis = tło trybu (waga 600); działanie — **jasny: tekst panelu „Zapisane!” trybu ciemnego; ciemny: warga przycisku trybu jasnego** (`primaryLip`). Pływający, promień 16 dp, margines 16 dp, wnętrze jak Material 3 (14 dp w pionie, 16 dp z lewej). Działanie zwykłą pisownią, **waga 700** jak każdy przycisk tekstowy; **nakładka działania — własna `SnackBarAction`** (kolor działania 10 % przy wciśnięciu i fokusie, z rozbłyskiem ok. 20 %), nie 6 % przycisku tekstowego z motywu. Bez ustawienia tych ról Material 3 wziąłby swoje domyślne kolory spoza stylu D. Pomiar: [[spotkanie]] → *Style rules applied* (najciaśniej **4,90** — działanie pod nakładką i rozbłyskiem w jasnym; ciemny 5,28) |
 
@@ -146,8 +146,8 @@ kolory bez konturu). **Wynik D2 (autor, 2026-12-16): popiersia.** Postać stoi t
 4. **Ruch staje** przy wyłączonych animacjach (*Motion*).
 5. **Kolory interfejsu D bez zmian** — postacie dokładają tylko rolę *tło awatara*.
 
-**Do etapu 4** (awatar przy osobie — ISSUE-033, ludek w aplikacji — ISSUE-024–026): inicjał na kolorowym kółku, tytuł „Kto dziś był?” bez
-ludka, panel „Zapisane!” z ✓. Popiersie zajmie miejsce inicjału, więc układ się nie zmieni. **Ludek** (D-004, D-013): głowa-pianka na bazie
+**Od [[ISSUE-033-avatars-in-app]]** popiersie zajmuje miejsce inicjału u osób, które mają awatar; pozostałe zostają z inicjałem na kolorowym kółku.
+Piksel postaci to zawsze całkowita liczba pikseli ekranu. Do ISSUE-024–026 tytuł „Kto dziś był?” jest bez ludka, a panel „Zapisane!” z ✓. **Ludek** (D-004, D-013): głowa-pianka na bazie
 awatara, zielone ciało; arkusz póz zatwierdza autor przed kodem animacji (ISSUE-024).
 
 ## Motion

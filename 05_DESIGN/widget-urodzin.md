@@ -24,7 +24,7 @@ Autor zerka na pulpit i wie, komu dziś złożyć życzenia, komu się spóźni�
 | # | Element | Typ | Akcja |
 |---|---|---|---|
 | W1 | Nagłówek **„Urodziny”** | napis | otwiera aplikację |
-| W2 | **Wiersz osoby:** kółko z inicjałem 40 dp, imię i nazwisko, pod nim kiedy: „dziś, 30 grudnia” · „jutro, 31 grudnia” · „za 3 dni, 2 stycznia” · „wczoraj, 29 grudnia” · „2 dni temu, 28 grudnia”. „Dziś” w kolorze działania; grubo tylko dzisiejsze: imię i data. Osoba o tym samym imieniu i nazwisku co ktoś inny ma w nawiasie ksywkę | wiersz | → osoba |
+| W2 | **Wiersz osoby:** kółko z inicjałem 40 dp (także u osoby z awatarem — [[ISSUE-033-avatars-in-app]]), imię i nazwisko, pod nim kiedy: „dziś, 30 grudnia” · „jutro, 31 grudnia” · „za 3 dni, 2 stycznia” · „wczoraj, 29 grudnia” · „2 dni temu, 28 grudnia”. „Dziś” w kolorze działania; grubo tylko dzisiejsze: imię i data. Osoba o tym samym imieniu i nazwisku co ktoś inny ma w nawiasie ksywkę | wiersz | → osoba |
 | W3 | **„Złożone”** przy dziś i przy minionych | przycisk obrysowany z wargą | chowa wpis do następnego roku. Drugie dotknięcie w ciągu 1,5 s się nie liczy: telefon pokazuje zmianę po ok. sekundzie, a pod palcem stoi już następna osoba |
 | W4 | **„Złożone: 2”** i **„Cofnij”** w nagłówku, po prawej, gdy coś z tych dni jest schowane; wąsko samo „Cofnij” | napis i przycisk | przywraca ostatnio schowany wpis |
 | W5 | **Zdanie, gdy nie ma nikogo** (→ *States*), pod nim wiersze W2 osób z najbliższą datą, bez „Złożone” | zdanie | otwiera aplikację |

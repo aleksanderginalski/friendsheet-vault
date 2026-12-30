@@ -19,9 +19,9 @@ z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
 - zadania idą ciągiem w jednym przebiegu, każde z pełnym łańcuchem, commitem i pushem; wygląd rozstrzyga agent;
 - **oba stopy są odłożone do [[ISSUE-036-review-session]]**: w *Verification* stoi „odłożony”, nigdy „ok”, a każda decyzja podjęta za autora
   ma odrzucony wariant i trafia na listę tej sesji;
-- **zmiana schematu bazy — zgoda z góry na dwie:** awatary (ISSUE-033, v2) i opisy zdjęć (ISSUE-029, v3), pod warunkiem: migawka i jedna
-  transakcja, test z każdej wcześniejszej wersji, prawdziwa kopia z tymi samymi liczbami i zgodnym odciskiem, `import.json` przeliczony.
-  Jedna niezgodność zatrzymuje zadanie;
+- **zmiana schematu bazy — zgoda z góry na dwie:** awatary (ISSUE-033, v2 — zrobione) i opisy zdjęć (ISSUE-029, v3), pod warunkiem: migawka i jedna
+  transakcja, test z każdej wcześniejszej wersji, prawdziwa kopia z tymi samymi liczbami i zgodnym odciskiem, ponowne wczytanie kopii ze starej
+  aplikacji dalej działa ([[ADR-007-avatar-as-named-choices]]). Jedna niezgodność zatrzymuje zadanie;
 - prawdziwe zdjęcia (ISSUE-018): skrypt na tym komputerze wypisuje same liczby. MCP i opisy zdjęć (ISSUE-028, 029): tylko wymyślone dane,
   prawdziwe uruchamia autor;
 - fałszywe trafienie strażnika w nazwie wymyślonej przez agenta: zmiana nazwy i zapis, bez czekania. Wyjątki na liście dalej tylko z autorem;
@@ -30,14 +30,18 @@ z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
 ## In progress
 - [[ISSUE-018-photos-from-folder]] — zbudowane i sprawdzone, czeka na autora (niżej).
 
-Następne z kolejki: ISSUE-033.
+**Przebieg wstrzymany (autor, 2026-12-30: „nie zaczynaj kolejnego, dokończymy innego dnia”).** Następna sesja wznawia go od **ISSUE-024**, w tym
+samym trybie. Wszystko do ISSUE-033 jest zapisane i wypchnięte.
 
 ## Next
-Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → ~~020~~ → ~~021~~ → ~~032~~ → **ISSUE-033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
+Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → ~~020~~ → ~~021~~ → ~~032~~ → ~~033~~ → **ISSUE-024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
 poprawki, **ISSUE-022** (Google Play — autor 2026-12-30: „dopiero po sesji oceny”; zmienia R7 z [[2026-12-19-retro-02]]), końcówki 018, 027
 i 029 na prawdziwych danych, ISSUE-023 (przejście).
 
 ## Recently done
+- [[ISSUE-033-avatars-in-app]] (2026-12-30) — awatary znajomych: kreator po dotknięciu kółka na ekranie osoby ([[awatar]]), postać zamiast litery na
+  wszystkich ekranach. **Pierwsza zmiana schematu (v2)**: obie prawdziwe kopie z tymi samymi wierszami i odciskiem, przerwanie zostawia starą
+  bazę, kopia odtworzona na drugim emulatorze z tym samym odciskiem. Stop #2 odłożony do sesji oceny.
 - [[ISSUE-032-avatar-base]] (2026-12-30) — baza awatarów poza repo: postać w 8 kierunkach z chodem, 3 wzrosty, 4 sylwetki, 11 fryzur, zarost, okulary,
   nakrycia głowy, stroje ([[awatary]] → *Base*). Jeden plik Dart rysuje wszystko i wejdzie do aplikacji bez zmian. Strona do obejrzenia:
   `_prototypy/awatary-baza/awatary.html`. Stop #2 odłożony do sesji oceny.
@@ -60,11 +64,6 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   spotkaniu” (N-a), podgląd na cały ekran (zawsze ciemny), usuwanie z „Cofnij”, sprzątanie plików bez wiersza. Bez migracji schematu.
   Krok 0: kopia z 243 wymyślonymi zdjęciami 187 MB; odcisk zdjęć liczony natywnie (decyzja autora). Prawdziwa kopia: 1186 zdjęć, każde
   usunięcie z „Cofnij” — ten sam odcisk; odtworzenie na drugim emulatorze — ten sam odcisk.
-- [[ISSUE-016-statistics]] (2026-12-19) — statystyki: trzy karty starej aplikacji (zakres urósł decyzją autora 2026-12-18) na własnym
-  ekranie, „Statystyki” w pasku startu. „Z kim” — ranking osób po sumie wag spotkań, w roku z porównaniem do poprzedniego albo „Łącznie”
-  do końca roku, filtr grupy; „Co” — rodziny aktywności z podrzędnymi; „Kto przy” po dotknięciu aktywności. Rok na dole, strzałkami albo
-  przeciąganiem; przy zmianie roku wiersze się mijają, a liczby odliczają, jak w starej (runda 2 stopu #2). Tylko odczyt. Prawdziwa kopia:
-  te same liczby co stara w każdym roku, 0 niezgodnych, ten sam odcisk. Mapa więzi zapisana jako ISSUE-025 (D-015).
 
 ## Waiting for the author
 - **Zdjęcia z folderu (ISSUE-018):** po ostatnim wczytaniu kopii ze starej aplikacji (ISSUE-023) zatwierdzić na stronie 105 zdjęć
@@ -76,7 +75,7 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   ISSUE-022 (te same ekrany na telefonie).
 
 ## Retro
-**5 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
+**6 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko
@@ -86,4 +85,5 @@ ekran osoby i ekran grupy mówią to jednym zdaniem: „wpisuj i poprawiaj wszys
 ma. Po ISSUE-022 nowa aplikacja będzie na telefonie autora — od tej chwili to zdanie nie jest teorią. **Wyjątki** (jedyna lista do
 poprawiania, [[2026-12-19-retro-02]] R6): statystyki tylko czytają, więc wczytania nie zatrzymują ([[ISSUE-016-statistics]]) · **zdjęcia**
 ([[ISSUE-017-photos]], D1 = a) dodaje się tylko w nowej — stara ich nie ma — a mimo to zdjęcie przy prawdziwym spotkaniu albo osobie
-zatrzymuje wczytanie; przestaje po usunięciu zdjęcia, gdy sprzątanie zabierze jego plik (przed następną kopią albo przy starcie).
+zatrzymuje wczytanie; przestaje po usunięciu zdjęcia, gdy sprzątanie zabierze jego plik (przed następną kopią albo przy starcie) · **awatary** ([[ISSUE-033-avatars-in-app]]) działają
+tak samo: awatar prawdziwej osoby zatrzymuje wczytanie, dopóki się go nie usunie.

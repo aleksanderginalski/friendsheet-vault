@@ -28,14 +28,19 @@ z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
 - wszystkie inne stopy z `autonomous-flow.md` obowiązują: zadanie idzie do *Waiting for the author*, a przebieg bierze następne niezależne.
 
 ## In progress
-Nic. Następne z kolejki: ISSUE-018.
+- [[ISSUE-018-photos-from-folder]] — zbudowane i sprawdzone, czeka na autora (niżej).
+
+Następne z kolejki: ISSUE-019.
 
 ## Next
-Kolejność przebiegu: ~~035~~ → **ISSUE-018 → 019 → 020 → 021 → 032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
+Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → **ISSUE-019 → 020 → 021 → 032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
 poprawki, **ISSUE-022** (Google Play — autor 2026-12-30: „dopiero po sesji oceny”; zmienia R7 z [[2026-12-19-retro-02]]), końcówki 018, 027
 i 029 na prawdziwych danych, ISSUE-023 (przejście).
 
 ## Recently done
+- [[ISSUE-018-photos-from-folder]] (zbudowane 2026-12-30, **otwarte**) — komputer: strona, na której autor zatwierdza wątpliwe zdjęcia,
+  i jedna paczka ([[ADR-006-package-from-the-computer]]); telefon: „Stan danych” → „Wczytaj paczkę zdjęć”, podsumowanie przed zapisem,
+  „Cofnij” całej paczki. Prawdziwy folder: 194 z 243 zdjęć ma proponowane spotkanie, paczka i kopia po ok. 71 MB. Bez zmiany schematu.
 - [[ISSUE-035-bar-title]] (2026-12-30) — tytuły pasków naprawdę mają 22 sp (od ISSUE-008 miały ok. 14); nazwa aktywności na „Kto przy”
   i „Połącz z inną” zeszła z paska do treści, z kółkiem; pasek podglądu zdjęcia rośnie z tekstem. Stop #2 odłożony do sesji oceny.
 - [[ISSUE-017-photos]] (2026-12-19) — zdjęcia przy spotkaniu i osobie: systemowe okno wyboru bez uprawnień, kopia 2048 px bez EXIF
@@ -60,6 +65,9 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   ikon 0. 13 nadrzędnych przy 12 kolorach — dwie rodziny mają ten sam kolor.
 
 ## Waiting for the author
+- **Zdjęcia z folderu (ISSUE-018):** po ostatnim wczytaniu kopii ze starej aplikacji (ISSUE-023) zatwierdzić na stronie 105 zdjęć
+  z proponowanym spotkaniem i, jeśli chce, 49 bez spotkania albo daty; potem wczytać paczkę w telefonie. Jak: README kodu → *Zdjęcia
+  z folderu na komputerze*. Zatwierdzać można wcześniej, decyzje zostają. Od 2026-12-30.
 - **Kopia klucza przesyłania i haseł** w zaszyfrowanym miejscu, poza komputerem (BACKLOG → *Non-code — author*; README kodu → *Podpis
   wydania*) — warunek startu ISSUE-022 (po sesji oceny). Budzi się, gdy autor powie „zrobione”. Od 2026-12-19.
 - W *Parked* dwa pomysły obudzone przez ISSUE-008 — twarde spacje w komunikatach kopii i etykieta nieaktywnej strzałki: decyzja przy planie

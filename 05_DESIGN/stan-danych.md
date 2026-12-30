@@ -1,9 +1,9 @@
 ---
 screen: "Stan danych"
-tasks: ["[[ISSUE-005-data-state-screen]]", "[[ISSUE-006-backup]]", "[[ISSUE-007-restore]]"]
+tasks: ["[[ISSUE-005-data-state-screen]]", "[[ISSUE-006-backup]]", "[[ISSUE-007-restore]]", "[[ISSUE-018-photos-from-folder]]"]
 journey-step: "n/a — ekran techniczny spoza ścieżki z PROJECT_BRIEF §3a; pilnuje, żeby dane przeżyły (§1) i żeby import przed przejściem dało się sprawdzić (Architecture: import wielokrotny)"
 mockup: "makieta-stan-danych.html (ISSUE-005), makieta-kopia.html (ISSUE-006) i makieta-odtworzenie.html (ISSUE-007) w katalogu tymczasowym sesji `ui`, 2026-12-15 (poza repo, nietrwałe)"
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Stan danych — specyfikacja
@@ -31,7 +31,8 @@ czy ostatnia próba się udała. Od [[ISSUE-007-restore]] tu wraca aplikacja po 
 - **Niezapisany wpis:** n/a. Ekran nic nie wpisuje.
 
 ## Elements in order
-Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, odcisk, ostatnia kopia. Na końcu wczytanie kopii.
+Kolejność sekcji jest kolejnością z *Scope* zadania: liczby, wersja bazy, odcisk, ostatnia kopia, wczytanie kopii. Od [[ISSUE-018-photos-from-folder]]
+na końcu sekcja „Zdjęcia z komputera”: opis w [[paczka-z-komputera]] (K1, K7).
 
 | # | Element | Typ | Klawiatura / akcja | Domyślnie | Walidacja | Źródło |
 |---|---|---|---|---|---|---|

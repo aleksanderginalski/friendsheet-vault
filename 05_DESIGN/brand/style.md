@@ -13,7 +13,7 @@ updated: 2026-12-30
 > Właściciel: `ui`. Każdy ekran Friendsheeta stoi na tym pliku; specyfikacje w `05_DESIGN/` mówią, których ról używają. **Wartości
 > kolorów mają jeden dom: `friendsheet-code/lib/app/theme.dart`** (`FriendsheetPalette.light` i `.dark`). Tu są role, reguły, progi
 > i pomiar z datą — wartość szesnastkowa pojawia się tylko w zapisie pomiaru. Co autor oglądał przy wyborze: [[kierunki]] (zapis, nie
-> źródło do utrzymywania).
+> źródło do utrzymywania). Jedyne lustro palety: `colors.xml` w kodzie Androida (tło okna i [[widget-urodzin]]) — test pilnuje, żeby się zgadzało.
 
 ## Direction — in the author's words
 - **2026-12-16, do `pm`:** *„Duolingo, z pikselowymi awatarami jako akcentem”* → kierunek **D — Pianka** ([[kierunki]] → *Choice*).

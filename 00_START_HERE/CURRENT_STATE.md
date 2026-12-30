@@ -30,14 +30,17 @@ z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
 ## In progress
 - [[ISSUE-018-photos-from-folder]] — zbudowane i sprawdzone, czeka na autora (niżej).
 
-Następne z kolejki: ISSUE-021.
+Następne z kolejki: ISSUE-032.
 
 ## Next
-Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → ~~020~~ → **ISSUE-021 → 032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
+Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → ~~020~~ → ~~021~~ → **ISSUE-032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
 poprawki, **ISSUE-022** (Google Play — autor 2026-12-30: „dopiero po sesji oceny”; zmienia R7 z [[2026-12-19-retro-02]]), końcówki 018, 027
 i 029 na prawdziwych danych, ISSUE-023 (przejście).
 
 ## Recently done
+- [[ISSUE-021-birthday-widget]] (2026-12-30) — widget urodzin na pulpicie ([[widget-urodzin]]): dziś, 2 dni wstecz, 7 dni naprzód, „Złożone” z „Cofnij”,
+  dotknięcie otwiera osobę. Zmienia się sam po północy (do 10 minut), także po ponownym uruchomieniu telefonu. Bez nowych uprawnień i bez zmiany
+  schematu; na ekranie blokady go nie ma. Stop #2 odłożony do sesji oceny.
 - [[ISSUE-020-show-mode]] (2026-12-30) — tryb pokazywania ([[pokazywanie]]): cała aplikacja bez notatek, tematów, ksywek, wag i statystyk, nic
   nie da się zmienić. Prywatne tabele są puste już w połączeniu z bazą, więc nowy ekran jest bezpieczny od razu. Wejścia: wspólna historia
   i start → ⋮. Poziomo historia w dwóch kolumnach i zdjęcie na całą wysokość, na telewizor. Bez zmiany schematu. Stop #2 odłożony do sesji oceny.
@@ -64,11 +67,6 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   dzienniku padłoby po 195 z 205 spotkań z ostatniego roku — autor: zostaje), temat pary jako dwie kopie ([[ADR-004-pair-topic-as-copies]]):
   łączenie z „Połącz tematy”, rozłączenie z podziałem jak w starej. Bramka na prawdziwej kopii: 141 tematów, 144 rozłączenia, 195 pytań —
   ten sam odcisk.
-- [[ISSUE-014-activities]] (2026-12-18) — aktywności: drzewo w dwóch poziomach z szukaniem (start → ⋮ → „Aktywności”), dodawanie
-  i poprawka nazwy, ikony i nadrzędnej, scalanie z podsumowaniem i „Cofnij”, usuwanie tylko aktywności bez spotkań i podrzędnych (D1 = a).
-  Ikony zamiast liter przy aktywnościach (52 klucze starej), 12 kolorów, podrzędne w kolorze nadrzędnej (K-b); ikona grupy z importu
-  i do wyboru przy poprawce grupy. Bramka na prawdziwej kopii: 112 scaleń i 1 usunięcie przywrócone — ten sam odcisk; nieznanych kluczy
-  ikon 0. 13 nadrzędnych przy 12 kolorach — dwie rodziny mają ten sam kolor.
 
 ## Waiting for the author
 - **Zdjęcia z folderu (ISSUE-018):** po ostatnim wczytaniu kopii ze starej aplikacji (ISSUE-023) zatwierdzić na stronie 105 zdjęć
@@ -80,7 +78,7 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   ISSUE-022 (te same ekrany na telefonie).
 
 ## Retro
-**3 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
+**4 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko

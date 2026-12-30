@@ -79,7 +79,7 @@ Pierwsze otwarcie bez listy: wskaźnik 24 dp i „Liczę statystyki…” (tekst
 | tekst 200 % | Rok przypięty na dole (ST-h); rząd kafelków łamie się w dwa; imię do dwóch linii; wartość zostaje z prawej; linia porównania łamie się |
 | błąd | Błąd odczytu bazy: zamiast listy „Nie udało się odczytać dziennika. Szczegóły: ⋮ → Stan danych.” kolorem błędu (jak start) |
 | tryb ciemny | Te same role w palecie ciemnej; słupki w roli *obrys* (4,33:1 z tłem); kółka osób i aktywności bez zmian (biały znak ≥ 4,5:1) |
-| tryb pokazywania | n/a — na ekranie nie ma notatek ani tematów. Czy ranking znajomych w ogóle widać przy pokazywaniu innym — do decyzji w ISSUE-020 |
+| tryb pokazywania ([[ISSUE-020-show-mode]]) | n/a — do ekranu nie da się wejść: ranking mówi znajomemu, jak ważny był ([[pokazywanie]]) |
 
 ## Sketch
 Runda 2 (stop #2, 2026-12-19): rok na dole, jeden rząd kafelków, R-a. Makieta z rundy 1 — historia.

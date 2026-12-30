@@ -3,7 +3,7 @@ screen: "Osoba (szczegóły)"
 tasks: ["[[ISSUE-012-persons]]", "[[ISSUE-013-pairs-groups]]", "[[ISSUE-014-activities]] (ikony aktywności i grup)", "[[ISSUE-015-topics]] (tematy, tematy pary)", "[[ISSUE-017-photos]] (zdjęcia osoby)"]
 journey-step: "PROJECT_BRIEF §3a, krok 4 — widget urodzin otwiera osobę (ISSUE-021); krok 5 — przed świętami autor wybiera osobę (wspólny rok: ISSUE-019); §3 Must „osoby, ksywki”"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/osoby/makieta-osoby.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z wariantami O1–O6; prawdą jest ten plik) · ISSUE-013: file:///C:/Programowanie/Friendsheet/_prototypy/pary-grupy/makieta-pary-grupy.html, 2026-12-17 — trwała kopia w _prototypy/ · ISSUE-015: file:///C:/Programowanie/Friendsheet/_prototypy/tematy/makieta-tematy.html, 2026-12-18 — od razu w trwałym miejscu poza gitem (warianty O2–O5) · ISSUE-017: file:///C:/Programowanie/Friendsheet/_prototypy/zdjecia/makieta-zdjecia.html, 2026-12-19 — od razu w trwałym miejscu poza gitem (warianty O2: Z-a / Z-b)"
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Osoba — specyfikacja
@@ -80,7 +80,7 @@ także o czym porozmawiać przy następnym spotkaniu (tematy) i co już omówili
 | zapis w toku | przyciski arkusza nieaktywne, bez wskaźnika; pole zostaje, tylko do odczytu (jak [[spotkanie]] → *States*, zapis notatki) |
 | błąd | osoby już nie ma → powrót na listę · błąd odczytu: „Nie udało się odczytać osoby.” w kolorze błędu · nieudany zapis w arkuszu: arkusz zostaje z tym, co wpisane, pod przyciskiem w kolorze błędu „Nie zapisano. Spróbuj jeszcze raz.” (czytnik ogłasza) · nieudane usunięcie: arkusz zostaje, „Nie usunięto. Spróbuj jeszcze raz.” · nieudane „Cofnij”: „Nie udało się przywrócić. Jest w kopii: ⋮ → Odtwórz z kopii.” z „OK” |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; arkusze w kolorze tła, od ekranu odcina je przyciemnienie |
-| tryb pokazywania (ISSUE-020) | bez „Popraw”, ⋮, R2a, R3, „Dodaj” przy urodzinach, „Dopisz ksywkę”, „Dodaj zdjęcia” (zdjęcia widać — [[zdjecia]] → *States*); arkusze się nie otwierają. **Czy widać ksywki** — do ISSUE-020 (bywają prywatnymi żartami, jak notatki — [[PROJECT_BRIEF]] §3c) · **tematy (#R17–#R19) — propozycja: ukryte jak notatki** (to, o co chcesz kogoś zapytać, bywa prywatne); decyzja w ISSUE-020 |
+| tryb pokazywania ([[ISSUE-020-show-mode]]) | bez „Popraw”, ⋮, R2a, R3, „Dodaj” przy urodzinach, „Dopisz ksywkę”, „Dodaj zdjęcia” (zdjęcia widać — [[zdjecia]] → *States*); arkusze się nie otwierają. **ksywki i tematy (#R17–#R19) ukryte:** bywają prywatnym żartem albo tym, o co chcesz kogoś zapytać · puste „Para”, „Grupy”, „Urodziny” i „Zdjęcia” znikają razem z nagłówkiem ([[pokazywanie]]) |
 
 ## Sketch
 ```

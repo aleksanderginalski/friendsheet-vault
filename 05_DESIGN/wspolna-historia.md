@@ -1,6 +1,6 @@
 ---
 screen: "Wspólna historia"
-tasks: ["[[ISSUE-019-shared-story]]"]
+tasks: ["[[ISSUE-019-shared-story]]", "[[ISSUE-020-show-mode]] (#W1a, układ szeroki)"]
 journey-step: "PROJECT_BRIEF §3a, krok 5 — przed świętami autor wybiera osobę, parę albo grupę i widzi wspólny rok; §3c — czego nauczył prototyp"
 mockup: "brak — przebieg z 2026-12-30 bez stopów: autor ocenia gotowy ekran w sesji oceny (ISSUE-036)"
 updated: 2026-12-30
@@ -25,6 +25,7 @@ czytania, nie do wpisu.
 | # | Element | Typ | Akcja |
 |---|---|---|---|
 | W1 | Pasek: ← · „Wspólna historia” · „Zmień” z ołówkiem; przy dużym tekście sam ołówek (opis dla czytnika „Zmień osoby”), żeby tytuł nie malał | pasek | wstecz · „Zmień” → W10 |
+| W1a | **„Pokaż innym”** ([[ISSUE-020-show-mode]]): ikona w pasku, w akcencie → okno [[pokazywanie]] #T1; włącza tryb z tą samą historią | ikona | → T1 |
 | W2 | **Czyja:** kółka (jedno 56 dp albo do trzech po 40 dp) i nazwa (22–24 sp, 800): „Testowa Wymyślińska” · „Testowa i Zmyślony” · nazwa grupy, gdy wybrani to dokładnie jej skład · inaczej „Testowa, Zmyślony, Wymyślona +2”. Pod spodem tekstem pomocniczym przy grupie „5 osób” | nagłówek | — |
 | W3 | **Kafelki:** od trzech osób „Wszyscy” albo „Co najmniej 3 z 5”, przy dwóch „Razem” — ze strzałką w dół → W9 · „Wszystkie lata” z pustym kółkiem, po włączeniu z ✓ (jak „Łącznie” na [[statystyki]]) | kafelki wyboru | — |
 | W4 | „34 wspólne spotkania od 2009” (jedna osoba: „34 spotkania od 2009”) — cała historia przy tym wyborze, nie sam rok. Przy „co najmniej 1 z …” bez słowa „wspólne”, bo liczą się też spotkania z jedną osobą | tekst pomocniczy | — |
@@ -49,7 +50,8 @@ czytania, nie do wpisu.
 | wybrana osoba zniknęła | znika z wyboru; gdy nie ma już nikogo — powrót |
 | błąd | „Nie udało się odczytać historii.” w kolorze błędu |
 | skrajny | grupa 47 osób: W9 pomija powtórzenia · 34 notatki: pięć i „Pokaż wszystkie notatki · 34” · 565 spotkań przy „Wszystkie lata”: lista buduje się przy przewijaniu |
-| tryb pokazywania | ISSUE-020 |
+| tryb pokazywania ([[ISSUE-020-show-mode]]) | bez notatek, tematów i W1a; „Kto?” z ikoną osób zamiast „Zmień” ([[pokazywanie]]) |
+| poziomo, od 720 dp | dwie kolumny: po lewej wybór i rok, po prawej wpisy; do trzech większych zdjęć ([[pokazywanie]] → *Wide layout*) |
 
 ## Czytnik ekranu
 Wpis to jeden przycisk: „Planszówki u Testowej, 2026-11-07, także: Zmyślony” — notatki i zdjęcia są osobnymi elementami pod nim. Zwinięty mówi

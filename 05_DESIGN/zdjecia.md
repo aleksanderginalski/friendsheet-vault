@@ -58,7 +58,8 @@ ekran, przybliża i — rzadko — usuwa z możliwością cofnięcia. Oryginał 
 | skrajny | **40 zdjęć:** 14 rzędów, ekran się przewija, każda miniatura dekodowana w rozmiarze kafelka · **zdjęcie pionowe albo panorama:** miniatura — środek, podgląd — całe z pasami tła · **zdjęcie mniejsze niż 2048 px:** plik bez powiększania, podgląd dopasowany do ekranu · **wybrane 20 naraz:** 20 kafelków zastępczych, „Dodaję zdjęcia: 7 z 20…” · **wybrane ponad 20:** okno wyboru nie pozwala wybrać więcej (limit przekazany oknu) · **tekst 200 %:** miniatury tej samej wielkości (to nie tekst), „Dodaj zdjęcia” i zdania w kilku liniach; w podglądzie tytuł i kontekst w dwóch liniach, „‹ Poprzednie” i „Następne ›” mogą zejść do samych strzałek z etykietami dla czytnika — przy każdym rozmiarze, gdy się nie mieszczą (#V3, przegląd `ui` 2026-12-19) |
 | błąd | #Z6 (dodawanie) · #Z7 / #V4 (brak pliku) · nieudane usunięcie: pasek „Nie usunięto zdjęcia. Spróbuj jeszcze raz.” na ekranie pod podglądem; zdjęcie zostaje |
 | tryb ciemny | sekcja w rolach ekranu (tło, akcent, tekst pomocniczy); kafelek zastępczy i zdjęcie bez pliku — powierzchnia ciemna. Podgląd **taki sam w obu trybach** |
-| tryb pokazywania (ISSUE-020) | **zdjęcia widać** — pokazywanie innym to właśnie „jak to wyglądało” (§3a krok 6 ukrywa notatki, nie zdjęcia); **bez „Dodaj zdjęcia” i bez ⋮** w podglądzie. Czy każde zdjęcie nadaje się do pokazania — decyzja w ISSUE-020 |
+| tryb pokazywania (ISSUE-020) | **zdjęcia widać** — pokazywanie innym to właśnie „jak to wyglądało” (§3a krok 6 ukrywa notatki, nie zdjęcia); **bez „Dodaj zdjęcia” i bez ⋮** w podglądzie. Pojedynczego zdjęcia nie da się ukryć — pytanie na sesję oceny ([[pokazywanie]] → *Open*) |
+| poziomo, od 720 dp ([[ISSUE-020-show-mode]]) | podgląd: zdjęcie na całą wysokość, a ←, „2 z 5”, podpis, „Pokaż spotkanie”, ‹ i › w kolumnie po lewej; numer zdjęcia zostaje po obróceniu ([[pokazywanie]] → *Wide layout*) |
 
 ## Sketch
 ```

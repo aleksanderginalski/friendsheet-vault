@@ -35,3 +35,4 @@ Prawdziwe dane · instalacja na telefonie (ISSUE-022) · przejście (ISSUE-023).
 | [[ISSUE-035-bar-title]] | „Osoby” i „Statystyki” — większe tytuły · „Statystyki” → „Co” → aktywność: nazwa w treści | — | |
 | [[ISSUE-018-photos-from-folder]] | strona na komputerze: Enter, P, „Zbuduj paczkę” · telefon: „Stan danych” → „Wczytaj paczkę zdjęć” → „Dodaj” · „Cofnij dodanie zdjęć” | czy miniatura na podsumowaniu ma się otwierać po dotknięciu | |
 | [[ISSUE-019-shared-story]] | osoba → „Wspólna historia”, rok wstecz · ⋮ → „Wspólna historia” → „Przykładowe biuro” → „Co najmniej…” · rozwinąć „Planszówki u Testyny” | czy „Zmień” ma zaczynać od pustego wyboru | |
+| [[ISSUE-020-show-mode]] | wspólna historia → ikona w pasku → „Pokaż” · obrócić telefon poziomo, otworzyć zdjęcie · „Zakończ” | czy pary i spotkania zaplanowane mają być widoczne; czy jest zdjęcie, którego nie wolno pokazać; czy listy osób bez liczby spotkań | |

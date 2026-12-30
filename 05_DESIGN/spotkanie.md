@@ -3,7 +3,7 @@ screen: "Spotkanie (szczegóły)"
 tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]]", "[[ISSUE-012-persons]] (#P4 → ekran osoby)", "[[ISSUE-014-activities]] (ikony aktywności i grup)", "[[ISSUE-017-photos]] (zdjęcia — #P17)"]
 journey-step: "PROJECT_BRIEF §1 („kto był, co się działo”) — szczegóły jednego wspomnienia; §3a, krok 2 (notatki dopisywane później, poprawiane i usuwane — ISSUE-011)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html (telefony „Spotkanie”), 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1; prawdą jest ten plik) · ISSUE-011: file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (warianty O4 i O5) · ISSUE-017: file:///C:/Programowanie/Friendsheet/_prototypy/zdjecia/makieta-zdjecia.html, 2026-12-19 — od razu w trwałym miejscu poza gitem (warianty O4: M1 / M2)"
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Spotkanie — specyfikacja
@@ -75,7 +75,7 @@ usuwa notatkę albo całe spotkanie, z możliwością cofnięcia.
 | zapis notatki w toku | „Zapisz notatkę” i „Usuń notatkę” nieaktywne, **bez wskaźnika**; pole zostaje aktywne, tylko do odczytu, żeby przy błędzie klawiatura i tekst zostały. Odstępstwo `dev` 2, przyjęte w przeglądzie `ui` 2026-12-17: zapis w bazie w telefonie trwa milisekundy, wskaźnik by tylko mignął; tak samo zapisuje „Nowe spotkanie” ([[nowe-spotkanie]]). Wskaźnik 24 dp ([[style]] → *działanie w toku*) zostaje dla działań, które widać w czasie (kopia, wczytanie, odtworzenie) |
 | błąd | spotkania już nie ma (np. usunięte w innym miejscu) → powrót na listę · błąd odczytu: „Nie udało się odczytać spotkania.” w kolorze błędu · nieudane usunięcie: pasek „Nie usunięto spotkania. Spróbuj jeszcze raz.”, spotkanie zostaje · **nieudane „Cofnij”:** pasek „Nie udało się przywrócić spotkania. Jest w kopii: ⋮ → Odtwórz z kopii.” — bez czasu, z „OK” · **notatka ([[ISSUE-011-notes]]):** nieudany zapis — arkusz zostaje **z tekstem**, pod przyciskiem w kolorze błędu „Nie zapisano notatki. Spróbuj jeszcze raz.”; nieudane usunięcie — arkusz zostaje, w tym samym miejscu i kolorze błędu „Nie usunięto notatki. Spróbuj jeszcze raz.”, czytnik ogłasza (odstępstwo `dev` 3, przyjęte w przeglądzie `ui` 2026-12-17: arkusz jest otwarty, a pasek stanąłby pod przyciemnieniem i pod samym arkuszem; błędy arkusza mają jedno miejsce); nieudane „Cofnij” — „Nie udało się przywrócić notatki. Jest w kopii: ⋮ → Odtwórz z kopii.” z „OK” |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; pasek komunikatu jasny na ciemnym (rola niżej); arkusz w kolorze tła, od ekranu odcina go przyciemnienie |
-| tryb pokazywania (ISSUE-020) | **bez sekcji „Notatki” (P6, P6a, P6b)** — ani nagłówka, ani „Dopisz notatkę”; arkusz się nie otwiera; bez „Popraw” i ⋮ — pokazuje się, nie zmienia; **zdjęcia (#P17) zostają**, bez „Dodaj zdjęcia” ([[zdjecia]] → *States*) |
+| tryb pokazywania (ISSUE-020) | **bez sekcji „Notatki” (P6, P6a, P6b)** — ani nagłówka, ani „Dopisz notatkę”; arkusz się nie otwiera; bez „Popraw” i ⋮ — pokazuje się, nie zmienia; **zdjęcia (#P17) zostają**, bez „Dodaj zdjęcia” ([[zdjecia]] → *States*); **bez wagi** i bez pustych sekcji ([[pokazywanie]]) |
 
 ## Sketch
 ```

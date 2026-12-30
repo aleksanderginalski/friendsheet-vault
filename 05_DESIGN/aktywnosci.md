@@ -82,7 +82,7 @@ D ([[style]] → *Icons*). Ikon się nie rysuje, tylko wybiera z SDK, więc rund
 | skrajny | **150 aktywności:** zwykłe przewijanie, bez liter i suwaka · **rodzic z 30 podrzędnymi:** linia drzewa wzdłuż wszystkich · **nazwa 50 znaków:** dwie linie, potem wielokropek; w arkuszu w całości · **dwie aktywności o tej samej nazwie z importu:** obie, różnią się nadrzędną i liczbą spotkań; kolejność między nimi po `id` · **aktywność spoza „do wyboru”:** dopisek w #A4 · **klucz ikony nieznany:** ikona „inna” · **tekst 200 %:** wiersze rosną, dopiski łamią się, „Nowa” z ikoną, dopóki się mieści; siatka ikon 4 w rzędzie zamiast 6 |
 | błąd | odczyt: zamiast #A2 „Nie udało się odczytać aktywności. Szczegóły: ⋮ → Stan danych.” w kolorze błędu, bez listy · zapis, scalenie albo usunięcie nieudane: arkusz zostaje otwarty, pod przyciskiem „Nie udało się zapisać. Nic się nie zmieniło.” w kolorze błędu (jedna transakcja — warunek zadania) |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; kółka w tych samych kolorach co w jasnym (biała ikona ≥ 4,5:1 w obu) |
-| tryb pokazywania (ISSUE-020) | n/a — aktywności nie mają notatek; czy zarządzanie znika w tym trybie, rozstrzyga ISSUE-020 |
+| tryb pokazywania ([[ISSUE-020-show-mode]]) | n/a — do ekranu nie da się wejść: służy tylko do zmian ([[pokazywanie]]) |
 
 ## Sketch
 ```

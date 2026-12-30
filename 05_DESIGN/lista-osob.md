@@ -3,7 +3,7 @@ screen: "Lista osób"
 tasks: ["[[ISSUE-012-persons]]", "[[ISSUE-013-pairs-groups]]"]
 journey-step: "PROJECT_BRIEF §3a, krok 4 i 5 — osoba, do której wracasz (widget urodzin otworzy jej szczegóły: [[osoba]]); §3 Must „osoby, ksywki”"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/osoby/makieta-osoby.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z wariantami O1–O6; prawdą jest ten plik)"
-updated: 2026-12-17
+updated: 2026-12-30
 ---
 
 # Lista osób — specyfikacja
@@ -54,7 +54,7 @@ osobę bez spotkania (np. żeby wpisać jej urodziny) i widzi osoby, których �
 | skrajny | **1000 osób:** płynne przewijanie (budowanie wierszy w miarę przewijania, jak lista spotkań), suwak z literą · **długie imię i nazwisko:** dwie linie, potem wielokropek · **bez nazwiska:** samo imię · **imię od cyfry albo znaku:** grupa „#” na końcu · **osoba z 80 ksywkami:** w dopisku tylko pierwsza pasująca · **tekst 200 %:** wiersze rosną, dopisek do dwóch linii, podpowiedź pola w dwóch liniach z wielokropkiem (jak na starcie), panel #LO3 łamie się; „Dodaj” w pasku z ikoną, dopóki się mieści — słowo zostaje zawsze (przegląd `ui` 2026-12-17: przy 360 dp i 200 % mieści się z ikoną) |
 | błąd | błąd odczytu: zamiast #LO2 „Nie udało się odczytać osób. Szczegóły: ⋮ → Stan danych.” w kolorze błędu, bez pola i listy (jak [[ekran-startowy]] → *States*, błąd) · nieudany zapis w #LO9: arkusz zostaje z tekstem, pod przyciskiem w kolorze błędu „Nie dodano osoby. Spróbuj jeszcze raz.” |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; panel #LO3 na powierzchni ciemnej |
-| tryb pokazywania (ISSUE-020) | bez „Dodaj”, bez #LO3, #LO8 i #LO9 — pokazuje się, nie zmienia. **Czy ksywki widać w dopisku** — do ISSUE-020: ksywki bywają prywatnymi żartami, jak notatki ([[PROJECT_BRIEF]] §3c) |
+| tryb pokazywania (ISSUE-020) | bez „Dodaj”, bez #LO3, #LO8 i #LO9 — pokazuje się, nie zmienia. **Wiersz to samo imię i nazwisko:** bez ksywki (także szukanie jej nie znajduje) i bez liczby spotkań, bo wiersz pod wierszem to ranking ([[pokazywanie]]) |
 
 ## Sketch
 ```

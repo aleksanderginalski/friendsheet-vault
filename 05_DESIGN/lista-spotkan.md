@@ -3,7 +3,7 @@ screen: "Lista spotkań"
 tasks: ["[[ISSUE-010-meeting-list]]", "[[ISSUE-011-notes]] (#6a)"]
 journey-step: "PROJECT_BRIEF §1 („po latach szybko wracasz do tego, kto był, co się działo”) i §3a, krok 5 (przed świętami autor wybiera osobę i widzi wspólny rok — tu po jednej osobie, wspólna historia to ISSUE-019)"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/lista-spotkan/makieta-lista-spotkan.html, 2026-12-16 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z przełącznikami O1–O3; prawdą jest ten plik) · ISSUE-011 (#6a): file:///C:/Programowanie/Friendsheet/_prototypy/notatki/makieta-notatki.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/"
-updated: 2026-12-17
+updated: 2026-12-30
 ---
 
 # Lista spotkań — specyfikacja
@@ -65,7 +65,7 @@ od 2006 roku ([[RECON]]), więc szukanie jest główną drogą w przeszłość, 
 | skrajny | **nazwa 50 znaków:** dwie linie, potem wielokropek · **80 osób:** trzy kółka i „Testyna, Przykładek W. +78” · **bez osób:** szare kółko, „bez osób” · **zaplanowane (2027):** na górze, w swoim miesiącu · **1029 i więcej:** lista leniwa, płynna (warunek 1, build profile) · **tekst 200 %:** wiersz rośnie w pionie, nazwa do trzech linii |
 | błąd | E2: liczba spotkań i lista pochodzą z jednego odczytu, więc jest **jedno** zdanie — [[ekran-startowy]] *States* → błąd („Nie udało się odczytać dziennika. Szczegóły: ⋮ → Stan danych.” w kolorze błędu w miejscu S3), bez pola szukania i bez listy; „Nowe spotkanie” działa dalej (przegląd `ui` 2026-12-16: osobne zdanie o spotkaniach pod zdaniem o dzienniku mówiłoby to samo dwa razy) · E1: „Nie udało się odczytać spotkań. Szczegóły: ⋮ → Stan danych.” zamiast listy |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; kółka w tych samych kolorach co w jasnym |
-| tryb pokazywania (ISSUE-020) | **bez „2 notatki”** w wierszach — liczba notatek też zdradza, gdzie jest prywatny tekst; **bez „Dopisz” (#6a)** z tego samego powodu; reszta bez zmian |
+| tryb pokazywania (ISSUE-020) | **bez „2 notatki”** w wierszach — liczba notatek też zdradza, gdzie jest prywatny tekst; **bez „Dopisz” (#6a)** z tego samego powodu; znaleziona osoba (#3) bez liczby spotkań ([[pokazywanie]]); reszta bez zmian |
 | „Dopisz” w wierszu (B2) | spotkania bez notatki z ostatnich 7 dni mają po prawej „Dopisz”; po zapisie notatki przycisk znika, pasek „Zapisano notatkę.” stoi nad „Nowe spotkanie” (jak #9). Wiersz pod paskiem suwaka (#7) w chwili przewijania: suwak leży nad przyciskiem, dopóki pasek jest widoczny — przycisk działa znowu, gdy suwak zniknie |
 
 ## Sketch

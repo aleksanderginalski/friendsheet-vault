@@ -3,7 +3,7 @@ screen: "Grupa (szczegóły)"
 tasks: ["[[ISSUE-013-pairs-groups]]", "[[ISSUE-014-activities]] (ikona grupy, #G8a)", "[[ISSUE-019-shared-story]] (#G3a)"]
 journey-step: "PROJECT_BRIEF §3a, krok 5 — przed świętami autor wybiera osobę, parę albo grupę (wspólny rok: ISSUE-019); §3 Must „pary, grupy”; skrót grupy na [[nowe-spotkanie]] #6a, #6c"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/pary-grupy/makieta-pary-grupy.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z wariantami O1–O6; prawdą jest ten plik)"
-updated: 2026-12-18
+updated: 2026-12-30
 ---
 
 # Grupa — specyfikacja
@@ -57,7 +57,7 @@ grupę. Grupa służy potem jako skrót na „Nowym spotkaniu” (#6c) i do wybo
 | zapis w toku | przyciski arkusza nieaktywne, bez wskaźnika; pole i kafelki tylko do odczytu (jak [[osoba]] → *States*) |
 | błąd | grupy już nie ma → powrót na [[lista-grup]] · błąd odczytu: „Nie udało się odczytać grupy.” w kolorze błędu · nieudany zapis w arkuszu: arkusz zostaje z tym, co wpisane i zaznaczone, pod przyciskiem „Nie zapisano. Spróbuj jeszcze raz.” (czytnik ogłasza) · nieudane usunięcie: okno znika, pasek „Nie usunięto. Spróbuj jeszcze raz.” · nieudane „Cofnij”: „Nie udało się przywrócić. Jest w kopii: ⋮ → Odtwórz z kopii.” z „OK” |
 | tryb ciemny | role z [[style]] w wartościach ciemnych; arkusze w kolorze tła, od ekranu odcina je przyciemnienie |
-| tryb pokazywania (ISSUE-020) | bez „Popraw”, ⋮, #G3, „Zmień skład”, #G6; wiersze osób prowadzą dalej. Ekran pokazuje, nie zmienia. Notatek tu nie ma |
+| tryb pokazywania ([[ISSUE-020-show-mode]]) | bez „Popraw”, ⋮, #G3, „Zmień skład”, #G6; wiersze osób prowadzą dalej, bez liczby spotkań ([[pokazywanie]]). Ekran pokazuje, nie zmienia |
 
 ## Sketch
 ```

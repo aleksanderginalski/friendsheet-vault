@@ -3,7 +3,7 @@ screen: "Lista grup"
 tasks: ["[[ISSUE-013-pairs-groups]]", "[[ISSUE-014-activities]] (ikony aktywności i grup)"]
 journey-step: "PROJECT_BRIEF §3a, krok 5 — przed świętami autor wybiera grupę (wspólny rok: ISSUE-019); §3 Must „grupy”"
 mockup: "file:///C:/Programowanie/Friendsheet/_prototypy/pary-grupy/makieta-pary-grupy.html, 2026-12-17 — trwała kopia poza repo, w _prototypy/ (stan ze stopu #1 z wariantami O1–O6; prawdą jest ten plik)"
-updated: 2026-12-18
+updated: 2026-12-30
 ---
 
 # Lista grup — specyfikacja
@@ -36,7 +36,7 @@ Wszystkie grupy w jednym miejscu: autor otwiera grupę albo zakłada nową. Grup
 | skrajny | **40 grup:** zwykłe przewijanie, bez suwaka i liter (decyzja GL-a) · **długa nazwa:** dwie linie, potem wielokropek · **dwie grupy o tej samej nazwie z importu:** obie, różnią się liczbą osób; kolejność między nimi — po `id` · **tekst 200 %:** wiersze rosną; „Nowa grupa” z ikoną, dopóki się mieści — słowa zostają zawsze |
 | błąd | błąd odczytu: zamiast #GL2 „Nie udało się odczytać grup. Szczegóły: ⋮ → Stan danych.” w kolorze błędu (jak [[lista-osob]]) |
 | tryb ciemny | role z [[style]] w wartościach ciemnych |
-| tryb pokazywania (ISSUE-020) | bez „Nowa grupa” — lista prowadzi do grup, nic nie zmienia |
+| tryb pokazywania ([[ISSUE-020-show-mode]]) | bez „Nowa grupa” — lista prowadzi do grup, nic nie zmienia |
 
 ## Sketch
 ```

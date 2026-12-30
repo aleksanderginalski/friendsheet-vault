@@ -1,11 +1,11 @@
 ---
-title: "Awatary znajomych — prototyp (ISSUE-031)"
+title: "Awatary znajomych — prototypy (ISSUE-031) i baza (ISSUE-032)"
 type: design-prototype
 status: active
 owner: ui
 source: "SESSION_STATE D-012 · ISSUE-031 stop #1 (2026-12-16: D1 = gotowa baza LPC, D2 = „Z kim najczęściej w roku”) · Universal LPC Spritesheet Character Generator (sheet_definitions, palette_definitions, CREDITS) · WCAG 2.2"
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-30
 ---
 
 # Awatary znajomych — prototyp
@@ -134,6 +134,46 @@ Autor: *„tak, narysuj próbną postać”*. Prototyp (trwała kopia poza repo,
   okulary czy czapka to jedna warstwa: ok. 20–40 pikseli na klatkę.
 - **W statystyce:** postać idzie w prawo (8 klatek), na końcu drogi staje przodem; wielkość 1×, 2× (domyślnie), 3×.
 - **Nie ma jeszcze:** 5 pozostałych kierunków, innych ruchów (niesienie, praca), drugiej sylwetki.
+
+## Base — what the figure is made of (ISSUE-032, 2026-12-30)
+> Obowiązująca specyfikacja postaci. Rysunek: jeden plik Dart bez zależności; prototyp i strona do obejrzenia leżą poza repo w
+> `_prototypy/awatary-baza/` (`awatary.html` otwiera się z dysku, bez internetu). Od ISSUE-033 ten sam plik jest w aplikacji.
+
+- **Siatka 19 × 24 px**, stopy zawsze w ostatnim wierszu. Postać 16, 18 albo 20 px wysokości (niska, średnia, wysoka); z kokiem albo czapką
+  do 23; szerokość z rękami 9–13. Głowa 6 wierszy: 0,30–0,38 wysokości, u średniej 0,33 (runda 3: 0,37, wzór ok. 0,32).
+- **Osiem kierunków = 5 rysowanych + 3 lustrzane.** Lustro przenosi też światło na drugą stronę; na tak małej postaci tego nie widać.
+- **Chód: 8 kroków** i osobne stanie. W każdym kroku co najmniej jedna stopa stoi na ziemi, a ciało opada o piksel, gdy ciężar przechodzi
+  na nogę.
+- **Znak = rola, nie kolor** („jasna strona koszulki”), więc jeden rysunek starcza na wszystkie kolory. 14–16 ról na zwykłą postać, najwyżej 24
+  z czapką, okularami i brodą.
+- **Tułów, ręce i nogi z reguł** (wzrost, sylwetka, strój, krok), **głowa, włosy i dodatki rysowane ręcznie**, po jednym rysunku na kierunek.
+
+| Wybór | Opcje |
+|---|---|
+| wzrost | niski · średni · wysoki |
+| sylwetka | drobna · zwykła · barczysta · krągła |
+| skóra | 6 odcieni |
+| fryzura | bez włosów · jeżyk · krótkie · do góry · zakola · loki · z grzywką · do ramion · długie · kucyk · kok |
+| kolor włosów (także zarostu) | 10: od czarnego do białego, różowy, niebieski |
+| zarost | bez · kilkudniowy · wąsy · broda |
+| strój | krótki rękaw · długi rękaw · sukienka; 12 kolorów |
+| spodnie | 6 kolorów (przy sukience ich nie ma) |
+| okulary | bez · okulary · ciemne |
+| nakrycie głowy | bez · z daszkiem · zimowa · kapelusz; 12 kolorów |
+
+**Ile kosztuje nowa warstwa:** fryzura albo dodatek to 5 małych rysunków (po jednym na kierunek, 20–60 pikseli); chodu nie trzeba rysować, bo głowa
+porusza się w całości. Nowy strój to reguła na rękawy albo spódnicę. Nowy kolor to trzy liczby.
+
+**Popiersie:** 14 wierszy liczonych od głowy, więc kok i czapka wystają w górę, a twarz zostaje w tym samym miejscu. Kółko 28 dp = 2×, 40 dp = 3×,
+56 dp = 4× (w [[style]] było 3× w nagłówku; przy 14 wierszach kółko 56 dp mieści równo cztery).
+
+**Czapka chowa włosy,** które są nad jej brzegiem: loki i kok nie wychodzą przez czapkę.
+
+**Próba na ślepo** (osobny agent opisywał losowe popiersia bez podpowiedzi, trzy rundy, po każdej poprawki): w ostatniej rozpoznane czapki zimowe 3 z 3,
+kapelusze 2 z 2, okulary 4 z 4, ciemne okulary 2 z 2; wcześniej fryzury u 19 z 20 osób bez czapki. Poprawione po niej, a obejrzane już tylko przez agenta, który rysował:
+czapka z daszkiem (wyglądała jak kask, teraz daszek w bok), wąsy (jak krótka broda), kok (jak stożek).
+
+**Włosy w kolorze skóry** zlewały się z twarzą i brodą, więc rysunek sam je przyciemnia (jasne rozjaśnia), gdy oba kolory są prawie takie same.
 
 ## Not decided here
 Kto rysuje bazę na stałe, czy pianka (D-004) zostaje, zmiana briefu — odpowiedzi autora na stopie #2, zapis w [[ISSUE-031-avatar-prototype]]

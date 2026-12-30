@@ -139,7 +139,8 @@ kolory bez konturu). **Wynik D2 (autor, 2026-12-16): popiersia.** Postać stoi t
 
 1. **Postać nigdy na gołym tle** — na kółku albo kafelku w roli *tło awatara*. Postać nie ma konturu, więc potrzebuje własnego pola. W jasnym
    trybie kółko odcina jasne piksele barwą, nie jasnością ([[kierunki]] → *Pomiar tła awatara*).
-2. **Tylko całkowite powiększenia**, bez wygładzania: 2× w chipie i na panelu, 3× w nagłówku.
+2. **Tylko całkowite powiększenia**, bez wygładzania: 2× w chipie i na panelu (28 dp), 3× w wierszu listy (40 dp), 4× w nagłówku (56 dp).
+   Popiersie ma 14 wierszy ([[awatary]] → *Base*).
 3. **Imię zawsze obok:** awatar nie jest jedynym nośnikiem informacji (SC 1.4.1), więc nie podlega progowi 3:1 dla grafiki (SC 1.4.11).
    Wybór pokazuje ✓ i niebieski obrys.
 4. **Ruch staje** przy wyłączonych animacjach (*Motion*).

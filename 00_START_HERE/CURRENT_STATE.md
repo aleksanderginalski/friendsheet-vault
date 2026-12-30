@@ -30,14 +30,17 @@ z wyglądem”; plan zatwierdzony tego samego dnia). Obowiązuje do ISSUE-036:
 ## In progress
 - [[ISSUE-018-photos-from-folder]] — zbudowane i sprawdzone, czeka na autora (niżej).
 
-Następne z kolejki: ISSUE-032.
+Następne z kolejki: ISSUE-033.
 
 ## Next
-Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → ~~020~~ → ~~021~~ → **ISSUE-032 → 033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
+Kolejność przebiegu: ~~035~~ → ~~018~~ (zbudowane) → ~~019~~ → ~~020~~ → ~~021~~ → ~~032~~ → **ISSUE-033 → 024 → 025 → 026 → 027 → 028 → 029 → 036** (sesja oceny). Po niej:
 poprawki, **ISSUE-022** (Google Play — autor 2026-12-30: „dopiero po sesji oceny”; zmienia R7 z [[2026-12-19-retro-02]]), końcówki 018, 027
 i 029 na prawdziwych danych, ISSUE-023 (przejście).
 
 ## Recently done
+- [[ISSUE-032-avatar-base]] (2026-12-30) — baza awatarów poza repo: postać w 8 kierunkach z chodem, 3 wzrosty, 4 sylwetki, 11 fryzur, zarost, okulary,
+  nakrycia głowy, stroje ([[awatary]] → *Base*). Jeden plik Dart rysuje wszystko i wejdzie do aplikacji bez zmian. Strona do obejrzenia:
+  `_prototypy/awatary-baza/awatary.html`. Stop #2 odłożony do sesji oceny.
 - [[ISSUE-021-birthday-widget]] (2026-12-30) — widget urodzin na pulpicie ([[widget-urodzin]]): dziś, 2 dni wstecz, 7 dni naprzód, „Złożone” z „Cofnij”,
   dotknięcie otwiera osobę. Zmienia się sam po północy (do 10 minut), także po ponownym uruchomieniu telefonu. Bez nowych uprawnień i bez zmiany
   schematu; na ekranie blokady go nie ma. Stop #2 odłożony do sesji oceny.
@@ -62,11 +65,6 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   do końca roku, filtr grupy; „Co” — rodziny aktywności z podrzędnymi; „Kto przy” po dotknięciu aktywności. Rok na dole, strzałkami albo
   przeciąganiem; przy zmianie roku wiersze się mijają, a liczby odliczają, jak w starej (runda 2 stopu #2). Tylko odczyt. Prawdziwa kopia:
   te same liczby co stara w każdym roku, 0 niezgodnych, ten sam odcisk. Mapa więzi zapisana jako ISSUE-025 (D-015).
-- [[ISSUE-015-topics]] (2026-12-18) — tematy do rozmowy: sekcja na ekranie osoby pod urodzinami (dopisanie z „kiedy wrócić”, poprawka,
-  odhaczenie, powrót z omówionych, usuwanie z „Cofnij”), pytanie „Omówiliście któryś temat?” po zapisie spotkania (D2 = Q-a; w prawdziwym
-  dzienniku padłoby po 195 z 205 spotkań z ostatniego roku — autor: zostaje), temat pary jako dwie kopie ([[ADR-004-pair-topic-as-copies]]):
-  łączenie z „Połącz tematy”, rozłączenie z podziałem jak w starej. Bramka na prawdziwej kopii: 141 tematów, 144 rozłączenia, 195 pytań —
-  ten sam odcisk.
 
 ## Waiting for the author
 - **Zdjęcia z folderu (ISSUE-018):** po ostatnim wczytaniu kopii ze starej aplikacji (ISSUE-023) zatwierdzić na stronie 105 zdjęć
@@ -78,7 +76,7 @@ i 029 na prawdziwych danych, ISSUE-023 (przejście).
   ISSUE-022 (te same ekrany na telefonie).
 
 ## Retro
-**4 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
+**5 z 10.** Ostatnie: [[2026-12-19-retro-02]] (po ISSUE-009–017, 034; R5–R9). Wcześniej: [[2026-12-16-retro-01]].
 
 ## Until the switch (ISSUE-023)
 Spotkania, notatki, osoby (także ksywki i daty urodzin), pary, grupy, aktywności **oraz tematy do rozmowy** wpisuje się i poprawia **tylko
